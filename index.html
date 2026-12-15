@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuxeStay Property Management Services · Demo Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0e1a1f;
+    --ink-soft: #33444b;
+    --muted: #6b7d84;
+    --line: #e3e8ea;
+    --bg: #ffffff;
+    --bg-soft: #f6f8f9;
+    --gold: #c8a24a;
+    --gold-dark: #a9862f;
+    --aqua: #37b6c4;
+    --aqua-dark: #1f8a97;
+    --danger: #c0392b;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(14,26,31,.06), 0 8px 24px rgba(14,26,31,.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+    padding-top: 84px;
+    padding-bottom: 52px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 4.5rem 0; }
+  .section-tight { padding: 3rem 0; }
+
+  /* ---------- DEMO DISCLAIMER BAR ---------- */
+  .demo-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    background: var(--ink); color: #cfd8db;
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    text-align: center; padding: .5rem 1rem;
+  }
+  .demo-bar strong { color: var(--gold); font-weight: 600; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: fixed; top: 30px; left: 0; right: 0; z-index: 250;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: saturate(180%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 54px;
+  }
+  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
+  .brand img { height: 38px; width: 38px; object-fit: contain; display: block; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text .b1 { font-weight: 700; letter-spacing: .04em; font-size: .95rem; }
+  .brand-text .b2 { font-size: .58rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--aqua-dark); }
+  .nav-cta {
+    background: var(--gold); color: #fff !important; padding: .55rem 1rem;
+    border-radius: 6px; font-weight: 600; transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); color: #fff !important; }
+
+  /* ---------- HERO ---------- */
+  .hero { padding: 3.5rem 0 4rem; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+  .eyebrow {
+    display: inline-block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold-dark); font-weight: 700; margin-bottom: 1rem;
+    padding: .3rem .7rem; border: 1px solid var(--gold); border-radius: 999px;
+  }
+  .hero h1 { font-size: 2.9rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 1.1rem; }
+  .hero h1 em { font-style: normal; color: var(--aqua-dark); }
+  .hero p { color: var(--ink-soft); font-size: 1.05rem; max-width: 52ch; margin-bottom: 1.75rem; }
+  .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .8rem 1.5rem; border-radius: 8px; font-size: .8rem;
+    letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    font-family: inherit; transition: all .2s; background: transparent; color: var(--ink);
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { background: var(--aqua-dark); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: var(--gold-dark); }
+  .btn-outline { border-color: var(--ink); color: var(--ink); }
+  .btn-outline:hover { background: var(--bg-soft); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+  .hero-media { position: relative; }
+  .hero-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  .sec-head { margin-bottom: 2.5rem; max-width: 62ch; }
+  .sec-head h2 { font-size: 2rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .5rem; }
+  .sec-head p { color: var(--muted); }
+
+  /* ---------- SEGMENT TABS ---------- */
+  .segments { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tab-row { display: flex; gap: .5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: .7rem 1.25rem; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 600; cursor: pointer; color: var(--ink-soft); transition: all .2s;
+  }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none; } }
+
+  /* ---------- PROPERTY CARDS ---------- */
+  .prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+  .prop-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .prop-img-wrap { position: relative; }
+  .prop-img-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+  .prop-tag {
+    position: absolute; top: .75rem; left: .75rem;
+    background: rgba(14,26,31,.82); color: #fff; font-size: .62rem;
+    letter-spacing: .14em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 6px;
+  }
+  .prop-body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+  .prop-body h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .25rem; }
+  .prop-loc { font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .9rem; }
+  .prop-meta { display: flex; gap: 1rem; font-size: .82rem; color: var(--ink-soft); margin-bottom: 1rem; flex-wrap: wrap; }
+  .prop-price { font-size: .9rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .prop-price strong { font-size: 1.25rem; color: var(--ink); font-weight: 700; }
+  .prop-actions { margin-top: auto; display: flex; gap: .6rem; flex-wrap: wrap; }
+
+  .note-inline {
+    font-size: .74rem; color: var(--muted); letter-spacing: .04em;
+    margin-top: 1.25rem; display: flex; align-items: center; gap: .5rem;
+  }
+  .note-inline::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); flex-shrink: 0;
+  }
+
+  /* ---------- SERVICE MARKETPLACE ---------- */
+  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.25rem; }
+  .service-tile {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.25rem 1rem; text-align: center; cursor: pointer; transition: all .2s;
+  }
+  .service-tile:hover { border-color: var(--aqua); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .service-tile .t-icon { font-size: 1.5rem; margin-bottom: .5rem; display: block; }
+  .service-tile .t-name { font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+  .service-tile .t-sub { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
+
+  /* ---------- FORMS ---------- */
+  .form-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 2rem; box-shadow: var(--shadow);
+  }
+  .form-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .35rem; }
+  .form-card .f-sub { font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fg { display: flex; flex-direction: column; }
+  .fg.full { grid-column: 1 / -1; }
+  .fg label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; font-weight: 600; }
+  .fg input, .fg select, .fg textarea {
+    padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px;
+    font-family: inherit; font-size: .9rem; color: var(--ink); background: #fff; outline: none;
+    transition: border-color .2s;
+  }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--aqua); }
+  .fg textarea { resize: vertical; min-height: 84px; }
+  .form-actions { margin-top: 1.5rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .form-status { font-size: .82rem; color: var(--aqua-dark); font-weight: 600; display: none; }
+  .form-status.show { display: inline; }
+
+  /* ---------- CHECKOUT / MOCK PAYMENT ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(14,26,31,.55); z-index: 400;
+    display: none; align-items: center; justify-content: center; padding: 1.5rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 12px; max-width: 460px; width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden; max-height: 92vh; overflow-y: auto;
+  }
+  .modal-head {
+    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-head h4 { font-size: 1rem; font-weight: 600; }
+  .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; }
+  .modal-body { padding: 1.5rem; }
+  .summary-line { display: flex; justify-content: space-between; font-size: .88rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+  .summary-line.total { border-bottom: none; font-weight: 700; font-size: 1rem; padding-top: .9rem; }
+  .summary-line .lbl { color: var(--muted); }
+
+  .card-mock {
+    margin-top: 1.25rem; padding: 1rem; border: 1px dashed var(--aqua);
+    border-radius: 8px; background: #f4fbfc; font-size: .78rem; color: var(--aqua-dark);
+  }
+  .card-mock strong { display: block; margin-bottom: .2rem; }
+
+  .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+  .pay-row .fg.full { grid-column: 1 / -1; }
+
+  .modal-foot { padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); display: flex; gap: .75rem; justify-content: flex-end; }
+
+  .success-box { text-align: center; padding: 2.5rem 1.5rem; }
+  .success-box .check {
+    width: 56px; height: 56px; border-radius: 50%; background: #e6f7f9;
+    color: var(--aqua-dark); display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin: 0 auto 1rem;
+  }
+  .success-box h4 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .success-box p { font-size: .85rem; color: var(--muted); }
+
+  /* ---------- PROPERTY DETAIL MODAL (NEW) ---------- */
+  .detail-backdrop {
+    position: fixed; inset: 0; background: rgba(14,26,31,.65); z-index: 350;
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 2rem 1.5rem; overflow-y: auto;
+  }
+  .detail-backdrop.open { display: flex; }
+  .detail-modal {
+    background: #fff; border-radius: 14px; max-width: 880px; width: 100%;
+    box-shadow: 0 24px 80px rgba(0,0,0,.4); overflow: hidden;
+    margin: auto; /* centers when content shorter than viewport */
+  }
+  .detail-hero { position: relative; }
+  .detail-hero img { width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block; }
+  .detail-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(255,255,255,.94); border: none; border-radius: 50%;
+    width: 38px; height: 38px; font-size: 1.3rem; line-height: 1; cursor: pointer;
+    color: var(--ink); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: background .2s;
+  }
+  .detail-close:hover { background: #fff; }
+
+  .detail-header { padding: 1.75rem 2rem 1rem; }
+  .detail-loc { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .4rem; }
+  .detail-header h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .75rem; }
+  .detail-facts { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; color: var(--ink-soft); }
+  .detail-facts span { display: inline-flex; align-items: center; gap: .35rem; }
+
+  .detail-body { padding: 0 2rem 1.5rem; }
+  .detail-section { margin-bottom: 1.75rem; }
+  .detail-section h4 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; font-weight: 700; }
+  .detail-section p { font-size: .92rem; color: var(--ink-soft); }
+
+  .detail-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.75rem; }
+  .detail-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
+
+  .amenity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem .75rem; }
+  .amenity-grid li { list-style: none; font-size: .86rem; color: var(--ink-soft); display: flex; align-items: center; gap: .5rem; }
+  .amenity-grid li::before { content: '✓'; color: var(--aqua-dark); font-weight: 700; font-size: .8rem; }
+
+  .detail-footer {
+    padding: 1.25rem 2rem; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    background: var(--bg-soft); flex-wrap: wrap;
+  }
+  .detail-price { font-size: .88rem; color: var(--ink-soft); }
+  .detail-price strong { font-size: 1.35rem; color: var(--ink); font-weight: 700; }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--line); padding: 3rem 0 2.5rem; background: var(--bg-soft); }
+  .footer-grid { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .footer-brand { font-weight: 700; letter-spacing: .04em; margin-bottom: .3rem; }
+  .footer-note { font-size: .74rem; color: var(--muted); margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+  /* ---------- DEMO FOOTER BAR ---------- */
+  .demo-footer-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 44px; z-index: 200;
+    background: #fff; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .demo-footer-bar .dfl { color: var(--muted); font-weight: 600; }
+  .demo-footer-bar .dfr { color: var(--gold-dark); font-weight: 700; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .prop-grid { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .section { padding: 3.25rem 0; }
+    .sec-head h2 { font-size: 1.6rem; }
+    .detail-header, .detail-body, .detail-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .detail-gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .service-grid { grid-template-columns: 1fr 1fr; }
+    .demo-footer-bar { padding: 0 1rem; font-size: .6rem; }
+    .brand-text .b2 { display: none; }
+    .amenity-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- DEMO DISCLAIMER (TOP) -->
+  <div class="demo-bar">
+    <strong>Demo preview</strong> — fabricated sample content · no real bookings or payments
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="logo_luxestay.png" alt="LuxeStay logo" onerror="this.style.display='none'">
+        <span class="brand-text">
+          <span class="b1">LUXESTAY</span>
+          <span class="b2">Property Management Services</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#stays">Stays</a></li>
+        <li><a href="#services">Vendor Services</a></li>
+        <li><a href="#contact" class="nav-cta">Request Services</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Exceptional Homes · Seamless Stays</span>
+        <h1>Book direct. <em>Request anything.</em></h1>
+        <p>LuxeStay manages a curated collection of coastal homes and connects owners to a vetted network of high-end service vendors — from private drivers and cleaning crews to maintenance and bespoke shopping.</p>
+        <div class="hero-actions">
+          <a href="#stays" class="btn btn-primary">Book a Stay</a>
+          <a href="#services" class="btn btn-outline">Request a Service</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80" alt="Luxury coastal villa with pool">
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENT TABS -->
+  <section class="segments section-tight">
+    <div class="container">
+      <div class="tab-row">
+        <button class="tab-btn active" data-panel="panel-stays">I want to book a stay</button>
+        <button class="tab-btn" data-panel="panel-services">I want to request a service</button>
+      </div>
+
+      <!-- ============ PANEL 1: DIRECT BOOKING ============ -->
+      <div class="panel active" id="panel-stays">
+        <div class="sec-head">
+          <h2>Direct-booking stays</h2>
+          <p>Two owner-managed homes — one in Nassau, one in Exuma. Pick your dates, book in a couple of minutes, and we'll take care of the rest.</p>
+        </div>
+
+        <div class="prop-grid" id="stays">
+          <!-- PROPERTY 1: NASSAU -->
+          <article class="prop-card">
+            <div class="prop-img-wrap">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=80" alt="Nassau beachfront villa">
+              <span class="prop-tag">Nassau · Bahamas</span>
+            </div>
+            <div class="prop-body">
+              <h3>Cable Beach Villa</h3>
+              <div class="prop-loc">Cable Beach, Nassau</div>
+              <div class="prop-meta">
+                <span>4 bedrooms</span><span>3 baths</span><span>Sleeps 8</span><span>Beachfront</span>
+              </div>
+              <div class="prop-price"><strong>$480</strong> / night · 3-night minimum</div>
+              <div class="prop-actions">
+                <button class="btn btn-gold book-btn"
+                        data-prop="Cable Beach Villa"
+                        data-location="Cable Beach, Nassau"
+                        data-rate="480"
+                        data-nights="3">Book Direct</button>
+                <button class="btn btn-outline details-btn" data-prop-id="nassau">View details</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROPERTY 2: EXUMA -->
+          <article class="prop-card">
+            <div class="prop-img-wrap">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1000&q=80" alt="Exuma oceanfront cottage">
+              <span class="prop-tag">Exuma · Bahamas</span>
+            </div>
+            <div class="prop-body">
+              <h3>Exuma Sound Cottage</h3>
+              <div class="prop-loc">George Town, Exuma</div>
+              <div class="prop-meta">
+                <span>3 bedrooms</span><span>2 baths</span><span>Sleeps 6</span><span>Ocean view</span>
+              </div>
+              <div class="prop-price"><strong>$360</strong> / night · 3-night minimum</div>
+              <div class="prop-actions">
+                <button class="btn btn-gold book-btn"
+                        data-prop="Exuma Sound Cottage"
+                        data-location="George Town, Exuma"
+                        data-rate="360"
+                        data-nights="3">Book Direct</button>
+                <button class="btn btn-outline details-btn" data-prop-id="exuma">View details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="note-inline">Simulated checkout — no payment is processed and no reservation is created.</div>
+      </div>
+
+      <!-- ============ PANEL 2: VENDOR SERVICES ============ -->
+      <div class="panel" id="panel-services">
+        <div class="sec-head">
+          <h2>Vetted vendor services</h2>
+          <p>Owners and property managers can request high-end, pre-screened vendors for anything a home or guest might need. Submit a request and a LuxeStay team member will be in contact shortly to finalize the details.</p>
+        </div>
+
+        <div class="service-grid">
+          <div class="service-tile" data-service="Cleaning & Turnover">
+            <span class="t-icon">✦</span>
+            <div class="t-name">Cleaning & Turnover</div>
+            <div class="t-sub">Pre/post-stay</div>
+          </div>
+          <div class="service-tile" data-service="Airport Transfer">
+            <span class="t-icon">✈</span>
+            <div class="t-name">Airport Transfer</div>
+            <div class="t-sub">Private pickup</div>
+          </div>
+          <div class="service-tile" data-service="Private Driver">
+            <span class="t-icon">◈</span>
+            <div class="t-name">Private Driver</div>
+            <div class="t-sub">Half / full day</div>
+          </div>
+          <div class="service-tile" data-service="Maintenance">
+            <span class="t-icon">⚒</span>
+            <div class="t-name">Maintenance</div>
+            <div class="t-sub">On-demand</div>
+          </div>
+          <div class="service-tile" data-service="Grocery & Shopping">
+            <span class="t-icon">◆</span>
+            <div class="t-name">Grocery & Shopping</div>
+            <div class="t-sub">Stocked on arrival</div>
+          </div>
+          <div class="service-tile" data-service="Private Chef">
+            <span class="t-icon">◐</span>
+            <div class="t-name">Private Chef</div>
+            <div class="t-sub">In-home dining</div>
+          </div>
+          <div class="service-tile" data-service="Spa & Wellness">
+            <span class="t-icon">❋</span>
+            <div class="t-name">Spa & Wellness</div>
+            <div class="t-sub">In-home</div>
+          </div>
+          <div class="service-tile" data-service="Other / Custom">
+            <span class="t-icon">＋</span>
+            <div class="t-name">Other / Custom</div>
+            <div class="t-sub">Tell us what you need</div>
+          </div>
+        </div>
+
+        <div class="form-card" id="serviceRequestCard">
+          <h3>Request a service</h3>
+          <div class="f-sub">Tell us what you need and a LuxeStay team member will be in contact shortly to finalize the details and match you with a vetted vendor.</div>
+
+          <form id="serviceForm" novalidate>
+            <div class="form-grid">
+              <div class="fg">
+                <label for="sv-name">Your Name</label>
+                <input type="text" id="sv-name" required placeholder="Jane Smith">
+              </div>
+              <div class="fg">
+                <label for="sv-email">Email</label>
+                <input type="email" id="sv-email" required placeholder="jane@example.com">
+              </div>
+              <div class="fg">
+                <label for="sv-property">Property (optional)</label>
+                <input type="text" id="sv-property" placeholder="Cable Beach Villa">
+              </div>
+              <div class="fg">
+                <label for="sv-service">Service Needed</label>
+                <select id="sv-service" required>
+                  <option value="">Select a service…</option>
+                  <option>Cleaning & Turnover</option>
+                  <option>Airport Transfer</option>
+                  <option>Private Driver</option>
+                  <option>Maintenance</option>
+                  <option>Grocery & Shopping</option>
+                  <option>Private Chef</option>
+                  <option>Spa & Wellness</option>
+                  <option>Other / Custom</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="sv-date">Preferred Date</label>
+                <input type="date" id="sv-date">
+              </div>
+              <div class="fg">
+                <label for="sv-budget">Estimated Budget (USD)</label>
+                <input type="number" id="sv-budget" min="0" step="10" placeholder="250">
+              </div>
+              <div class="fg full">
+                <label for="sv-notes">Details</label>
+                <textarea id="sv-notes" placeholder="Tell us about the property, timing, or any special requests."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Continue to Payment</button>
+              <span class="form-status" id="sv-status">✓ Request received</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="note-inline">Simulated request & payment — no vendor is booked and no card is charged. A team member will follow up to finalize details.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">LUXESTAY</div>
+          <p style="font-size:.85rem; color:var(--muted); max-width:38ch;">Exceptional homes. Seamless stays. Property management for owners who expect more.</p>
+        </div>
+        <div style="font-size:.82rem; line-height:1.9;">
+          <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Contact</strong>
+          hello@luxestay.example<br>
+          +1 (242) 000-0000
+        </div>
+        <div style="font-size:.82rem; line-height:1.9;">
+          <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Locations</strong>
+          Nassau · Bahamas<br>
+          Exuma · Bahamas
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© 2026 LuxeStay Property Management Services. All rights reserved.</span>
+        <span>Demo Preview — fabricated sample content</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEMO FOOTER BAR -->
+  <div class="demo-footer-bar">
+    <span class="dfl">LuxeStay · Demo Preview</span>
+    <span class="dfr">Simulated — no real transactions</span>
+  </div>
+
+  <!-- ============ PROPERTY DETAIL MODAL (NEW) ============ -->
+  <div class="detail-backdrop" id="detailBackdrop">
+    <div class="detail-modal" role="dialog" aria-modal="true">
+      <div class="detail-hero">
+        <img id="detailHeroImg" src="" alt="Property photo">
+        <button class="detail-close" id="detailClose" aria-label="Close">×</button>
+      </div>
+      <div class="detail-header">
+        <div class="detail-loc" id="detailLoc"></div>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-facts" id="detailFacts"></div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-gallery" id="detailGallery"></div>
+        <div class="detail-section">
+          <h4>About this home</h4>
+          <p id="detailDesc"></p>
+        </div>
+        <div class="detail-section">
+          <h4>Amenities</h4>
+          <ul class="amenity-grid" id="detailAmenities"></ul>
+        </div>
+        <div class="detail-section">
+          <h4>Good to know</h4>
+          <p id="detailRules"></p>
+        </div>
+      </div>
+      <div class="detail-footer">
+        <div class="detail-price" id="detailPrice"></div>
+        <button class="btn btn-gold" id="detailBookBtn">Book Direct</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MOCK CHECKOUT MODAL ============ -->
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h4 id="checkoutTitle">Book Direct</h4>
+        <button class="modal-close" id="checkoutClose" aria-label="Close">×</button>
+      </div>
+
+      <div id="checkoutBody"></div>
+
+      <div class="modal-foot" id="checkoutFoot">
+        <button class="btn btn-outline" id="checkoutCancel">Cancel</button>
+        <button class="btn btn-gold" id="checkoutPay">Pay Simulated</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  /* ============================================================
+     PROPERTY DATA (fabricated sample content)
+     ============================================================ */
+  const PROPERTIES = {
+    nassau: {
+      id: 'nassau',
+      title: 'Cable Beach Villa',
+      location: 'Cable Beach, Nassau',
+      rate: 480,
+      nights: 3,
+      hero: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80',
+        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80',
+        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80'
+      ],
+      facts: ['4 bedrooms', '3 baths', 'Sleeps 8', 'Beachfront'],
+      description: 'A bright, modern villa steps from the sand on Cable Beach. Open-plan living opens onto a private terrace with plunge pool, while four bedrooms give everyone room to spread out. Minutes from dining and nightlife, but quiet enough to feel like a retreat.',
+      amenities: [
+        'Private plunge pool',
+        'Direct beach access',
+        'Full kitchen with island',
+        'Washer & dryer',
+        'Central air conditioning',
+        'High-speed Wi-Fi',
+        'Outdoor dining terrace',
+        'Free on-site parking'
+      ],
+      rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events. Children welcome.'
+    },
+    exuma: {
+      id: 'exuma',
+      title: 'Exuma Sound Cottage',
+      location: 'George Town, Exuma',
+      rate: 360,
+      nights: 3,
+      hero: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80',
+        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80',
+        'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80'
+      ],
+      facts: ['3 bedrooms', '2 baths', 'Sleeps 6', 'Ocean view'],
+      description: 'A calm, sunlit cottage looking out over Exuma Sound. Wake up to the water, spend the day exploring the cays, and come home to a wide porch made for slow evenings. Quiet, private, and close to George Town for supplies and dinners.',
+      amenities: [
+        'Ocean-view porch',
+        'Steps to the water',
+        'Full kitchen',
+        'Washer & dryer',
+        'Air conditioning',
+        'Wi-Fi',
+        'Outdoor shower',
+        'Free on-site parking'
+      ],
+      rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events. Children welcome.'
+    }
+  };
+
+  /* ============================================================
+     SEGMENT TABS
+     ============================================================ */
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    'panel-stays': document.getElementById('panel-stays'),
+    'panel-services': document.getElementById('panel-services')
+  };
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.values(panels).forEach(p => p.classList.remove('active'));
+      panels[btn.dataset.panel].classList.add('active');
+    });
+  });
+
+  /* ============================================================
+     SERVICE TILE CLICK -> PRESELECT
+     ============================================================ */
+  const serviceSelect = document.getElementById('sv-service');
+  document.querySelectorAll('.service-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      const val = tile.dataset.service;
+      for (let i = 0; i < serviceSelect.options.length; i++) {
+        if (serviceSelect.options[i].value === val) {
+          serviceSelect.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('serviceRequestCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  /* ============================================================
+     PROPERTY DETAIL MODAL
+     ============================================================ */
+  const detailBackdrop = document.getElementById('detailBackdrop');
+  const detailHeroImg = document.getElementById('detailHeroImg');
+  const detailLoc = document.getElementById('detailLoc');
+  const detailTitle = document.getElementById('detailTitle');
+  const detailFacts = document.getElementById('detailFacts');
+  const detailGallery = document.getElementById('detailGallery');
+  const detailDesc = document.getElementById('detailDesc');
+  const detailAmenities = document.getElementById('detailAmenities');
+  const detailRules = document.getElementById('detailRules');
+  const detailPrice = document.getElementById('detailPrice');
+  const detailBookBtn = document.getElementById('detailBookBtn');
+  const detailClose = document.getElementById('detailClose');
+
+  let activeDetailProp = null;
+
+  function openDetail(propId) {
+    const p = PROPERTIES[propId];
+    if (!p) return;
+    activeDetailProp = p;
+
+    detailHeroImg.src = p.hero;
+    detailHeroImg.alt = p.title;
+    detailLoc.textContent = p.location;
+    detailTitle.textContent = p.title;
+
+    detailFacts.innerHTML = p.facts.map(f => `<span>${f}</span>`).join('');
+
+    detailGallery.innerHTML = p.gallery.map(src =>
+      `<img src="${src}" alt="${p.title} photo" loading="lazy">`
+    ).join('');
+
+    detailDesc.textContent = p.description;
+
+    detailAmenities.innerHTML = p.amenities.map(a => `<li>${a}</li>`).join('');
+    detailRules.textContent = p.rules;
+
+    detailPrice.innerHTML = `<strong>$${p.rate}</strong> / night · ${p.nights}-night minimum`;
+
+    detailBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    detailBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    activeDetailProp = null;
+  }
+
+  document.querySelectorAll('.details-btn').forEach(btn => {
+    btn.addEventListener('click', () => openDetail(btn.dataset.propId));
+  });
+
+  detailClose.addEventListener('click', closeDetail);
+  detailBackdrop.addEventListener('click', (e) => {
+    if (e.target === detailBackdrop) closeDetail();
+  });
+
+  // Book Direct from inside the detail modal -> close detail, open checkout
+  detailBookBtn.addEventListener('click', () => {
+    if (!activeDetailProp) return;
+    const p = activeDetailProp;
+    closeDetail();
+    // Open checkout for this property (same logic as card button)
+    openStayCheckout({
+      prop: p.title,
+      location: p.location,
+      rate: p.rate,
+      nights: p.nights
+    });
+  });
+
+  /* ============================================================
+     CHECKOUT MODAL STATE
+     ============================================================ */
+  const backdrop = document.getElementById('checkoutBackdrop');
+  const title = document.getElementById('checkoutTitle');
+  const body = document.getElementById('checkoutBody');
+  const foot = document.getElementById('checkoutFoot');
+  const payBtn = document.getElementById('checkoutPay');
+  const cancelBtn = document.getElementById('checkoutCancel');
+  const closeBtn = document.getElementById('checkoutClose');
+
+  let currentCheckout = null;
+
+  function openCheckout() {
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCheckout() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    currentCheckout = null;
+    // restore default foot state for next open
+    payBtn.style.display = '';
+    payBtn.disabled = false;
+    payBtn.textContent = 'Pay Simulated';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.onclick = closeCheckout;
+    closeBtn.onclick = closeCheckout;
+  }
+
+  cancelBtn.addEventListener('click', closeCheckout);
+  closeBtn.addEventListener('click', closeCheckout);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeCheckout();
+  });
+
+  /* ---------- RENDER CHECKOUT SUMMARY ---------- */
+  function renderSummary(lines, totalLabel, totalValue, note) {
+    let html = '';
+    lines.forEach(l => {
+      html += `<div class="summary-line">
+        <span class="lbl">${l.lbl}</span>
+        <span>${l.val}</span>
+      </div>`;
+    });
+    html += `<div class="summary-line total">
+      <span class="lbl">${totalLabel}</span>
+      <span>${totalValue}</span>
+    </div>`;
+    html += `<div class="card-mock">
+      <strong>Simulated payment gateway</strong>
+      ${note}
+    </div>
+    <div class="pay-row">
+      <div class="fg full">
+        <label>Card Number (demo)</label>
+        <input type="text" value="4242 4242 4242 4242" disabled>
+      </div>
+      <div class="fg">
+        <label>Expiry</label>
+        <input type="text" value="12/30" disabled>
+      </div>
+      <div class="fg">
+        <label>CVC</label>
+        <input type="text" value="123" disabled>
+      </div>
+    </div>`;
+    body.innerHTML = html;
+  }
+
+  /* ---------- STAY CHECKOUT (shared by card button + detail modal) ---------- */
+  function openStayCheckout({ prop, location, rate, nights }) {
+    const subtotal = rate * nights;
+    const cleaning = 180;
+    const serviceFee = Math.round(subtotal * 0.08);
+    const total = subtotal + cleaning + serviceFee;
+
+    currentCheckout = { type: 'stay', label: prop, total: total };
+
+    title.textContent = 'Book Direct — ' + prop;
+
+    renderSummary(
+      [
+        { lbl: 'Property', val: prop },
+        { lbl: 'Location', val: location },
+        { lbl: 'Rate', val: '$' + rate + ' / night' },
+        { lbl: 'Nights', val: nights },
+        { lbl: 'Cleaning', val: '$' + cleaning },
+        { lbl: 'Service fee (8%)', val: '$' + serviceFee }
+      ],
+      'Total due today',
+      '$' + total.toLocaleString(),
+      'No card is charged. This is a UI preview only.'
+    );
+
+    foot.style.display = 'flex';
+    payBtn.style.display = '';
+    payBtn.textContent = 'Pay Simulated';
+    payBtn.disabled = false;
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.onclick = closeCheckout;
+    closeBtn.onclick = closeCheckout;
+    openCheckout();
+  }
+
+  /* ---------- BOOK DIRECT FROM PROPERTY CARDS ---------- */
+  document.querySelectorAll('.book-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openStayCheckout({
+        prop: btn.dataset.prop,
+        location: btn.dataset.location,
+        rate: Number(btn.dataset.rate),
+        nights: Number(btn.dataset.nights)
+      });
+    });
+  });
+
+  /* ---------- SERVICE REQUEST SUBMIT ---------- */
+  const serviceForm = document.getElementById('serviceForm');
+  const svStatus = document.getElementById('sv-status');
+
+  serviceForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('sv-name').value.trim();
+    const email = document.getElementById('sv-email').value.trim();
+    const service = document.getElementById('sv-service').value;
+    const budget = document.getElementById('sv-budget').value;
+    const prop = document.getElementById('sv-property').value.trim();
+    const date = document.getElementById('sv-date').value;
+    const notes = document.getElementById('sv-notes').value.trim();
+
+    if (!name || !email || !service) {
+      alert('Please fill in your name, email, and the service needed.');
+      return;
+    }
+
+    const amount = budget ? Number(budget) : 250;
+
+    currentCheckout = { type: 'service', label: service, total: amount };
+
+    title.textContent = 'Service Request — ' + service;
+
+    renderSummary(
+      [
+        { lbl: 'Requested by', val: name },
+        { lbl: 'Service', val: service },
+        { lbl: 'Property', val: prop || '—' },
+        { lbl: 'Preferred date', val: date || 'Flexible' },
+        { lbl: 'Notes', val: notes ? (notes.length > 40 ? notes.slice(0, 40) + '…' : notes) : '—' }
+      ],
+      'Authorisation hold (estimated)',
+      '$' + amount.toLocaleString(),
+      'Simulated authorisation only — no funds are moved. A LuxeStay team member will be in contact shortly to finalize the details.'
+    );
+
+    foot.style.display = 'flex';
+    payBtn.style.display = '';
+    payBtn.textContent = 'Authorize Simulated';
+    payBtn.disabled = false;
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.onclick = closeCheckout;
+    closeBtn.onclick = closeCheckout;
+    openCheckout();
+  });
+
+  /* ---------- MOCK PAYMENT ---------- */
+  payBtn.addEventListener('click', () => {
+    if (!currentCheckout) return;
+    payBtn.disabled = true;
+    payBtn.textContent = 'Processing…';
+
+    setTimeout(() => {
+      const label = currentCheckout.label;
+      const total = currentCheckout.total;
+      const wasStay = currentCheckout.type === 'stay';
+
+      body.innerHTML = `
+        <div class="success-box">
+          <div class="check">✓</div>
+          <h4>${wasStay ? 'Booking simulated' : 'Request simulated'}</h4>
+          <p>
+            ${wasStay
+              ? `Your simulated reservation for <strong>${label}</strong> has been recorded in this preview.`
+              : `Your simulated service request for <strong>${label}</strong> has been recorded in this preview.`}
+            <br>Total shown: <strong>$${total.toLocaleString()}</strong>.
+            <br><br>
+            ${wasStay
+              ? 'No payment was taken. This is a UI preview only.'
+              : 'No payment was taken. No vendor was booked. A LuxeStay team member will be in contact shortly to finalize the details.'}
+          </p>
+        </div>
+      `;
+
+      foot.style.display = 'flex';
+      cancelBtn.textContent = 'Close';
+      payBtn.style.display = 'none';
+      cancelBtn.onclick = closeCheckout;
+      closeBtn.onclick = closeCheckout;
+    }, 1100);
+  });
+
+  /* ---------- ESC KEY CLOSES WHATEVER IS OPEN ---------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (backdrop.classList.contains('open')) closeCheckout();
+    else if (detailBackdrop.classList.contains('open')) closeDetail();
+  });
+
+})();
+</script>
+
+</body>
+</html>
