@@ -6,335 +6,456 @@
         <title>LuxeStay — Site Preview</title>
         <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-      :root {
-        --ink:#0e1a1f; --ink-soft:#33444b; --muted:#6b7d84; --line:#e3e8ea;
-          --bg:#ffffff; --bg-soft:#f6f8f9; --gold:#c8a24a; --gold-dark:#a9862f;
-          --aqua:#37b6c4; --aqua-dark:#1f8a97; --danger:#c0392b; --danger-soft:#fdecea;
-          --success:#2a9d6f; --success-soft:#e8f6ef; --warn:#b37500; --warn-soft:#fff4e0;
-          --radius:10px; --shadow:0 1px 2px rgba(14,26,31,.06),0 8px 24px rgba(14,26,31,.06);
-      }
-      html { scroll-behavior:smooth; }
-      body { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--ink);
-        background:var(--bg); line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased; }
-      .container { max-width:1140px; margin:0 auto; padding:0 1.5rem; }
-      .section { padding:4.5rem 0; } .section-tight { padding:3rem 0; }
       
-      header { position:sticky; top:0; z-index:250; background:rgba(255,255,255,.96);
-        backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line); }
-      .nav-inner { display:flex; align-items:center; justify-content:space-between; height:60px; }
-      .brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; color:var(--ink); }
-      .brand img { height:40px; width:40px; object-fit:contain; display:block; }
-      .brand-text { display:flex; flex-direction:column; line-height:1.1; }
-      .brand-text .b1 { font-weight:700; letter-spacing:.04em; font-size:.95rem; }
-      .brand-text .b2 { font-size:.58rem; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }
-      .nav-links { display:flex; gap:1.75rem; list-style:none; font-size:.78rem;
-        letter-spacing:.1em; text-transform:uppercase; }
-      .nav-links a { color:var(--ink-soft); text-decoration:none; font-weight:500; cursor:pointer; }
-      .nav-links a:hover { color:var(--aqua-dark); }
-      .nav-cta { background:var(--gold); color:#fff!important; padding:.55rem 1rem;
-          border-radius:6px; font-weight:600; }
-      .nav-cta:hover { background:var(--gold-dark); color:#fff!important; }
-          
-          .hero { padding:3.5rem 0 4rem; border-bottom:1px solid var(--line); }
-        .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:center; }
-        .eyebrow { display:inline-block; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
-          color:var(--gold-dark); font-weight:700; margin-bottom:1rem;
-          padding:.3rem .7rem; border:1px solid var(--gold); border-radius:999px; }
-        .hero h1 { font-size:2.9rem; font-weight:600; letter-spacing:-.02em; line-height:1.12; margin-bottom:1.1rem; }
-        .hero h1 em { font-style:normal; color:var(--aqua-dark); }
-        .hero p { color:var(--ink-soft); font-size:1.05rem; max-width:52ch; margin-bottom:1.75rem; }
-        .hero-actions { display:flex; gap:.9rem; flex-wrap:wrap; }
+      :root {
+        --ink: #0e1a1f;
+          --ink-soft: #33444b;
+          --muted: #6b7d84;
+          --line: #e3e8ea;
+          --bg: #ffffff;
+          --bg-soft: #f6f8f9;
+          --gold: #c8a24a;
+          --gold-dark: #a9862f;
+          --aqua: #37b6c4;
+          --aqua-dark: #1f8a97;
+          --danger: #c0392b;
+          --danger-soft: #fdecea;
+          --success: #2a9d6f;
+          --success-soft: #e8f6ef;
+          --radius: 10px;
+        --shadow: 0 1px 2px rgba(14,26,31,.06), 0 8px 24px rgba(14,26,31,.06);
+      }
+      
+      html { scroll-behavior: smooth; }
+      
+      body {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
+      .section { padding: 4.5rem 0; }
+      .section-tight { padding: 3rem 0; }
+      
+      /* ---------- HEADER ---------- */
+        header {
+          position: sticky; top: 0; z-index: 250;
+          background: rgba(255,255,255,.96);
+          backdrop-filter: saturate(180%) blur(8px);
+          border-bottom: 1px solid var(--line);
+        }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 60px;
+      }
+      .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
+      .brand img { height: 40px; width: 40px; object-fit: contain; display: block; }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+      .brand-text .b1 { font-weight: 700; letter-spacing: .04em; font-size: .95rem; }
+      .brand-text .b2 { font-size: .58rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+      
+      .nav-links { display: flex; gap: 1.75rem; list-style: none; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+      .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color .2s; cursor: pointer; }
+      .nav-links a:hover { color: var(--aqua-dark); }
+      .nav-cta {
+        background: var(--gold); color: #fff !important; padding: .55rem 1rem;
+          border-radius: 6px; font-weight: 600; transition: background .2s;
+      }
+      .nav-cta:hover { background: var(--gold-dark); color: #fff !important; }
+          .nav-user {
+            display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem;
+            letter-spacing: .06em; color: var(--ink-soft); font-weight: 500;
+          }
+        .nav-user .Alicetar {
+          width: 26px; height: 26px; border-radius: 50%; background: var(--aqua);
+          color: #fff; display: inline-flex; align-items: center; justify-content: center;
+            font-size: .7rem; font-weight: 700;
+        }
+        .nav-user .signout { color: var(--muted); cursor: pointer; text-decoration: underline; }
         
-        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.5rem;
-          border-radius:8px; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
-          font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer;
-          font-family:inherit; transition:all .2s; background:transparent; color:var(--ink); }
-        .btn-primary { background:var(--ink); color:#fff; } .btn-primary:hover { background:var(--aqua-dark); }
-            .btn-gold { background:var(--gold); color:#fff; } .btn-gold:hover { background:var(--gold-dark); }
-                .btn-outline { border-color:var(--ink); color:var(--ink); } .btn-outline:hover { background:var(--bg-soft); }
-              .btn-sm { padding:.45rem .9rem; font-size:.7rem; }
-              .btn:disabled { opacity:.6; cursor:not-allowed; }
-              .hero-media img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius);
-                box-shadow:var(--shadow); display:block; }
+        /* ---------- HERO ---------- */
+          .hero { padding: 3.5rem 0 4rem; border-bottom: 1px solid var(--line); }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
+        .eyebrow {
+          display: inline-block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+          color: var(--gold-dark); font-weight: 700; margin-bottom: 1rem;
+          padding: .3rem .7rem; border: 1px solid var(--gold); border-radius: 999px;
+        }
+        .hero h1 { font-size: 2.9rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 1.1rem; }
+        .hero h1 em { font-style: normal; color: var(--aqua-dark); }
+        .hero p { color: var(--ink-soft); font-size: 1.05rem; max-width: 52ch; margin-bottom: 1.75rem; }
+        .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+        
+        .btn {
+          display: inline-flex; align-items: center; gap: .5rem;
+          padding: .8rem 1.5rem; border-radius: 8px; font-size: .8rem;
+          letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+          text-decoration: none; border: 1px solid transparent; cursor: pointer;
+          font-family: inherit; transition: all .2s; background: transparent; color: var(--ink);
+        }
+        .btn-primary { background: var(--ink); color: #fff; }
+            .btn-primary:hover { background: var(--aqua-dark); }
+          .btn-gold { background: var(--gold); color: #fff; }
+              .btn-gold:hover { background: var(--gold-dark); }
+            .btn-outline { border-color: var(--ink); color: var(--ink); }
+            .btn-outline:hover { background: var(--bg-soft); }
+            .btn-sm { padding: .45rem .9rem; font-size: .7rem; }
+            .btn:disabled { opacity: .6; cursor: not-allowed; }
+            
+            .hero-media { position: relative; }
+            .hero-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+            
+            /* ---------- SECTION HEADINGS ---------- */
+              .sec-head { margin-bottom: 2.5rem; max-width: 62ch; }
+            .sec-head h2 { font-size: 2rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .5rem; }
+            .sec-head p { color: var(--muted); }
+            
+            /* ---------- SEGMENT TABS ---------- */
+              .segments { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+            .tab-row { display: flex; gap: .5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+            .tab-btn {
+              padding: .7rem 1.25rem; border-radius: 8px; border: 1px solid var(--line);
+              background: #fff; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+                font-weight: 600; cursor: pointer; color: var(--ink-soft); transition: all .2s;
+            }
+            .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+                
+                .panel { display: none; }
+              .panel.active { display: block; animation: fade .25s ease; }
+              @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none; } }
               
-              .sec-head { margin-bottom:2.5rem; max-width:62ch; }
-              .sec-head h2 { font-size:2rem; font-weight:600; letter-spacing:-.01em; margin-bottom:.5rem; }
-              .sec-head p { color:var(--muted); }
+              /* ---------- PROPERTY CARDS ---------- */
+                .prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+              .prop-card {
+                background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+                  overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+              }
+              .prop-img-wrap { position: relative; }
+              .prop-img-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+              .prop-tag {
+                position: absolute; top: .75rem; left: .75rem;
+                background: rgba(14,26,31,.82); color: #fff; font-size: .62rem;
+                  letter-spacing: .14em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 6px;
+              }
+              .prop-body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+              .prop-body h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .25rem; }
+              .prop-loc { font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .9rem; }
+              .prop-meta { display: flex; gap: 1rem; font-size: .82rem; color: var(--ink-soft); margin-bottom: 1rem; flex-wrap: wrap; }
+              .prop-price { font-size: .9rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+              .prop-price strong { font-size: 1.25rem; color: var(--ink); font-weight: 700; }
+              .prop-actions { margin-top: auto; display: flex; gap: .6rem; flex-wrap: wrap; }
               
-              .segments { background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-              .tab-row { display:flex; gap:.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
-              .tab-btn { padding:.7rem 1.25rem; border-radius:8px; border:1px solid var(--line); background:#fff;
-                  font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
-                cursor:pointer; color:var(--ink-soft); transition:all .2s; }
-              .tab-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-                  .panel { display:none; } .panel.active { display:block; animation:fade .25s ease; }
-                @keyframes fade { from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:none;} }
-                
-                .prop-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
-                .prop-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-                    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; }
-                .prop-img-wrap { position:relative; }
-                .prop-img-wrap img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
-                .prop-tag { position:absolute; top:.75rem; left:.75rem; background:rgba(14,26,31,.82);
-                  color:#fff; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
-                    padding:.3rem .6rem; border-radius:6px; }
-                .prop-body { padding:1.4rem 1.4rem 1.6rem; display:flex; flex-direction:column; flex:1; }
-                .prop-body h3 { font-size:1.2rem; font-weight:600; margin-bottom:.25rem; }
-                .prop-loc { font-size:.78rem; color:var(--muted); letter-spacing:.08em;
-                  text-transform:uppercase; margin-bottom:.9rem; }
-                .prop-meta { display:flex; gap:1rem; font-size:.82rem; color:var(--ink-soft);
-                  margin-bottom:1rem; flex-wrap:wrap; }
-                .prop-price { font-size:.9rem; color:var(--ink-soft); margin-bottom:1.25rem; }
-                .prop-price strong { font-size:1.25rem; color:var(--ink); font-weight:700; }
-                .prop-actions { margin-top:auto; display:flex; gap:.6rem; flex-wrap:wrap; }
-                
-                .service-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2.25rem; }
-                .service-tile { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-                    padding:1.25rem 1rem; text-align:center; cursor:pointer; transition:all .2s; }
-                .service-tile:hover { border-color:var(--aqua); transform:translateY(-2px); box-shadow:var(--shadow); }
-                .service-tile .t-icon { font-size:1.5rem; margin-bottom:.5rem; display:block; }
-                .service-tile .t-name { font-size:.82rem; font-weight:600; letter-spacing:.04em; }
-                .service-tile .t-sub { font-size:.7rem; color:var(--muted); margin-top:.2rem; }
-                
-                .form-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-                    padding:2rem; box-shadow:var(--shadow); }
-                .form-card h3 { font-size:1.1rem; font-weight:600; margin-bottom:.35rem; }
-                .form-card .f-sub { font-size:.82rem; color:var(--muted); margin-bottom:1.5rem; }
-                .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-                .fg { display:flex; flex-direction:column; } .fg.full { grid-column:1/-1; }
-                .fg label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
-                  color:var(--muted); margin-bottom:.35rem; font-weight:600; }
-                .fg input, .fg select, .fg textarea { padding:.7rem .8rem; border:1px solid var(--line);
-                  border-radius:8px; font-family:inherit; font-size:.9rem; color:var(--ink);
-                  background:#fff; outline:none; }
-                    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--aqua); }
-                  .fg textarea { resize:vertical; min-height:84px; }
-                  .form-actions { margin-top:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
-                  
-                  .modal-backdrop { position:fixed; inset:0; background:rgba(14,26,31,.55); z-index:400;
-                    display:none; align-items:center; justify-content:center; padding:1.5rem; }
-                  .modal-backdrop.open { display:flex; }
-                  .modal { background:#fff; border-radius:12px; max-width:460px; width:100%;
-                      box-shadow:0 20px 60px rgba(0,0,0,.3); overflow:hidden; max-height:92vh; overflow-y:auto; }
-                  .modal-wide { max-width:880px; }
-                  .modal-head { padding:1.25rem 1.5rem; border-bottom:1px solid var(--line);
-                    display:flex; justify-content:space-between; align-items:center; }
-                  .modal-head h4 { font-size:1rem; font-weight:600; }
-                  .modal-close { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--muted); line-height:1; }
-                  .modal-body { padding:1.5rem; }
-                  .modal-foot { padding:1.25rem 1.5rem; border-top:1px solid var(--line);
-                    display:flex; gap:.75rem; justify-content:flex-end; }
-                  .summary-line { display:flex; justify-content:space-between; font-size:.88rem;
-                    padding:.55rem 0; border-bottom:1px dashed var(--line); }
-                  .summary-line.total { border-bottom:none; font-weight:700; font-size:1rem; padding-top:.9rem; }
-                  .summary-line .lbl { color:var(--muted); }
-                  .success-box { text-align:center; padding:2.5rem 1.5rem; }
-                  .success-box .check { width:56px; height:56px; border-radius:50%; background:var(--success-soft);
-                    color:var(--success); display:flex; align-items:center; justify-content:center;
-                    font-size:1.6rem; margin:0 auto 1rem; }
-                  .success-box h4 { font-size:1.15rem; margin-bottom:.4rem; }
-                  .success-box p { font-size:.85rem; color:var(--muted); }
-                  
-                  .detail-hero { position:relative; }
-                  .detail-hero img { width:100%; aspect-ratio:16/7; object-fit:cover; display:block; }
-                  .detail-close { position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,.94);
-                    border:none; border-radius:50%; width:38px; height:38px; font-size:1.3rem;
-                    line-height:1; cursor:pointer; color:var(--ink); display:flex;
-                    align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.2); }
-                  .detail-header { padding:1.75rem 2rem 1rem; }
-                  .detail-loc { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
-                    color:var(--gold-dark); font-weight:700; margin-bottom:.4rem; }
-                  .detail-header h2 { font-size:1.75rem; font-weight:600; letter-spacing:-.01em; margin-bottom:.75rem; }
-                  .detail-facts { display:flex; gap:1.25rem; flex-wrap:wrap; font-size:.85rem; color:var(--ink-soft); }
-                  .detail-body { padding:0 2rem 1.5rem; }
-                  .detail-section { margin-bottom:1.75rem; }
-                  .detail-section h4 { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
-                    color:var(--muted); margin-bottom:.75rem; font-weight:700; }
-                  .detail-section p { font-size:.92rem; color:var(--ink-soft); }
-                  .detail-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-bottom:1.75rem; }
-                  .detail-gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
-                  .amenity-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem .75rem; }
-                  .amenity-grid li { list-style:none; font-size:.86rem; color:var(--ink-soft);
-                    display:flex; align-items:center; gap:.5rem; }
-                  .amenity-grid li::before { content:'✓'; color:var(--aqua-dark); font-weight:700; font-size:.8rem; }
-                  .detail-footer { padding:1.25rem 2rem; border-top:1px solid var(--line); display:flex;
-                    justify-content:space-between; align-items:center; gap:1rem;
-                    background:var(--bg-soft); flex-wrap:wrap; }
-                  .detail-price { font-size:.88rem; color:var(--ink-soft); }
-                  .detail-price strong { font-size:1.35rem; color:var(--ink); font-weight:700; }
-                  
-                  .google-modal { max-width:420px; }
-                  .google-head { padding:1.5rem 1.5rem 1rem; text-align:center; }
-                  .google-logo { display:inline-flex; align-items:center; gap:.5rem; font-size:1.1rem;
-                    font-weight:600; color:var(--ink); margin-bottom:.5rem; }
-                  .google-logo .g { width:26px; height:26px; border-radius:50%; background:#4285f4; color:#fff;
-                      display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
-                  .google-head h4 { font-size:1.1rem; font-weight:500; margin-bottom:.25rem; }
-                  .google-head p { font-size:.82rem; color:var(--muted); }
-                  .google-accounts { padding:.5rem 1.5rem 1.5rem; }
-                  .google-account { display:flex; align-items:center; gap:.75rem; padding:.75rem;
-                    border:1px solid var(--line); border-radius:8px; margin-bottom:.5rem;
-                    cursor:pointer; transition:all .2s; background:#fff; }
-                      .google-account:hover { border-color:var(--aqua); background:var(--bg-soft); }
-                    .google-account .avatar { width:36px; height:36px; border-radius:50%; background:var(--aqua);
-                      color:#fff; display:inline-flex; align-items:center; justify-content:center;
-                        font-weight:700; font-size:.8rem; flex-shrink:0; }
-                    .google-account .meta { text-align:left; }
-                    .google-account .meta .name { font-size:.88rem; font-weight:600; }
-                    .google-account .meta .email { font-size:.75rem; color:var(--muted); }
+              /* ---------- SERVICE MARKETPLACE ---------- */
+                .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.25rem; }
+              .service-tile {
+                background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+                  padding: 1.25rem 1rem; text-align: center; cursor: pointer; transition: all .2s;
+              }
+              .service-tile:hover { border-color: var(--aqua); transform: translateY(-2px); box-shadow: var(--shadow); }
+              .service-tile .t-icon { font-size: 1.5rem; margin-bottom: .5rem; display: block; }
+              .service-tile .t-name { font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+              .service-tile .t-sub { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
+              
+              /* ---------- FORMS ---------- */
+                .form-card {
+                  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+                    padding: 2rem; box-shadow: var(--shadow);
+                }
+              .form-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .35rem; }
+              .form-card .f-sub { font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem; }
+              .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+              .fg { display: flex; flex-direction: column; }
+              .fg.full { grid-column: 1 / -1; }
+              .fg label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; font-weight: 600; }
+              .fg input, .fg select, .fg textarea {
+                padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px;
+                font-family: inherit; font-size: .9rem; color: var(--ink); background: #fff; outline: none;
+                  transition: border-color .2s;
+              }
+              .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--aqua); }
+              .fg textarea { resize: vertical; min-height: 84px; }
+              .form-actions { margin-top: 1.5rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+              
+              /* ---------- MODAL ---------- */
+                .modal-backdrop {
+                  position: fixed; inset: 0; background: rgba(14,26,31,.55); z-index: 400;
+                  display: none; align-items: center; justify-content: center; padding: 1.5rem;
+                }
+              .modal-backdrop.open { display: flex; }
+              .modal {
+                background: #fff; border-radius: 12px; max-width: 460px; width: 100%;
+                  box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden; max-height: 92vh; overflow-y: auto;
+              }
+              .modal-wide { max-width: 880px; }
+              .modal-head {
+                padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);
+                display: flex; justify-content: space-between; align-items: center;
+              }
+              .modal-head h4 { font-size: 1rem; font-weight: 600; }
+              .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; }
+              .modal-body { padding: 1.5rem; }
+              .modal-foot { padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); display: flex; gap: .75rem; justify-content: flex-end; }
+              
+              .summary-line { display: flex; justify-content: space-between; font-size: .88rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
+              .summary-line.total { border-bottom: none; font-weight: 700; font-size: 1rem; padding-top: .9rem; }
+              .summary-line .lbl { color: var(--muted); }
+              
+              /* ---------- SUCCESS ---------- */
+                .success-box { text-align: center; padding: 2.5rem 1.5rem; }
+              .success-box .check {
+                width: 56px; height: 56px; border-radius: 50%; background: var(--success-soft);
+                color: var(--success); display: flex; align-items: center; justify-content: center;
+                font-size: 1.6rem; margin: 0 auto 1rem;
+              }
+              .success-box h4 { font-size: 1.15rem; margin-bottom: .4rem; }
+              .success-box p { font-size: .85rem; color: var(--muted); }
+              
+              /* ---------- PROPERTY DETAIL ---------- */
+                .detail-hero { position: relative; }
+              .detail-hero img { width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block; }
+              .detail-close {
+                position: absolute; top: 1rem; right: 1rem;
+                background: rgba(255,255,255,.94); border: none; border-radius: 50%;
+                width: 38px; height: 38px; font-size: 1.3rem; line-height: 1; cursor: pointer;
+                color: var(--ink); display: flex; align-items: center; justify-content: center;
+                box-shadow: 0 2px 8px rgba(0,0,0,.2);
+              }
+              .detail-header { padding: 1.75rem 2rem 1rem; }
+              .detail-loc { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .4rem; }
+              .detail-header h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .75rem; }
+              .detail-facts { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; color: var(--ink-soft); }
+              .detail-body { padding: 0 2rem 1.5rem; }
+              .detail-section { margin-bottom: 1.75rem; }
+              .detail-section h4 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; font-weight: 700; }
+              .detail-section p { font-size: .92rem; color: var(--ink-soft); }
+              .detail-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.75rem; }
+              .detail-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
+              .amenity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem .75rem; }
+              .amenity-grid li { list-style: none; font-size: .86rem; color: var(--ink-soft); display: flex; align-items: center; gap: .5rem; }
+              .amenity-grid li::before { content: '✓'; color: var(--aqua-dark); font-weight: 700; font-size: .8rem; }
+              .detail-footer {
+                padding: 1.25rem 2rem; border-top: 1px solid var(--line);
+                display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+                background: var(--bg-soft); flex-wrap: wrap;
+              }
+              .detail-price { font-size: .88rem; color: var(--ink-soft); }
+              .detail-price strong { font-size: 1.35rem; color: var(--ink); font-weight: 700; }
+              
+              /* ---------- GOOGLE SIGN-IN MODAL ---------- */
+                .google-modal { max-width: 420px; }
+              .google-head {
+                padding: 1.5rem 1.5rem 1rem; text-align: center; border-bottom: none;
+              }
+              .google-logo {
+                display: inline-flex; align-items: center; gap: .5rem; font-size: 1.1rem;
+                font-weight: 600; color: var(--ink); margin-bottom: .5rem;
+              }
+              .google-logo .g {
+                width: 26px; height: 26px; border-radius: 50%; background: #4285f4;
+                  color: #fff; display: inline-flex; align-items: center; justify-content: center;
+                  font-weight: 700; font-size: .85rem;
+              }
+              .google-head h4 { font-size: 1.1rem; font-weight: 500; margin-bottom: .25rem; }
+              .google-head p { font-size: .82rem; color: var(--muted); }
+              .google-accounts { padding: .5rem 1.5rem 1.5rem; }
+              .google-account {
+                display: flex; align-items: center; gap: .75rem; padding: .75rem;
+                border: 1px solid var(--line); border-radius: 8px; margin-bottom: .5rem;
+                cursor: pointer; transition: all .2s; background: #fff;
+              }
+              .google-account:hover { border-color: var(--aqua); background: var(--bg-soft); }
+              .google-account .Alicetar {
+                width: 36px; height: 36px; border-radius: 50%; background: var(--aqua);
+                color: #fff; display: inline-flex; align-items: center; justify-content: center;
+                  font-weight: 700; font-size: .8rem; flex-shrink: 0;
+              }
+              .google-account .meta { text-align: left; }
+              .google-account .meta .name { font-size: .88rem; font-weight: 600; }
+              .google-account .meta .email { font-size: .75rem; color: var(--muted); }
+              .google-account .role-tag {
+                margin-left: auto; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+                padding: .2rem .5rem; border-radius: 999px; background: var(--bg-soft);
+                border: 1px solid var(--line); color: var(--muted); font-weight: 600;
+              }
+              
+              /* ---------- PORTAL LAYOUT ---------- */
+                .portal-shell { display: none; }
+              .portal-shell.active { display: block; }
+              
+              .portal-header {
+                background: var(--ink); color: #fff; padding: 1.5rem 0;
+              }
+              .portal-header .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+              .portal-title { font-size: 1.25rem; font-weight: 600; letter-spacing: .02em; }
+              .portal-subtitle { font-size: .78rem; color: #9fb0b5; letter-spacing: .1em; text-transform: uppercase; margin-top: .2rem; }
+                  .portal-header .portal-user { font-size: .82rem; color: #cfd8db; }
+                      
+                      .portal-body { padding: 2.5rem 0 3rem; background: var(--bg-soft); min-height: 60vh; }
                     
-                    .portal-shell { display:none; } .portal-shell.active { display:block; }
-                    .portal-header { background:var(--ink); color:#fff; padding:1.5rem 0; }
-                        .portal-header .container { display:flex; align-items:center; justify-content:space-between;
-                          gap:1rem; flex-wrap:wrap; }
-                      .portal-title { font-size:1.25rem; font-weight:600; letter-spacing:.02em; }
-                      .portal-subtitle { font-size:.78rem; color:#9fb0b5; letter-spacing:.1em;
-                          text-transform:uppercase; margin-top:.2rem; }
-                      .portal-header .portal-user { font-size:.82rem; color:#cfd8db; }
-                          .portal-body { padding:2.5rem 0 3rem; background:var(--bg-soft); min-height:60vh; }
-                        .portal-tabs { display:flex; gap:.5rem; margin-bottom:1.75rem; flex-wrap:wrap; }
-                        .portal-tab { padding:.6rem 1rem; border-radius:8px; border:1px solid var(--line);
-                          background:#fff; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase;
-                            font-weight:600; cursor:pointer; color:var(--ink-soft); }
-                        .portal-tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-                            .portal-panel { display:none; } .portal-panel.active { display:block; }
-                          
-                          .data-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-                              box-shadow:var(--shadow); overflow:hidden; }
-                          .data-card-head { padding:1rem 1.25rem; border-bottom:1px solid var(--line);
-                            display:flex; justify-content:space-between; align-items:center;
-                            gap:1rem; flex-wrap:wrap; }
-                          .data-card-head h3 { font-size:.95rem; font-weight:600; }
-                          .data-card-head .meta { font-size:.75rem; color:var(--muted); }
-                          table.data { width:100%; border-collapse:collapse; font-size:.84rem; }
-                          table.data th { text-align:left; padding:.75rem 1rem; font-size:.68rem; letter-spacing:.12em;
-                            text-transform:uppercase; color:var(--muted); font-weight:700;
-                            border-bottom:1px solid var(--line); background:var(--bg-soft); }
-                          table.data td { padding:.8rem 1rem; border-bottom:1px solid var(--line); vertical-align:middle; }
-                          table.data tr:last-child td { border-bottom:none; }
-                          table.data tr:hover td { background:var(--bg-soft); }
-                          
-                          .pill { display:inline-block; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase;
-                            padding:.22rem .55rem; border-radius:999px; font-weight:700; }
-                          .pill-pending { background:var(--warn-soft); color:var(--warn); }
-                          .pill-confirmed { background:var(--success-soft); color:var(--success); }
-                          .pill-cancelled { background:var(--danger-soft); color:var(--danger); }
-                          .pill-submitted { background:#e8eefc; color:#2c4a9e; }
-                              .pill-assigned { background:var(--warn-soft); color:var(--warn); }
-                            .pill-in_progress { background:var(--success-soft); color:var(--success); }
-                            .pill-completed { background:var(--success-soft); color:var(--success); }
-                            .pill-active { background:var(--success-soft); color:var(--success); }
-                            .pill-disabled { background:var(--danger-soft); color:var(--danger); }
-                            .pill-admin { background:var(--ink); color:#fff; }
-                                
-                                .empty-state { padding:3rem 1.5rem; text-align:center; color:var(--muted); font-size:.88rem; }
-                              .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.75rem; }
-                              .kpi { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
-                                  padding:1.25rem; box-shadow:var(--shadow); }
-                              .kpi .k-label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
-                                color:var(--muted); font-weight:700; margin-bottom:.4rem; }
-                              .kpi .k-value { font-size:1.5rem; font-weight:700; letter-spacing:-.01em; }
-                              .kpi .k-sub { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
-                              
-                              .toast { position:fixed; bottom:1.5rem; right:1.5rem; z-index:500; background:var(--ink);
-                                color:#fff; padding:.9rem 1.25rem; border-radius:8px; font-size:.85rem;
-                                  box-shadow:0 10px 30px rgba(0,0,0,.25); opacity:0; transform:translateY(10px);
-                                transition:all .25s; pointer-events:none; max-width:340px; }
-                              .toast.show { opacity:1; transform:none; }
-                              
-                              footer { border-top:1px solid var(--line); padding:3rem 0 2.5rem; background:var(--bg-soft); }
-                              .footer-grid { display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
-                              .footer-brand { font-weight:700; letter-spacing:.04em; margin-bottom:.3rem; }
-                              .footer-note { font-size:.74rem; color:var(--muted); margin-top:2rem; padding-top:1.25rem;
-                                border-top:1px solid var(--line); display:flex; justify-content:space-between;
-                                flex-wrap:wrap; gap:.5rem; }
-                              
-                              /* Calendar grid (admin) */
-                                .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; }
-                              .cal-cell { aspect-ratio:1; border:1px solid var(--line); border-radius:6px;
-                                display:flex; align-items:center; justify-content:center; font-size:.78rem;
-                                cursor:pointer; background:#fff; transition:all .15s; }
-                                  .cal-cell:hover { border-color:var(--aqua); }
-                                .cal-cell.blocked { background:var(--danger-soft); color:var(--danger); border-color:var(--danger); font-weight:600; }
-                                .cal-cell.booking { background:var(--success-soft); color:var(--success); border-color:var(--success); font-weight:600; }
-                                .cal-cell.empty { background:transparent; border:none; cursor:default; }
-                                .cal-legend { display:flex; gap:1rem; font-size:.72rem; color:var(--muted); margin-top:1rem; flex-wrap:wrap; }
-                                .cal-legend .sw { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:.35rem; vertical-align:middle; }
-                                
-                                .sync-row { display:flex; gap:.75rem; align-items:center; margin-bottom:.75rem; flex-wrap:wrap; }
-                                .sync-row input { flex:1; min-width:240px; padding:.6rem .8rem; border:1px solid var(--line);
-                                  border-radius:8px; font-family:monospace; font-size:.8rem; background:var(--bg-soft); }
-                                .sync-label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
-                                  color:var(--muted); font-weight:700; margin-bottom:.35rem; }
-                                
-                                @media (max-width:900px) {
-                                  .hero-grid { grid-template-columns:1fr; gap:2rem; } .hero h1 { font-size:2.2rem; }
-                                  .prop-grid { grid-template-columns:1fr; } .service-grid { grid-template-columns:repeat(2,1fr); }
-                                  .form-grid { grid-template-columns:1fr; } .nav-links { display:none; }
-                                  .section { padding:3.25rem 0; } .sec-head h2 { font-size:1.6rem; }
-                                  .detail-header, .detail-body, .detail-footer { padding-left:1.25rem; padding-right:1.25rem; }
-                                  .detail-gallery { grid-template-columns:repeat(2,1fr); }
-                                  .kpi-row { grid-template-columns:repeat(2,1fr); }
-                                }
-                                @media (max-width:600px) {
-                                  .service-grid { grid-template-columns:1fr 1fr; } .brand-text .b2 { display:none; }
-                                  .amenity-grid { grid-template-columns:1fr; } .kpi-row { grid-template-columns:1fr; }
-                                  .data-card-head { flex-direction:column; align-items:flex-start; }
-                                  table.data { font-size:.78rem; }
-                                }
-                                </style>
-                                  </head>
-                                  <body>
-                                  
-                                  <!-- ============ PUBLIC SITE ============ -->
-                                  <div id="publicSite">
-                                  <header>
-                                  <div class="container nav-inner">
-                                  <a href="#top" class="brand">
-                                  <img src="logo_luxestay.png" alt="LuxeStay" onerror="this.style.display='none'">
-                                  <span class="brand-text">
-                                  <span class="b1">LUXESTAY</span>
-                                  <span class="b2">Property Management Services</span>
-                                  </span>
-                                  </a>
-                                  <ul class="nav-links">
-                                  <li><a href="#stays">Stays</a></li>
-                                  <li><a href="#services">Vendor Services</a></li>
-                                  <li><a id="navSignIn" class="nav-cta">Admin Sign In</a></li>
-                                  </ul>
-                                  </div>
-                                  </header>
-                                  
-                                  <section class="hero" id="top">
-                                  <div class="container hero-grid">
-                                  <div>
-                                  <span class="eyebrow">Exceptional Homes · Seamless Stays</span>
-                                  <h1>Book direct. <em>Request anything.</em></h1>
-                                  <p>LuxeStay manages a curated collection of coastal homes and connects owners to a vetted network of high-end service vendors — from private drivers and cleaning crews to maintenance and bespoke shopping.</p>
-                                  <div class="hero-actions">
-                                  <a href="#stays" class="btn btn-primary">Book a Stay</a>
-                                  <a href="#services" class="btn btn-outline">Request a Service</a>
-                                  </div>
-                                  </div>
-                                  <div class="hero-media">
-                                  <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80" alt="Luxury coastal villa">
-                                  </div>
-                                  </div>
-                                  </section>
-                                  
-                                  <section class="segments section-tight">
-                                  <div class="container">
-                                  <div class="tab-row">
-                                  <button class="tab-btn active" data-panel="panel-stays">I want to book a stay</button>
-                                  <button class="tab-btn" data-panel="panel-services">I want to request a service</button>
-                                  </div>
-                                  <div class="panel active" id="panel-stays">
-                                  <div class="sec-head">
-                                  <h2>Direct-booking stays</h2>
-                                  <p>Owner-managed coastal homes. Pick your dates, book in a couple of minutes, and we'll take care of the rest.</p>
+                    .portal-tabs { display: flex; gap: .5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+                    .portal-tab {
+                      padding: .6rem 1rem; border-radius: 8px; border: 1px solid var(--line);
+                      background: #fff; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+                        font-weight: 600; cursor: pointer; color: var(--ink-soft);
+                    }
+                    .portal-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+                        
+                        .portal-panel { display: none; }
+                      .portal-panel.active { display: block; }
+                      
+                      .data-card {
+                        background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+                          box-shadow: var(--shadow); overflow: hidden;
+                      }
+                      .data-card-head {
+                        padding: 1rem 1.25rem; border-bottom: 1px solid var(--line);
+                        display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+                      }
+                      .data-card-head h3 { font-size: .95rem; font-weight: 600; }
+                      .data-card-head .meta { font-size: .75rem; color: var(--muted); }
+                      
+                      table.data { width: 100%; border-collapse: collapse; font-size: .84rem; }
+                      table.data th {
+                        text-align: left; padding: .75rem 1rem; font-size: .68rem; letter-spacing: .12em;
+                        text-transform: uppercase; color: var(--muted); font-weight: 700;
+                        border-bottom: 1px solid var(--line); background: var(--bg-soft);
+                      }
+                      table.data td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+                      table.data tr:last-child td { border-bottom: none; }
+                      table.data tr:hover td { background: var(--bg-soft); }
+                      
+                      .pill {
+                        display: inline-block; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+                        padding: .22rem .55rem; border-radius: 999px; font-weight: 700;
+                      }
+                      .pill-pending { background: #fff4e0; color: #b37500; }
+                          .pill-confirmed { background: var(--success-soft); color: var(--success); }
+                        .pill-cancelled { background: var(--danger-soft); color: var(--danger); }
+                        .pill-submitted { background: #e8eefc; color: #2c4a9e; }
+                            .pill-assigned { background: #fff4e0; color: #b37500; }
+                                .pill-in_progress { background: #e8f6ef; color: var(--success); }
+                                    .pill-completed { background: #e8f6ef; color: var(--success); }
+                                        .pill-active { background: var(--success-soft); color: var(--success); }
+                                      .pill-disabled { background: var(--danger-soft); color: var(--danger); }
+                                      .pill-invited { background: #fff4e0; color: #b37500; }
+                                          .pill-owner { background: #e8eefc; color: #2c4a9e; }
+                                              .pill-manager { background: #f3e8fc; color: #6a2c9e; }
+                                                  .pill-vendor { background: #fff4e0; color: #b37500; }
+                                                      .pill-admin { background: var(--ink); color: #fff; }
+                                                          
+                                                          .empty-state {
+                                                            padding: 3rem 1.5rem; text-align: center; color: var(--muted); font-size: .88rem;
+                                                          }
+                                                        
+                                                        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.75rem; }
+                                                        .kpi {
+                                                          background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+                                                            padding: 1.25rem 1.25rem; box-shadow: var(--shadow);
+                                                        }
+                                                        .kpi .k-label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: .4rem; }
+                                                        .kpi .k-value { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+                                                        .kpi .k-sub { font-size: .72rem; color: var(--muted); margin-top: .2rem; }
+                                                        
+                                                        /* ---------- TOAST ---------- */
+                                                          .toast {
+                                                            position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 500;
+                                                            background: var(--ink); color: #fff; padding: .9rem 1.25rem; border-radius: 8px;
+                                                              font-size: .85rem; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+                                                            opacity: 0; transform: translateY(10px); transition: all .25s;
+                                                            pointer-events: none; max-width: 340px;
+                                                          }
+                                                        .toast.show { opacity: 1; transform: none; }
+                                                        
+                                                        /* ---------- FOOTER ---------- */
+                                                          footer { border-top: 1px solid var(--line); padding: 3rem 0 2.5rem; background: var(--bg-soft); }
+                                                        .footer-grid { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+                                                        .footer-brand { font-weight: 700; letter-spacing: .04em; margin-bottom: .3rem; }
+                                                        .footer-note { font-size: .74rem; color: var(--muted); margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+                                                        
+                                                        /* ---------- RESPONSIVE ---------- */
+                                                          @media (max-width: 900px) {
+                                                            .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+                                                            .hero h1 { font-size: 2.2rem; }
+                                                            .prop-grid { grid-template-columns: 1fr; }
+                                                            .service-grid { grid-template-columns: repeat(2, 1fr); }
+                                                            .form-grid { grid-template-columns: 1fr; }
+                                                            .nav-links { display: none; }
+                                                            .section { padding: 3.25rem 0; }
+                                                            .sec-head h2 { font-size: 1.6rem; }
+                                                            .detail-header, .detail-body, .detail-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+                                                            .detail-gallery { grid-template-columns: repeat(2, 1fr); }
+                                                            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+                                                          }
+                                                        @media (max-width: 600px) {
+                                                          .service-grid { grid-template-columns: 1fr 1fr; }
+                                                          .brand-text .b2 { display: none; }
+                                                          .amenity-grid { grid-template-columns: 1fr; }
+                                                          .kpi-row { grid-template-columns: 1fr; }
+                                                          .data-card-head { flex-direction: column; align-items: flex-start; }
+                                                          table.data { font-size: .78rem; }
+                                                        }
+                                                        </style>
+                                                          </head>
+                                                          <body>
+                                                          
+                                                          <!-- ============================================================
+                                                          PUBLIC SITE
+                                                        ============================================================ -->
+                                                          <div id="publicSite">
+                                                          
+                                                          <header>
+                                                          <div class="container nav-inner">
+                                                          <a href="#top" class="brand">
+                                                          <img src="logo_luxestay.png" alt="LuxeStay" onerror="this.style.display='none'">
+                                                          <span class="brand-text">
+                                                          <span class="b1">LUXESTAY</span>
+                                                          <span class="b2">Property Management Services</span>
+                                                          </span>
+                                                          </a>
+                                                          <ul class="nav-links">
+                                                          <li><a href="#stays">Stays</a></li>
+                                                          <li><a href="#services">Vendor Services</a></li>
+                                                          <li><a id="navSignIn" class="nav-cta">Sign In</a></li>
+                                                          </ul>
+                                                          </div>
+                                                          </header>
+                                                          
+                                                          <section class="hero" id="top">
+                                                          <div class="container hero-grid">
+                                                          <div>
+                                                          <span class="eyebrow">Exceptional Homes · Seamless Stays</span>
+                                                          <h1>Book direct. <em>Request anything.</em></h1>
+                                                          <p>LuxeStay manages a curated collection of coastal homes and connects owners to a vetted network of high-end service vendors — from private drivers and cleaning crews to maintenance and bespoke shopping.</p>
+                                                          <div class="hero-actions">
+                                                          <a href="#stays" class="btn btn-primary">Book a Stay</a>
+                                                          <a href="#services" class="btn btn-outline">Request a Service</a>
+                                                          </div>
+                                                          </div>
+                                                          <div class="hero-media">
+                                                          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80" alt="Luxury coastal villa">
+                                                          </div>
+                                                          </div>
+                                                          </section>
+                                                          
+                                                          <section class="segments section-tight">
+                                                          <div class="container">
+                                                          <div class="tab-row">
+                                                          <button class="tab-btn active" data-panel="panel-stays">I want to book a stay</button>
+                                                          <button class="tab-btn" data-panel="panel-services">I want to request a service</button>
+                                                          </div>
+                                                          
+                                                          <div class="panel active" id="panel-stays">
+                                                          <div class="sec-head">
+                                                          <h2>Direct-booking stays</h2>
+                                                          <p>Owner-managed coastal homes. Pick your dates, book in a couple of minutes, and we'll take care of the rest.</p>
         </div>
         <div class="prop-grid" id="staysList"></div>
       </div>
+
       <div class="panel" id="panel-services">
         <div class="sec-head">
           <h2>Vetted vendor services</h2>
@@ -346,21 +467,44 @@
           <div class="f-sub">Tell us what you need and a LuxeStay team member will be in contact shortly to finalize the details and match you with a vetted vendor.</div>
           <form id="serviceForm" novalidate>
             <div class="form-grid">
-              <div class="fg"><label for="sv-name">Your Name</label><input type="text" id="sv-name" required placeholder="Jane Smith"></div>
-              <div class="fg"><label for="sv-email">Email</label><input type="email" id="sv-email" required placeholder="jane@example.com"></div>
-              <div class="fg"><label for="sv-property">Property</label><select id="sv-property"><option value="">Select a property…</option></select></div>
-              <div class="fg"><label for="sv-service">Service Needed</label>
+              <div class="fg">
+                <label for="sv-name">Your Name</label>
+                <input type="text" id="sv-name" required placeholder="Jane Smith">
+              </div>
+              <div class="fg">
+                <label for="sv-email">Email</label>
+                <input type="email" id="sv-email" required placeholder="jane@example.com">
+              </div>
+              <div class="fg">
+                <label for="sv-property">Property (optional)</label>
+                <input type="text" id="sv-property" placeholder="Cable Beach Villa">
+              </div>
+              <div class="fg">
+                <label for="sv-service">Service Needed</label>
                 <select id="sv-service" required>
                   <option value="">Select a service…</option>
-                  <option>Cleaning & Turnover</option><option>Airport Transfer</option>
-                  <option>Private Driver</option><option>Maintenance</option>
-                  <option>Grocery & Shopping</option><option>Private Chef</option>
-                  <option>Spa & Wellness</option><option>Other / Custom</option>
+                  <option>Cleaning & Turnover</option>
+                  <option>Airport Transfer</option>
+                  <option>Private Driver</option>
+                  <option>Maintenance</option>
+                  <option>Grocery & Shopping</option>
+                  <option>Private Chef</option>
+                  <option>Spa & Wellness</option>
+                  <option>Other / Custom</option>
                 </select>
               </div>
-              <div class="fg"><label for="sv-date">Preferred Date</label><input type="date" id="sv-date"></div>
-              <div class="fg"><label for="sv-budget">Estimated Budget (USD)</label><input type="number" id="sv-budget" min="0" step="10" placeholder="250"></div>
-              <div class="fg full"><label for="sv-notes">Details</label><textarea id="sv-notes" placeholder="Tell us about the property, timing, or any special requests."></textarea></div>
+              <div class="fg">
+                <label for="sv-date">Preferred Date</label>
+                <input type="date" id="sv-date">
+              </div>
+              <div class="fg">
+                <label for="sv-budget">Estimated Budget (USD)</label>
+                <input type="number" id="sv-budget" min="0" step="10" placeholder="250">
+              </div>
+              <div class="fg full">
+                <label for="sv-notes">Details</label>
+                <textarea id="sv-notes" placeholder="Tell us about the property, timing, or any special requests."></textarea>
+              </div>
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary">Continue to Payment</button>
@@ -380,11 +524,13 @@
         </div>
         <div style="font-size:.82rem; line-height:1.9;">
           <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Contact</strong>
-          hello@luxestay.example<br>+1 (242) 000-0000
+          hello@luxestay.example<br>
+          +1 (242) 000-0000
         </div>
         <div style="font-size:.82rem; line-height:1.9;">
           <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Locations</strong>
-          Nassau · Bahamas<br>Exuma · Bahamas
+          Nassau · Bahamas<br>
+          Exuma · Bahamas
         </div>
       </div>
       <div class="footer-note">
@@ -395,13 +541,15 @@
   </footer>
 </div>
 
-<!-- ============ ADMIN PORTAL SHELL ============ -->
+<!-- ============================================================
+     PORTAL SHELL (shown after sign-in)
+     ============================================================ -->
 <div class="portal-shell" id="portalShell">
   <div class="portal-header">
     <div class="container">
       <div>
-        <div class="portal-title">Admin Portal</div>
-        <div class="portal-subtitle">Manage bookings, service requests, properties, calendar sync</div>
+        <div class="portal-title" id="portalTitle">Portal</div>
+        <div class="portal-subtitle" id="portalSubtitle"></div>
       </div>
       <div class="portal-user">
         <span id="portalUserName"></span> ·
@@ -419,7 +567,9 @@
   </div>
 </div>
 
-<!-- ============ PROPERTY DETAIL MODAL ============ -->
+<!-- ============================================================
+     PROPERTY DETAIL MODAL
+     ============================================================ -->
 <div class="modal-backdrop" id="detailBackdrop">
   <div class="modal modal-wide" role="dialog" aria-modal="true">
     <div class="detail-hero">
@@ -433,9 +583,18 @@
     </div>
     <div class="detail-body">
       <div class="detail-gallery" id="detailGallery"></div>
-      <div class="detail-section"><h4>About this home</h4><p id="detailDesc"></p></div>
-      <div class="detail-section"><h4>Amenities</h4><ul class="amenity-grid" id="detailAmenities"></ul></div>
-      <div class="detail-section"><h4>Good to know</h4><p id="detailRules"></p></div>
+      <div class="detail-section">
+        <h4>About this home</h4>
+        <p id="detailDesc"></p>
+      </div>
+      <div class="detail-section">
+        <h4>Amenities</h4>
+        <ul class="amenity-grid" id="detailAmenities"></ul>
+      </div>
+      <div class="detail-section">
+        <h4>Good to know</h4>
+        <p id="detailRules"></p>
+      </div>
     </div>
     <div class="detail-footer">
       <div class="detail-price" id="detailPrice"></div>
@@ -444,7 +603,9 @@
   </div>
 </div>
 
-<!-- ============ BOOKING / CHECKOUT MODAL ============ -->
+<!-- ============================================================
+     BOOKING / CHECKOUT MODAL
+     ============================================================ -->
 <div class="modal-backdrop" id="checkoutBackdrop">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
@@ -459,7 +620,9 @@
   </div>
 </div>
 
-<!-- ============ GOOGLE SIGN-IN MODAL ============ -->
+<!-- ============================================================
+     GOOGLE SIGN-IN MODAL
+     ============================================================ -->
 <div class="modal-backdrop" id="googleBackdrop">
   <div class="modal google-modal" role="dialog" aria-modal="true">
     <div class="modal-head" style="border-bottom:none;">
@@ -475,137 +638,128 @@
   </div>
 </div>
 
-<!-- ============ TOAST ============ -->
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
 <div class="toast" id="toast"></div>
 
 <script>
 (function () {
-  /* ============ IN-MEMORY DB ============ */
+  /* ============================================================
+     IN-MEMORY DATABASE
+     ============================================================ */
   const DB = {
     users: [
-      { id:1, name:'Ava Thompson',  email:'ava@luxestay.example',  role:'admin', status:'active' },
-      { id:2, name:'Roland Pratt',  email:'roland@luxestay.example', role:'admin', status:'active' }
+      { id: 1, name: 'Alice Thompson',    email: 'Alice@luxestay.example',    role: 'admin',   status: 'active', propertyIds: [] },
+      { id: 2, name: 'Marcus Reid',     email: 'marcus@luxestay.example', role: 'owner',   status: 'active', propertyIds: [1, 2] },
+      { id: 3, name: 'Priya Nair',      email: 'priya@luxestay.example',  role: 'manager', status: 'active', propertyIds: [1, 2] },
+      { id: 4, name: 'Devon Clarke',    email: 'devon@cleaning.example',  role: 'vendor',  status: 'active', propertyIds: [] },
+      { id: 5, name: 'Sofia Mendez',    email: 'sofia@drivers.example',   role: 'vendor',  status: 'active', propertyIds: [] },
+      { id: 6, name: 'Kenji Watanabe',  email: 'kenji@maint.example',     role: 'vendor',  status: 'invited', propertyIds: [] }
     ],
     properties: [
       {
-        id:1, title:'Cable Beach Villa', location:'Cable Beach, Nassau',
-        rate:480, nights:3, cleaning:180, serviceFeePct:0.08,
-        hero:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80',
-        gallery:[
+        id: 1,
+        title: 'Cable Beach Villa',
+        location: 'Cable Beach, Nassau',
+        rate: 480,
+        nights: 3,
+        cleaning: 180,
+        serviceFeePct: 0.08,
+        hero: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80',
+        gallery: [
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80',
           'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80',
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80'
         ],
-        facts:['4 bedrooms','3 baths','Sleeps 8','Beachfront'],
-        description:'A bright, modern villa steps from the sand on Cable Beach. Open-plan living opens onto a private terrace with plunge pool, while four bedrooms give everyone room to spread out.',
-        amenities:['Private plunge pool','Direct beach access','Full kitchen with island','Washer & dryer','Central air conditioning','High-speed Wi-Fi','Outdoor dining terrace','Free on-site parking'],
-        rules:'3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.',
-        icalIn:'https://www.airbnb.com/calendar/ical/12345678.ics?s=abc123',
-        icalOut:'https://luxestay.example/ical/property-1.ics',
-        lastSync:'2026-12-22 08:15'
+        facts: ['4 bedrooms', '3 baths', 'Sleeps 8', 'Beachfront'],
+        description: 'A bright, modern villa steps from the sand on Cable Beach. Open-plan living opens onto a private terrace with plunge pool, while four bedrooms give everyone room to spread out.',
+        amenities: ['Private plunge pool', 'Direct beach access', 'Full kitchen with island', 'Washer & dryer', 'Central air conditioning', 'High-speed Wi-Fi', 'Outdoor dining terrace', 'Free on-site parking'],
+        rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.'
       },
       {
-        id:2, title:'Exuma Sound Cottage', location:'George Town, Exuma',
-        rate:360, nights:3, cleaning:140, serviceFeePct:0.08,
-        hero:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80',
-        gallery:[
+        id: 2,
+        title: 'Exuma Sound Cottage',
+        location: 'George Town, Exuma',
+        rate: 360,
+        nights: 3,
+        cleaning: 140,
+        serviceFeePct: 0.08,
+        hero: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80',
+        gallery: [
           'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80',
           'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80',
           'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80'
         ],
-        facts:['3 bedrooms','2 baths','Sleeps 6','Ocean view'],
-        description:'A calm, sunlit cottage looking out over Exuma Sound. Wake up to the water, spend the day exploring the cays, and come home to a wide porch made for slow evenings.',
-        amenities:['Ocean-view porch','Steps to the water','Full kitchen','Washer & dryer','Air conditioning','Wi-Fi','Outdoor shower','Free on-site parking'],
-        rules:'3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.',
-        icalIn:'https://www.airbnb.com/calendar/ical/87654321.ics?s=def456',
-        icalOut:'https://luxestay.example/ical/property-2.ics',
-        lastSync:'2026-12-22 08:15'
+        facts: ['3 bedrooms', '2 baths', 'Sleeps 6', 'Ocean view'],
+        description: 'A calm, sunlit cottage looking out over Exuma Sound. Wake up to the water, spend the day exploring the cays, and come home to a wide porch made for slow evenings.',
+        amenities: ['Ocean-view porch', 'Steps to the water', 'Full kitchen', 'Washer & dryer', 'Air conditioning', 'Wi-Fi', 'Outdoor shower', 'Free on-site parking'],
+        rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.'
       }
     ],
     bookings: [],
     serviceCategories: [
-      { name:'Cleaning & Turnover', icon:'✦', sub:'Pre/post-stay' },
-      { name:'Airport Transfer',    icon:'✈', sub:'Private pickup' },
-      { name:'Private Driver',      icon:'◈', sub:'Half / full day' },
-      { name:'Maintenance',         icon:'⚒', sub:'On-demand' },
-      { name:'Grocery & Shopping',  icon:'◆', sub:'Stocked on arrival' },
-      { name:'Private Chef',        icon:'◐', sub:'In-home dining' },
-      { name:'Spa & Wellness',      icon:'❋', sub:'In-home' },
-      { name:'Other / Custom',      icon:'＋', sub:'Tell us what you need' }
+      { name: 'Cleaning & Turnover', icon: '✦', sub: 'Pre/post-stay' },
+      { name: 'Airport Transfer',    icon: '✈', sub: 'Private pickup' },
+      { name: 'Private Driver',      icon: '◈', sub: 'Half / full day' },
+      { name: 'Maintenance',         icon: '⚒', sub: 'On-demand' },
+      { name: 'Grocery & Shopping',  icon: '◆', sub: 'Stocked on arrival' },
+      { name: 'Private Chef',        icon: '◐', sub: 'In-home dining' },
+      { name: 'Spa & Wellness',      icon: '❋', sub: 'In-home' },
+      { name: 'Other / Custom',      icon: '＋', sub: 'Tell us what you need' }
     ],
     serviceRequests: [],
-    blockedDates: [
-      // { propertyId, date, reason } -- seeded so the calendar shows something
-      { propertyId:1, date:'2027-01-14', reason:'Owner stay' },
-      { propertyId:1, date:'2027-01-15', reason:'Owner stay' },
-      { propertyId:1, date:'2027-01-16', reason:'Owner stay' },
-      { propertyId:2, date:'2027-01-22', reason:'Maintenance' },
-      { propertyId:2, date:'2027-01-23', reason:'Maintenance' }
-    ],
-    nextId: { booking:1001, service:2001 }
+    nextId: { booking: 1001, service: 2001, user: 7, property: 3 }
   };
 
-  const Session = { user:null };
+  const Session = { user: null };
 
-  /* ============ UTIL ============ */
-  const $ = (s,r)=> (r||document).querySelector(s);
-  const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
-  const fmtMoney = n => '$' + Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
-  const initials = n => n.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
-  const pill = (t,k)=> `<span class="pill pill-${k}">${t}</span>`;
-  const todayStr = ()=> new Date().toISOString().slice(0,10);
-  const addDays = (d,n)=> { const x = new Date(d); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
-  const dayName = d => new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short'});
-  const monthName = d => new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  /* ============================================================
+     UTIL
+     ============================================================ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+  function fmtMoney(n) { return '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function initials(name) { return name.split(' ').map(s => s[0]).slice(0,2).join('').toUpperCase(); }
+  function pill(text, kind) { return `<span class="pill pill-${kind}">${text}</span>`; }
+  function todayStr() { return new Date().toISOString().slice(0,10); }
 
   function toast(msg) {
-    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-                                clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'),2600);
-                              }
-                              
-                              function downloadCSV(filename, rows) {
-                                if (!rows.length) { toast('Nothing to export.'); return; }
-                                const headers = Object.keys(rows[0]);
-                                const esc = v => { const s = String(v==null?'':v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
-    const csv = [headers.join(',')].concat(rows.map(r=>headers.map(h=>esc(r[h])).join(','))).join('\n');
-    const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const el = $('#toast');
+                                                        el.textContent = msg;
+                                                        el.classList.add('show');
+                                                        clearTimeout(toast._t);
+                                                        toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+                                                      }
+                                                    
+                                                    /* ============================================================
+                                                      CSV EXPORT
+                                                    ============================================================ */
+                                                      function downloadCSV(filename, rows) {
+                                                        if (!rows.length) { toast('Nothing to export.'); return; }
+                                                        const headers = Object.keys(rows[0]);
+                                                        const esc = v => {
+                                                          const s = String(v == null ? '' : v);
+                                                          return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+    };
+    const csv = [headers.join(',')].concat(
+      rows.map(r => headers.map(h => esc(r[h])).join(','))
+    ).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href=url; a.download=filename;
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
     toast('Exported ' + filename);
   }
 
-  /* ============ AVAILABILITY (the real logic, in demo form) ============ */
-  // Returns true if a booking from checkIn to checkOut (exclusive) overlaps
-  // any existing confirmed/pending booking or blocked date for the property.
-  function datesOverlap(aStart, aEnd, bStart, bEnd) {
-    // aEnd and bEnd are checkout dates (exclusive)
-    return aStart < bEnd && bStart < aEnd;
-  }
-  function isPropertyAvailable(propertyId, checkIn, checkOut) {
-    // Check confirmed/pending bookings
-    const clash = DB.bookings.find(b =>
-      b.propertyId === propertyId &&
-      (b.status === 'confirmed' || b.status === 'pending_payment') &&
-      datesOverlap(checkIn, checkOut, b.checkIn, b.checkOut)
-    );
-    if (clash) return { ok:false, reason:'Booked ' + clash.checkIn + ' to ' + clash.checkOut };
-    // Check blocked dates (one per date, so check each date in range)
-    let d = new Date(checkIn);
-    const end = new Date(checkOut);
-    while (d < end) {
-      const ds = d.toISOString().slice(0,10);
-      const block = DB.blockedDates.find(x => x.propertyId === propertyId && x.date === ds);
-      if (block) return { ok:false, reason:'Blocked: ' + block.reason };
-      d.setDate(d.getDate()+1);
-    }
-    return { ok:true };
-  }
-
-  /* ============ PUBLIC: PROPERTIES ============ */
+  /* ============================================================
+     PUBLIC: PROPERTY LISTING
+     ============================================================ */
   function renderStays() {
-    $('#staysList').innerHTML = DB.properties.map(p => `
+    const wrap = $('#staysList');
+    wrap.innerHTML = DB.properties.map(p => `
       <article class="prop-card">
         <div class="prop-img-wrap">
           <img src="${p.hero}" alt="${p.title}">
@@ -614,7 +768,7 @@
         <div class="prop-body">
           <h3>${p.title}</h3>
           <div class="prop-loc">${p.location}</div>
-          <div class="prop-meta">${p.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+          <div class="prop-meta">${p.facts.map(f => `<span>${f}</span>`).join('')}</div>
           <div class="prop-price"><strong>${fmtMoney(p.rate)}</strong> / night · ${p.nights}-night minimum</div>
           <div class="prop-actions">
             <button class="btn btn-gold book-btn" data-prop-id="${p.id}">Book Direct</button>
@@ -623,8 +777,9 @@
         </div>
       </article>
     `).join('');
-    $$('.details-btn').forEach(b => b.addEventListener('click', ()=>openDetail(Number(b.dataset.propId))));
-    $$('.book-btn').forEach(b => b.addEventListener('click', ()=>openStayCheckout(Number(b.dataset.propId))));
+
+    $$('.details-btn', wrap).forEach(b => b.addEventListener('click', () => openDetail(Number(b.dataset.propId))));
+    $$('.book-btn', wrap).forEach(b => b.addEventListener('click', () => openStayCheckout(Number(b.dataset.propId))));
   }
 
   function renderServiceGrid() {
@@ -635,312 +790,452 @@
         <div class="t-sub">${c.sub}</div>
       </div>
     `).join('');
-    $$('.service-tile').forEach(tile => tile.addEventListener('click', ()=>{
-      const sel = $('#sv-service');
-      for (let i=0;i<sel.options.length;i++) if (sel.options[i].value===tile.dataset.service) { sel.selectedIndex=i; break; }
-      $('#serviceRequestCard').scrollIntoView({behavior:'smooth', block:'center'});
-    }));
-    // Populate property dropdown
-    const ps = $('#sv-property');
-    DB.properties.forEach(p => {
-      const o = document.createElement('option'); o.value = p.title; o.textContent = p.title;
-      ps.appendChild(o);
+
+    $$('.service-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        const sel = $('#sv-service');
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === tile.dataset.service) { sel.selectedIndex = i; break; }
+        }
+        $('#serviceRequestCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
   }
 
-  /* ============ PUBLIC: TABS ============ */
-  $$('.tab-btn').forEach(btn => btn.addEventListener('click', ()=>{
-    $$('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-    $$('.panel').forEach(p=>p.classList.remove('active'));
-    $('#'+btn.dataset.panel).classList.add('active');
-  }));
+  /* ============================================================
+     PUBLIC: TABS
+     ============================================================ */
+  $$('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.panel').forEach(p => p.classList.remove('active'));
+      $('#' + btn.dataset.panel).classList.add('active');
+    });
+  });
 
-  /* ============ PROPERTY DETAIL ============ */
+  /* ============================================================
+     PROPERTY DETAIL
+     ============================================================ */
   let activeDetailProp = null;
   function openDetail(propId) {
-    const p = DB.properties.find(x=>x.id===propId); if (!p) return;
+    const p = DB.properties.find(x => x.id === propId);
+    if (!p) return;
     activeDetailProp = p;
     $('#detailHeroImg').src = p.hero;
     $('#detailLoc').textContent = p.location;
     $('#detailTitle').textContent = p.title;
-    $('#detailFacts').innerHTML = p.facts.map(f=>`<span>${f}</span>`).join('');
-    $('#detailGallery').innerHTML = p.gallery.map(src=>`<img src="${src}" alt="">`).join('');
+    $('#detailFacts').innerHTML = p.facts.map(f => `<span>${f}</span>`).join('');
+    $('#detailGallery').innerHTML = p.gallery.map(src => `<img src="${src}" alt="">`).join('');
     $('#detailDesc').textContent = p.description;
-    $('#detailAmenities').innerHTML = p.amenities.map(a=>`<li>${a}</li>`).join('');
+    $('#detailAmenities').innerHTML = p.amenities.map(a => `<li>${a}</li>`).join('');
     $('#detailRules').textContent = p.rules;
     $('#detailPrice').innerHTML = `<strong>${fmtMoney(p.rate)}</strong> / night · ${p.nights}-night minimum`;
     $('#detailBackdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
   function closeDetail() {
-    $('#detailBackdrop').classList.remove('open'); document.body.style.overflow=''; activeDetailProp=null;
+    $('#detailBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+    activeDetailProp = null;
   }
   $('#detailClose').addEventListener('click', closeDetail);
-  $('#detailBackdrop').addEventListener('click', e=>{ if (e.target.id==='detailBackdrop') closeDetail(); });
-  $('#detailBookBtn').addEventListener('click', ()=>{
+  $('#detailBackdrop').addEventListener('click', e => { if (e.target.id === 'detailBackdrop') closeDetail(); });
+  $('#detailBookBtn').addEventListener('click', () => {
     if (!activeDetailProp) return;
-    const id = activeDetailProp.id; closeDetail(); openStayCheckout(id);
+    const id = activeDetailProp.id;
+    closeDetail();
+    openStayCheckout(id);
   });
 
-  /* ============ CHECKOUT ============ */
+  /* ============================================================
+     CHECKOUT MODAL
+     ============================================================ */
   const checkoutBackdrop = $('#checkoutBackdrop');
   let currentCheckout = null;
 
   function openCheckoutModal() {
-    checkoutBackdrop.classList.add('open'); document.body.style.overflow='hidden';
+    checkoutBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
   function closeCheckoutModal() {
-    checkoutBackdrop.classList.remove('open'); document.body.style.overflow='';
+    checkoutBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
     currentCheckout = null;
-    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
-    $('#checkoutPay').textContent='Pay with Kanoo';
-    $('#checkoutCancel').textContent='Cancel';
+    $('#checkoutPay').style.display = '';
+    $('#checkoutPay').disabled = false;
+    $('#checkoutPay').textContent = 'Pay with Kanoo';
+    $('#checkoutCancel').textContent = 'Cancel';
   }
   $('#checkoutClose').addEventListener('click', closeCheckoutModal);
   $('#checkoutCancel').addEventListener('click', closeCheckoutModal);
-  checkoutBackdrop.addEventListener('click', e=>{ if (e.target===checkoutBackdrop) closeCheckoutModal(); });
+  checkoutBackdrop.addEventListener('click', e => { if (e.target === checkoutBackdrop) closeCheckoutModal(); });
 
   function renderSummary(lines, totalLabel, totalValue) {
-    $('#checkoutBody').innerHTML = lines.map(l=>`
+    $('#checkoutBody').innerHTML = lines.map(l => `
       <div class="summary-line"><span class="lbl">${l.lbl}</span><span>${l.val}</span></div>
-    `).join('') + `<div class="summary-line total"><span class="lbl">${totalLabel}</span><span>${totalValue}</span></div>`;
+    `).join('') + `
+      <div class="summary-line total"><span class="lbl">${totalLabel}</span><span>${totalValue}</span></div>
+    `;
   }
 
   function openStayCheckout(propId) {
-    const p = DB.properties.find(x=>x.id===propId); if (!p) return;
-    const checkIn = addDays(todayStr(), 7);
-    const checkOut = addDays(checkIn, p.nights);
+    const p = DB.properties.find(x => x.id === propId);
+    if (!p) return;
 
-    // Real availability check
-    const avail = isPropertyAvailable(p.id, checkIn, checkOut);
-    if (!avail.ok) {
-      toast('Dates unavailable: ' + avail.reason);
-      return;
-    }
-
+    const checkIn = todayStr();
+    const checkOut = new Date(Date.now() + p.nights * 86400000).toISOString().slice(0,10);
     const subtotal = p.rate * p.nights;
     const cleaning = p.cleaning;
     const serviceFee = Math.round(subtotal * p.serviceFeePct);
     const total = subtotal + cleaning + serviceFee;
 
-    currentCheckout = { type:'stay', propertyId:p.id, title:p.title, location:p.location,
-                        checkIn, checkOut, nights:p.nights, subtotal, cleaning, serviceFee, total };
+    currentCheckout = {
+      type: 'stay',
+      propertyId: p.id,
+      title: p.title,
+      location: p.location,
+      checkIn, checkOut,
+      nights: p.nights,
+      subtotal, cleaning, serviceFee, total
+    };
 
     $('#checkoutTitle').textContent = 'Book Direct — ' + p.title;
     renderSummary([
-      { lbl:'Property', val:p.title },
-      { lbl:'Location', val:p.location },
-      { lbl:'Check-in', val:checkIn },
-      { lbl:'Check-out', val:checkOut },
-      { lbl:'Rate', val:fmtMoney(p.rate) + ' / night' },
-      { lbl:'Nights', val:p.nights },
-      { lbl:'Cleaning', val:fmtMoney(cleaning) },
-      { lbl:'Service fee (8%)', val:fmtMoney(serviceFee) }
+      { lbl: 'Property', val: p.title },
+      { lbl: 'Location', val: p.location },
+      { lbl: 'Rate', val: fmtMoney(p.rate) + ' / night' },
+      { lbl: 'Nights', val: p.nights },
+      { lbl: 'Cleaning', val: fmtMoney(cleaning) },
+      { lbl: 'Service fee (8%)', val: fmtMoney(serviceFee) }
     ], 'Total due', fmtMoney(total));
 
-    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
+    $('#checkoutPay').style.display = '';
+    $('#checkoutPay').disabled = false;
     $('#checkoutPay').textContent = 'Pay with Kanoo';
     openCheckoutModal();
   }
 
-  /* ============ SERVICE REQUEST ============ */
-  $('#serviceForm').addEventListener('submit', e=>{
+  /* ============================================================
+     SERVICE REQUEST FORM
+     ============================================================ */
+  $('#serviceForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = $('#sv-name').value.trim();
     const email = $('#sv-email').value.trim();
     const service = $('#sv-service').value;
     const budget = $('#sv-budget').value;
-    const prop = $('#sv-property').value;
+    const prop = $('#sv-property').value.trim();
     const date = $('#sv-date').value;
     const notes = $('#sv-notes').value.trim();
     if (!name || !email || !service) { toast('Please fill in your name, email, and the service needed.'); return; }
     const amount = budget ? Number(budget) : 250;
 
-    currentCheckout = { type:'service', name, email, service, prop, date, notes, amount };
+    currentCheckout = {
+      type: 'service',
+      name, email, service, prop, date, notes, amount
+    };
+
     $('#checkoutTitle').textContent = 'Service Request — ' + service;
     renderSummary([
-      { lbl:'Requested by', val:name },
-      { lbl:'Service', val:service },
-      { lbl:'Property', val:prop || '—' },
-      { lbl:'Preferred date', val:date || 'Flexible' },
-      { lbl:'Notes', val:notes ? (notes.length>40 ? notes.slice(0,40)+'…' : notes) : '—' }
+      { lbl: 'Requested by', val: name },
+      { lbl: 'Service', val: service },
+      { lbl: 'Property', val: prop || '—' },
+      { lbl: 'Preferred date', val: date || 'Flexible' },
+      { lbl: 'Notes', val: notes ? (notes.length > 40 ? notes.slice(0,40) + '…' : notes) : '—' }
     ], 'Authorisation hold (estimated)', fmtMoney(amount));
 
-    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
+    $('#checkoutPay').style.display = '';
+    $('#checkoutPay').disabled = false;
     $('#checkoutPay').textContent = 'Authorize with Kanoo';
     openCheckoutModal();
   });
 
-  /* ============ PAY (SIMULATED KANOO) ============ */
-  $('#checkoutPay').addEventListener('click', ()=>{
+  /* ============================================================
+     PAY (SIMULATED KANOO)
+     ============================================================ */
+  $('#checkoutPay').addEventListener('click', () => {
     if (!currentCheckout) return;
-    const pay = $('#checkoutPay'); pay.disabled = true; pay.textContent = 'Processing…';
-    setTimeout(()=>{
+    const pay = $('#checkoutPay');
+    pay.disabled = true;
+    pay.textContent = 'Processing…';
+
+    setTimeout(() => {
       if (currentCheckout.type === 'stay') {
         const c = currentCheckout;
         const booking = {
-          id: DB.nextId.booking++, propertyId:c.propertyId, propertyTitle:c.title, location:c.location,
-          guestName:'Guest', guestEmail:'guest@example.com',
-          checkIn:c.checkIn, checkOut:c.checkOut, nights:c.nights,
-          subtotal:c.subtotal, cleaning:c.cleaning, serviceFee:c.serviceFee, total:c.total,
-          status:'confirmed', createdAt:new Date().toISOString(),
-          paymentRef:'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
+          id: DB.nextId.booking++,
+          propertyId: c.propertyId,
+          propertyTitle: c.title,
+          location: c.location,
+          guestName: 'Guest', guestEmail: 'guest@example.com',
+          checkIn: c.checkIn, checkOut: c.checkOut,
+          nights: c.nights,
+          subtotal: c.subtotal, cleaning: c.cleaning, serviceFee: c.serviceFee, total: c.total,
+          status: 'confirmed',
+          createdAt: new Date().toISOString(),
+          paymentRef: 'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
         };
         DB.bookings.push(booking);
         showSuccess('Booking confirmed',
-          `Your booking for <strong>${c.title}</strong> is confirmed. Confirmation sent to guest@example.com.<br>Total paid: <strong>${fmtMoney(c.total)}</strong>.`);
+          `Your booking for <strong>${c.title}</strong> is confirmed. Confirmation sent to guest@example.com.<br>Total paid: <strong>${fmtMoney(c.total)}</strong>.`,
+          () => { $('#sv-name').value=''; $('#sv-email').value=''; $('#sv-notes').value=''; $('#sv-service').selectedIndex=0; });
       } else {
         const c = currentCheckout;
         const req = {
-          id: DB.nextId.service++, requesterName:c.name, requesterEmail:c.email,
-          service:c.service, property:c.prop, preferredDate:c.date, notes:c.notes, budget:c.amount,
-          status:'submitted', vendorId:null, managerId:null, createdAt:new Date().toISOString(),
-          paymentRef:'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
+          id: DB.nextId.service++,
+          requesterName: c.name, requesterEmail: c.email,
+          service: c.service, property: c.prop, preferredDate: c.date,
+          notes: c.notes, budget: c.amount,
+          status: 'submitted',
+          vendorId: null,
+          managerId: null,
+          createdAt: new Date().toISOString(),
+          paymentRef: 'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
         };
         DB.serviceRequests.push(req);
         showSuccess('Request submitted',
-          `Your service request for <strong>${c.service}</strong> has been submitted. A LuxeStay team member will be in contact shortly to finalize the details.`);
-        $('#serviceForm').reset();
+          `Your service request for <strong>${c.service}</strong> has been submitted. A LuxeStay team member will be in contact shortly to finalize the details.`,
+          () => { $('#serviceForm').reset(); });
       }
     }, 900);
   });
 
-  function showSuccess(title, html) {
+  function showSuccess(title, html, resetFn) {
     $('#checkoutBody').innerHTML = `
-      <div class="success-box"><div class="check">✓</div><h4>${title}</h4><p>${html}</p></div>
+      <div class="success-box">
+        <div class="check">✓</div>
+        <h4>${title}</h4>
+        <p>${html}</p>
+      </div>
     `;
     $('#checkoutCancel').textContent = 'Close';
     $('#checkoutPay').style.display = 'none';
+    if (resetFn) resetFn();
+    // Ensure the "Close" button always closes cleanly
     $('#checkoutCancel').onclick = closeCheckoutModal;
     $('#checkoutClose').onclick = closeCheckoutModal;
   }
 
-  /* ============ GOOGLE SIGN-IN ============ */
+  /* ============================================================
+     GOOGLE SIGN-IN (SIMULATED)
+     ============================================================ */
   $('#navSignIn').addEventListener('click', openGoogleModal);
   $('#googleClose').addEventListener('click', closeGoogleModal);
-  $('#googleBackdrop').addEventListener('click', e=>{ if (e.target.id==='googleBackdrop') closeGoogleModal(); });
+  $('#googleBackdrop').addEventListener('click', e => { if (e.target.id === 'googleBackdrop') closeGoogleModal(); });
 
   function openGoogleModal() {
-    $('#googleAccounts').innerHTML = DB.users.filter(u=>u.role==='admin').map(u=>`
+    const list = $('#googleAccounts');
+    list.innerHTML = DB.users.map(u => `
       <div class="google-account" data-user-id="${u.id}">
-        <div class="avatar">${initials(u.name)}</div>
-        <div class="meta"><div class="name">${u.name}</div><div class="email">${u.email}</div></div>
+        <div class="Alicetar">${initials(u.name)}</div>
+        <div class="meta">
+          <div class="name">${u.name}</div>
+          <div class="email">${u.email}</div>
+        </div>
+        <span class="role-tag">${u.role}</span>
       </div>
     `).join('');
-    $$('.google-account').forEach(el => el.addEventListener('click', ()=>{
-      const user = DB.users.find(u=>u.id===Number(el.dataset.userId));
-      closeGoogleModal(); signInAs(user);
-    }));
-    $('#googleBackdrop').classList.add('open'); document.body.style.overflow='hidden';
+    $$('.google-account', list).forEach(el => {
+      el.addEventListener('click', () => {
+        const uid = Number(el.dataset.userId);
+        const user = DB.users.find(u => u.id === uid);
+        closeGoogleModal();
+        signInAs(user);
+      });
+    });
+    $('#googleBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
-  function closeGoogleModal() { $('#googleBackdrop').classList.remove('open'); document.body.style.overflow=''; }
+  function closeGoogleModal() {
+    $('#googleBackdrop').classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
   function signInAs(user) {
     Session.user = user;
     $('#publicSite').style.display = 'none';
     $('#portalShell').classList.add('active');
-    $('#portalUserName').textContent = user.name + ' · admin';
+    $('#portalUserName').textContent = user.name + ' · ' + user.role;
     renderPortal();
   }
   function signOut() {
     Session.user = null;
     $('#portalShell').classList.remove('active');
     $('#publicSite').style.display = '';
-    updateNavSignIn();
     toast('Signed out.');
   }
   $('#portalSignOut').addEventListener('click', signOut);
-  $('#portalBackToSite').addEventListener('click', ()=>{
+  $('#portalBackToSite').addEventListener('click', () => {
     if (Session.user) {
       $('#portalShell').classList.remove('active');
       $('#publicSite').style.display = '';
+      // Keep session but show public site; sign-in button reflects state
       updateNavSignIn();
     }
   });
+
   function updateNavSignIn() {
     const btn = $('#navSignIn');
     if (Session.user) {
-      btn.textContent = 'Admin Portal';
-      btn.onclick = ()=>{ $('#publicSite').style.display='none'; $('#portalShell').classList.add('active'); renderPortal(); };
+      btn.textContent = 'Portal (' + Session.user.role + ')';
+      btn.onclick = () => {
+        $('#publicSite').style.display = 'none';
+        $('#portalShell').classList.add('active');
+        renderPortal();
+      };
     } else {
-      btn.textContent = 'Admin Sign In';
+      btn.textContent = 'Sign In';
       btn.onclick = openGoogleModal;
     }
   }
 
-  /* ============ ADMIN PORTAL ============ */
+  /* ============================================================
+     PORTAL RENDER
+     ============================================================ */
   function renderPortal() {
-    const tabs = [
-      ['overview','Overview'],
-      ['bookings','Bookings'],
-      ['services','Service Requests'],
-      ['properties','Properties'],
-      ['calendar','Calendar & iCal Sync'],
-      ['users','Users']
-    ];
-    $('#portalTabs').innerHTML = tabs.map(([id,label],i)=>
-      `<button class="portal-tab ${i===0?'active':''}" data-tab="${id}">${label}</button>`
+    const role = Session.user.role;
+    const titles = {
+      admin:   { t: 'Admin Portal',        s: 'Manage users, properties, vendors' },
+      owner:   { t: 'Owner Portal',        s: 'Your properties and bookings' },
+      manager: { t: 'Manager Portal',      s: 'Manage properties, bookings, vendors' },
+      vendor:  { t: 'Vendor Portal',       s: 'Your assigned jobs' }
+    };
+    $('#portalTitle').textContent = titles[role].t;
+    $('#portalSubtitle').textContent = titles[role].s;
+
+    const tabsByRole = {
+      admin:   [['overview','Overview'], ['bookings','Bookings'], ['services','Service Requests'], ['properties','Properties'], ['users','Users'], ['vendors','Vendors']],
+      owner:   [['overview','Overview'], ['bookings','Bookings'], ['services','Service Requests']],
+      manager: [['overview','Overview'], ['bookings','Bookings'], ['services','Service Requests'], ['properties','Properties']],
+      vendor:  [['overview','Overview'], ['jobs','Assigned Jobs']]
+    };
+    const tabs = tabsByRole[role];
+
+    const tabWrap = $('#portalTabs');
+    const panelWrap = $('#portalPanels');
+    tabWrap.innerHTML = tabs.map(([id, label], i) =>
+      `<button class="portal-tab ${i === 0 ? 'active' : ''}" data-tab="${id}">${label}</button>`
     ).join('');
-    $('#portalPanels').innerHTML = tabs.map(([id],i)=>
-      `<div class="portal-panel ${i===0?'active':''}" id="panel-${id}"></div>`
+    panelWrap.innerHTML = tabs.map(([id], i) =>
+      `<div class="portal-panel ${i === 0 ? 'active' : ''}" id="panel-${id}"></div>`
     ).join('');
-    $$('.portal-tab').forEach(b=>b.addEventListener('click', ()=>{
-      $$('.portal-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
-      $$('.portal-panel').forEach(p=>p.classList.remove('active'));
-      $('#panel-'+b.dataset.tab).classList.add('active');
+
+    $$('.portal-tab').forEach(b => b.addEventListener('click', () => {
+      $$('.portal-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      $$('.portal-panel').forEach(p => p.classList.remove('active'));
+      $('#panel-' + b.dataset.tab).classList.add('active');
     }));
-    tabs.forEach(([id]) => renderPanel(id));
+
+    // Render each panel
+    tabs.forEach(([id]) => renderPanel(id, role));
   }
 
-  function renderPanel(id) {
+  /* ============================================================
+     PANEL RENDERERS
+     ============================================================ */
+  function renderPanel(id, role) {
     switch (id) {
-      case 'overview':   return renderOverview();
-      case 'bookings':   return renderBookings();
-      case 'services':   return renderServices();
-      case 'properties': return renderProperties();
-      case 'calendar':   return renderCalendar();
-      case 'users':      return renderUsers();
+      case 'overview':   renderOverview(role); return;
+      case 'bookings':   renderBookings(role); return;
+      case 'services':   renderServices(role); return;
+      case 'properties': renderProperties(role); return;
+      case 'users':      renderUsers(role); return;
+      case 'vendors':    renderVendors(role); return;
+      case 'jobs':       renderJobs(role); return;
     }
+  }
+
+  function renderOverview(role) {
+    const el = $('#panel-overview');
+    let kpis = '';
+    if (role === 'admin') {
+      kpis = `
+        ${kpi('Bookings', DB.bookings.length, 'total')}
+        ${kpi('Service Requests', DB.serviceRequests.length, 'total')}
+        ${kpi('Users', DB.users.length, 'total')}
+        ${kpi('Properties', DB.properties.length, 'listed')}
+      `;
+    } else if (role === 'owner') {
+      const propIds = Session.user.propertyIds;
+      const bks = DB.bookings.filter(b => propIds.includes(b.propertyId));
+      const svs = DB.serviceRequests.filter(s => svsForOwner(s));
+      kpis = `
+        ${kpi('My Properties', propIds.length, 'assigned')}
+        ${kpi('Bookings', bks.length, 'on my properties')}
+        ${kpi('Service Requests', svs.length, 'related to me')}
+        ${kpi('Revenue (booked)', fmtMoney(bks.reduce((s,b)=>s+b.total,0)), 'gross')}
+      `;
+    } else if (role === 'manager') {
+      const propIds = Session.user.propertyIds;
+      const bks = DB.bookings.filter(b => propIds.includes(b.propertyId));
+      const openSvs = DB.serviceRequests.filter(s => s.status !== 'completed' && s.status !== 'cancelled');
+      kpis = `
+        ${kpi('Assigned Properties', propIds.length, 'in portfolio')}
+        ${kpi('Bookings', bks.length, 'on assigned properties')}
+        ${kpi('Open Service Requests', openSvs.length, 'need vendor assignment')}
+        ${kpi('Vendors', DB.users.filter(u=>u.role==='vendor' && u.status==='active').length, 'active')}
+      `;
+    } else if (role === 'vendor') {
+      const myJobs = DB.serviceRequests.filter(s => s.vendorId === Session.user.id);
+      const open = myJobs.filter(s => s.status === 'assigned' || s.status === 'in_progress');
+      kpis = `
+        ${kpi('Assigned Jobs', myJobs.length, 'total')}
+        ${kpi('Open Jobs', open.length, 'need action')}
+        ${kpi('Completed', myJobs.filter(s=>s.status==='completed').length, 'this period')}
+        ${kpi('On-time rate', '100%', 'last 30 days')}
+      `;
+    }
+    el.innerHTML = `<div class="kpi-row">${kpis}</div>
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Recent activity</h3>
+          <span class="meta">Last 5 events</span>
+        </div>
+        ${renderActivityTable(role)}
+      </div>`;
   }
 
   function kpi(label, value, sub) {
     return `<div class="kpi"><div class="k-label">${label}</div><div class="k-value">${value}</div><div class="k-sub">${sub}</div></div>`;
   }
 
-  function renderOverview() {
-    const confirmed = DB.bookings.filter(b=>b.status==='confirmed');
-    const revenue = confirmed.reduce((s,b)=>s+b.total,0);
-    const openServices = DB.serviceRequests.filter(s=>s.status!=='completed'&&s.status!=='cancelled');
-    $('#panel-overview').innerHTML = `
-      <div class="kpi-row">
-        ${kpi('Bookings', confirmed.length, 'confirmed')}
-        ${kpi('Revenue (booked)', fmtMoney(revenue), 'gross')}
-        ${kpi('Open Service Requests', openServices.length, 'need attention')}
-        ${kpi('Properties', DB.properties.length, 'listed')}
-      </div>
-      <div class="data-card">
-        <div class="data-card-head"><h3>Recent activity</h3><span class="meta">Latest 5</span></div>
-        ${renderActivity()}
-      </div>`;
-  }
-
-  function renderActivity() {
+  function renderActivityTable(role) {
+    // Show most recent bookings and service requests the user can see
     const events = [];
-    DB.bookings.slice(-5).forEach(b=>events.push({type:'Booking', detail:`${b.propertyTitle} · ${fmtMoney(b.total)}`, status:b.status, when:b.createdAt}));
-    DB.serviceRequests.slice(-5).forEach(s=>events.push({type:'Service', detail:`${s.service}${s.property?' · '+s.property:''}`, status:s.status, when:s.createdAt}));
-    events.sort((a,b)=>(b.when||'').localeCompare(a.when||''));
-    const rows = events.slice(0,5);
+    const bks = bookingsVisibleTo(role).slice(-5).map(b => ({
+      type: 'Booking', detail: `${b.propertyTitle} · ${fmtMoney(b.total)}`, status: b.status, when: b.createdAt
+    }));
+    const svs = servicesVisibleTo(role).slice(-5).map(s => ({
+      type: 'Service', detail: `${s.service}${s.property ? ' · ' + s.property : ''}`, status: s.status, when: s.createdAt
+    }));
+    events.push(...bks, ...svs);
+    events.sort((a,b) => (b.when||'').localeCompare(a.when||''));
+    const rows = events.slice(0, 5);
     if (!rows.length) return `<div class="empty-state">No activity yet.</div>`;
     return `<table class="data">
       <thead><tr><th>Type</th><th>Detail</th><th>Status</th></tr></thead>
-      <tbody>${rows.map(r=>`<tr><td>${r.type}</td><td>${r.detail}</td><td>${pill(r.status, r.status)}</td></tr>`).join('')}</tbody>
+      <tbody>
+        ${rows.map(r => `<tr><td>${r.type}</td><td>${r.detail}</td><td>${pill(r.status, r.status)}</td></tr>`).join('')}
+      </tbody>
     </table>`;
   }
 
-  /* BOOKINGS */
-  function renderBookings() {
-    const rows = DB.bookings;
-    $('#panel-bookings').innerHTML = `
+  /* ---------- BOOKINGS ---------- */
+  function bookingsVisibleTo(role) {
+    if (role === 'admin') return DB.bookings;
+    if (role === 'owner' || role === 'manager') {
+      const ids = Session.user.propertyIds;
+      return DB.bookings.filter(b => ids.includes(b.propertyId));
+    }
+    return [];
+  }
+
+  function renderBookings(role) {
+    const el = $('#panel-bookings');
+    const rows = bookingsVisibleTo(role);
+    el.innerHTML = `
       <div class="data-card">
         <div class="data-card-head">
           <h3>Bookings</h3>
@@ -949,30 +1244,69 @@
             <button class="btn btn-sm btn-outline" id="exportBookings">Export CSV</button>
           </div>
         </div>
-        ${rows.length===0 ? `<div class="empty-state">No bookings yet. Bookings made on the public site appear here.</div>` : `
+        ${rows.length === 0 ? `<div class="empty-state">No bookings yet. Bookings made on the public site appear here.</div>` : `
         <table class="data">
-          <thead><tr><th>Ref</th><th>Property</th><th>Guest</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
-          <tbody>${rows.map(b=>`
-            <tr>
-              <td>#${b.id}</td><td>${b.propertyTitle}</td>
-              <td>${b.guestName}<br><span style="color:var(--muted);font-size:.78rem;">${b.guestEmail}</span></td>
-              <td>${b.checkIn} → ${b.checkOut}<br><span style="color:var(--muted);font-size:.78rem;">${b.nights} nights</span></td>
-              <td>${fmtMoney(b.total)}</td><td>${pill(b.status, b.status)}</td>
-            </tr>`).join('')}</tbody>
+          <thead>
+            <tr><th>Ref</th><th>Property</th><th>Guest</th><th>Dates</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(b => `
+              <tr>
+                <td>#${b.id}</td>
+                <td>${b.propertyTitle}</td>
+                <td>${b.guestName}<br><span style="color:var(--muted); font-size:.78rem;">${b.guestEmail}</span></td>
+                <td>${b.checkIn} → ${b.checkOut}<br><span style="color:var(--muted); font-size:.78rem;">${b.nights} nights</span></td>
+                <td>${fmtMoney(b.total)}</td>
+                <td>${pill(b.status, b.status)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
         </table>`}
-      </div>`;
-    $('#exportBookings').addEventListener('click', ()=>downloadCSV('bookings.csv', rows.map(b=>({
-      ref:b.id, property:b.propertyTitle, location:b.location, guest_name:b.guestName,
-      guest_email:b.guestEmail, check_in:b.checkIn, check_out:b.checkOut, nights:b.nights,
-      subtotal:b.subtotal, cleaning:b.cleaning, service_fee:b.serviceFee, total:b.total,
-      status:b.status, payment_ref:b.paymentRef, created_at:b.createdAt
-    }))));
+      </div>
+    `;
+    const exp = $('#exportBookings');
+    if (exp) exp.addEventListener('click', () => {
+      downloadCSV('bookings.csv', rows.map(b => ({
+        ref: b.id, property: b.propertyTitle, location: b.location,
+        guest_name: b.guestName, guest_email: b.guestEmail,
+        check_in: b.checkIn, check_out: b.checkOut, nights: b.nights,
+        subtotal: b.subtotal, cleaning: b.cleaning, service_fee: b.serviceFee,
+        total: b.total, status: b.status, payment_ref: b.paymentRef, created_at: b.createdAt
+      })));
+    });
   }
 
-  /* SERVICES */
-  function renderServices() {
-    const rows = DB.serviceRequests;
-    $('#panel-services').innerHTML = `
+  /* ---------- SERVICES ---------- */
+  function svsForOwner(s) {
+    // An owner is related to a service request if the request property is one of theirs.
+    // Property in the form is a free-text field, so we match by title where possible.
+    const myProps = DB.properties.filter(p => Session.user.propertyIds.includes(p.id)).map(p => p.title.toLowerCase());
+    if (!s.property) return false;
+    return myProps.includes(s.property.toLowerCase());
+  }
+
+  function servicesVisibleTo(role) {
+    if (role === 'admin') return DB.serviceRequests;
+    if (role === 'owner') return DB.serviceRequests.filter(svsForOwner);
+    if (role === 'manager') {
+      // Manager sees all service requests on their assigned properties (by title match)
+      const myProps = DB.properties.filter(p => Session.user.propertyIds.includes(p.id)).map(p => p.title.toLowerCase());
+      return DB.serviceRequests.filter(s => !s.property || myProps.includes(s.property.toLowerCase()));
+    }
+    if (role === 'vendor') {
+      // Vendor sees requests assigned to them, plus unassigned requests matching their service (for demo, show all unassigned)
+      return DB.serviceRequests.filter(s => s.vendorId === Session.user.id || (s.status === 'submitted' && s.vendorId === null && s.service && s.service.toLowerCase().includes('cleaning')));
+    }
+    return [];
+  }
+
+  function renderServices(role) {
+    const el = $('#panel-services');
+    const rows = servicesVisibleTo(role);
+    const canAssign = role === 'admin' || role === 'manager';
+    const canComplete = role === 'vendor' || role === 'admin' || role === 'manager';
+
+    el.innerHTML = `
       <div class="data-card">
         <div class="data-card-head">
           <h3>Service Requests</h3>
@@ -981,54 +1315,80 @@
             <button class="btn btn-sm btn-outline" id="exportServices">Export CSV</button>
           </div>
         </div>
-        ${rows.length===0 ? `<div class="empty-state">No service requests yet. Requests submitted on the public site appear here.</div>` : `
+        ${rows.length === 0 ? `<div class="empty-state">No service requests yet. Requests submitted on the public site appear here.</div>` : `
         <table class="data">
-          <thead><tr><th>Ref</th><th>Service</th><th>Requester</th><th>Property</th><th>Preferred</th><th>Budget</th><th>Status</th><th></th></tr></thead>
-          <tbody>${rows.map(s=>`
-            <tr>
-              <td>#${s.id}</td><td>${s.service}</td>
-              <td>${s.requesterName}<br><span style="color:var(--muted);font-size:.78rem;">${s.requesterEmail}</span></td>
-              <td>${s.property||'—'}</td><td>${s.preferredDate||'Flexible'}</td>
-              <td>${fmtMoney(s.budget)}</td><td>${pill(s.status, s.status)}</td>
-              <td>
-                ${s.status==='submitted' ? `<button class="btn btn-sm btn-gold" data-link="${s.id}">Create Kanoo link</button>` : ''}
-                ${s.status==='assigned' ? `<button class="btn btn-sm btn-primary" data-advance="${s.id}">Mark in progress</button>` : ''}
-                ${s.status==='in_progress' ? `<button class="btn btn-sm btn-gold" data-advance="${s.id}">Mark complete</button>` : ''}
-              </td>
-            </tr>`).join('')}</tbody>
+          <thead>
+            <tr><th>Ref</th><th>Service</th><th>Requester</th><th>Property</th><th>Preferred</th><th>Budget</th><th>Vendor</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(s => `
+              <tr>
+                <td>#${s.id}</td>
+                <td>${s.service}</td>
+                <td>${s.requesterName}<br><span style="color:var(--muted); font-size:.78rem;">${s.requesterEmail}</span></td>
+                <td>${s.property || '—'}</td>
+                <td>${s.preferredDate || 'Flexible'}</td>
+                <td>${fmtMoney(s.budget)}</td>
+                <td>${s.vendorId ? DB.users.find(u=>u.id===s.vendorId).name : '<span style="color:var(--muted);">Unassigned</span>'}</td>
+                <td>${pill(s.status, s.status)}</td>
+                <td>
+                  ${canAssign && s.status === 'submitted' ? `<button class="btn btn-sm btn-primary" data-assign="${s.id}">Assign</button>` : ''}
+                  ${canComplete && (s.status === 'assigned' || s.status === 'in_progress') ? `<button class="btn btn-sm btn-gold" data-advance="${s.id}">${s.status === 'assigned' ? 'Start' : 'Complete'}</button>` : ''}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
         </table>`}
-      </div>`;
+      </div>
+    `;
+
     const exp = $('#exportServices');
-    if (exp) exp.addEventListener('click', ()=>downloadCSV('service_requests.csv', rows.map(s=>({
-      ref:s.id, service:s.service, requester_name:s.requesterName, requester_email:s.requesterEmail,
-      property:s.property, preferred_date:s.preferredDate, notes:s.notes, budget:s.budget,
-      status:s.status, payment_ref:s.paymentRef, created_at:s.createdAt
-    }))));
-    $$('[data-link]').forEach(btn=>btn.addEventListener('click', ()=>{
-      const s = DB.serviceRequests.find(x=>x.id===Number(btn.dataset.link));
-      if (!s) return;
-      // Simulate "admin creates Kanoo payment link" and copies to clipboard
-      const link = 'https://pay.kanoo.example/link/' + Math.random().toString(36).slice(2,10);
-      navigator.clipboard.writeText(link).catch(()=>{});
-      s.status = 'assigned';
-      s.kanooLink = link;
-      renderServices();
-      toast('Kanoo link created and copied to clipboard');
+    if (exp) exp.addEventListener('click', () => {
+      downloadCSV('service_requests.csv', rows.map(s => ({
+        ref: s.id, service: s.service, requester_name: s.requesterName, requester_email: s.requesterEmail,
+        property: s.property, preferred_date: s.preferredDate, notes: s.notes,
+        budget: s.budget, status: s.status,
+        vendor: s.vendorId ? DB.users.find(u=>u.id===s.vendorId).name : '',
+        payment_ref: s.paymentRef, created_at: s.createdAt
+      })));
+    });
+
+    $$('[data-assign]', el).forEach(btn => btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.assign);
+      const req = DB.serviceRequests.find(x => x.id === id);
+      if (!req) return;
+      // Assign to first active vendor matching service, otherwise first active vendor
+      const vendors = DB.users.filter(u => u.role === 'vendor' && u.status === 'active');
+      if (!vendors.length) { toast('No active vendors Aliceilable.'); return; }
+      const match = vendors.find(v => req.service.toLowerCase().includes('cleaning') && v.name.includes('Devon'))
+                 || vendors.find(v => req.service.toLowerCase().includes('driver') && v.name.includes('Sofia'))
+                 || vendors[0];
+      req.vendorId = match.id;
+      req.status = 'assigned';
+      req.managerId = Session.user.id;
+      renderServices(role);
+      toast(`Assigned to ${match.name}`);
     }));
-    $$('[data-advance]').forEach(btn=>btn.addEventListener('click', ()=>{
-      const s = DB.serviceRequests.find(x=>x.id===Number(btn.dataset.advance));
-      if (!s) return;
-      if (s.status==='assigned') s.status='in_progress';
-      else if (s.status==='in_progress') s.status='completed';
-      renderServices();
-      toast('Status updated to ' + s.status.replace('_',' '));
+
+    $$('[data-advance]', el).forEach(btn => btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.advance);
+      const req = DB.serviceRequests.find(x => x.id === id);
+      if (!req) return;
+      if (req.status === 'assigned') req.status = 'in_progress';
+      else if (req.status === 'in_progress') req.status = 'completed';
+      renderServices(role);
+      toast('Status updated to ' + req.status.replace('_', ' '));
     }));
   }
 
-  /* PROPERTIES */
-  function renderProperties() {
-    const rows = DB.properties;
-    $('#panel-properties').innerHTML = `
+  /* ---------- PROPERTIES ---------- */
+  function renderProperties(role) {
+    const el = $('#panel-properties');
+    let rows = DB.properties;
+    if (role === 'owner' || role === 'manager') {
+      rows = DB.properties.filter(p => Session.user.propertyIds.includes(p.id));
+    }
+    el.innerHTML = `
       <div class="data-card">
         <div class="data-card-head">
           <h3>Properties</h3>
@@ -1038,166 +1398,197 @@
           </div>
         </div>
         <table class="data">
-          <thead><tr><th>Title</th><th>Location</th><th>Rate</th><th>Min nights</th><th>Status</th></tr></thead>
-          <tbody>${rows.map(p=>`
-            <tr>
-              <td>${p.title}</td><td>${p.location}</td>
-              <td>${fmtMoney(p.rate)} / night</td><td>${p.nights}</td>
-              <td>${pill('active','active')}</td>
-            </tr>`).join('')}</tbody>
+          <thead>
+            <tr><th>Title</th><th>Location</th><th>Rate</th><th>Min nights</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(p => `
+              <tr>
+                <td>${p.title}</td>
+                <td>${p.location}</td>
+                <td>${fmtMoney(p.rate)} / night</td>
+                <td>${p.nights}</td>
+                <td>${pill('active', 'active')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
         </table>
-      </div>`;
-    $('#exportProps').addEventListener('click', ()=>downloadCSV('properties.csv', rows.map(p=>({
-      id:p.id, title:p.title, location:p.location, rate_night:p.rate, min_nights:p.nights,
-      cleaning:p.cleaning, service_fee_pct:p.serviceFeePct,
-      bedrooms:p.facts[0], baths:p.facts[1], sleeps:p.facts[2]
-    }))));
+      </div>
+    `;
+    $('#exportProps').addEventListener('click', () => {
+      downloadCSV('properties.csv', rows.map(p => ({
+        id: p.id, title: p.title, location: p.location, rate_night: p.rate,
+        min_nights: p.nights, cleaning: p.cleaning, service_fee_pct: p.serviceFeePct,
+        bedrooms: p.facts[0], baths: p.facts[1], sleeps: p.facts[2]
+      })));
+    });
   }
 
-  /* CALENDAR + iCal SYNC */
-  function renderCalendar() {
-    const el = $('#panel-calendar');
+  /* ---------- USERS ---------- */
+  function renderUsers(role) {
+    const el = $('#panel-users');
     el.innerHTML = `
-      <div class="data-card" style="margin-bottom:1.5rem;">
-        <div class="data-card-head">
-          <h3>iCal Sync</h3>
-          <span class="meta">Two-way sync with Airbnb · last sync 2026-12-22 08:15</span>
-        </div>
-        <div class="modal-body" style="padding:1.5rem;">
-          ${DB.properties.map(p=>`
-            <div style="margin-bottom:1.75rem;">
-              <div style="font-weight:600; margin-bottom:.75rem;">${p.title}</div>
-              <div class="sync-label">Airbnb → this site (paste Airbnb export URL)</div>
-              <div class="sync-row">
-                <input type="text" value="${p.icalIn}" readonly>
-                <button class="btn btn-sm btn-outline" data-copy="${p.icalIn}">Copy</button>
-                <button class="btn btn-sm btn-primary" data-sync="${p.id}">Sync now</button>
-              </div>
-              <div class="sync-label" style="margin-top:1rem;">This site → Airbnb (paste into Airbnb "Import calendar")</div>
-              <div class="sync-row">
-                <input type="text" value="${p.icalOut}" readonly>
-                <button class="btn btn-sm btn-outline" data-copy="${p.icalOut}">Copy</button>
-              </div>
-              <div style="font-size:.72rem; color:var(--muted); margin-top:.5rem;">
-                Last sync: ${p.lastSync} · Sync frequency: hourly · Sync delay: up to 4 hours
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
       <div class="data-card">
         <div class="data-card-head">
-          <h3>Blocked dates</h3>
-          <span class="meta">Click a date to block/unblock · Green = booking · Red = blocked</span>
+          <h3>Users</h3>
+          <div>
+            <span class="meta">${DB.users.length} record${DB.users.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportUsers">Export CSV</button>
+          </div>
         </div>
-        <div class="modal-body" style="padding:1.5rem;">
-          ${DB.properties.map(p=>`
-            <div style="margin-bottom:2rem;">
-              <div style="font-weight:600; margin-bottom:.75rem;">${p.title}</div>
-              ${renderMonthGrid(p.id)}
-            </div>
-          `).join('')}
-          <div class="cal-legend">
-            <span><span class="sw" style="background:var(--success-soft); border:1px solid var(--success);"></span>Booking</span>
-            <span><span class="sw" style="background:var(--danger-soft); border:1px solid var(--danger);"></span>Blocked</span>
-            <span><span class="sw" style="background:#fff; border:1px solid var(--line);"></span>Available</span>
-                                                                                              </div>
-                                                                                              </div>
-                                                                                              </div>
-                                                                                              `;
-                                                                                            $$('[data-copy]').forEach(b=>b.addEventListener('click', ()=>{
-                                                                                              navigator.clipboard.writeText(b.dataset.copy).catch(()=>{});
-                                                                                              toast('Copied to clipboard');
-                                                                                            }));
-                                                                                            $$('[data-sync]').forEach(b=>b.addEventListener('click', ()=>{
-                                                                                              const p = DB.properties.find(x=>x.id===Number(b.dataset.sync));
-                                                                                              p.lastSync = new Date().toISOString().slice(0,16).replace('T',' ');
-                                                                                              toast('Synced ' + p.title);
-                                                                                              renderCalendar();
-                                                                                            }));
-                                                                                            $$('.cal-cell[data-date]').forEach(c=>c.addEventListener('click', ()=>{
-                                                                                              const pid = Number(c.dataset.prop); const date = c.dataset.date;
-                                                                                              const idx = DB.blockedDates.findIndex(x=>x.propertyId===pid && x.date===date);
-                                                                                              if (idx >= 0) { DB.blockedDates.splice(idx,1); toast('Unblocked ' + date); }
-                                                                                              else {
-                                                                                                if (c.classList.contains('booking')) { toast('Cannot block a booked date'); return; }
-                                                                                                DB.blockedDates.push({ propertyId:pid, date, reason:'Admin block' });
-                                                                                                toast('Blocked ' + date);
-                                                                                              }
-                                                                                              renderCalendar();
-                                                                                            }));
-                                }
-                                
-                                function renderMonthGrid(propertyId) {
-                                  // Show next 30 days from today
-                                  const start = todayStr();
-                                  const days = [];
-                                  for (let i=0;i<30;i++) days.push(addDays(start,i));
-                                  // Build a 7-column grid. First cell is the day-of-week offset.
-                                  const firstDow = new Date(start+'T00:00:00').getDay();
-                                  const cells = [];
-                                  for (let i=0;i<firstDow;i++) cells.push('<div class="cal-cell empty"></div>');
-                                  days.forEach(d => {
-                                    const booking = DB.bookings.find(b=>b.propertyId===propertyId && d>=b.checkIn && d<b.checkOut && b.status==='confirmed');
-                                    const blocked = DB.blockedDates.find(x=>x.propertyId===propertyId && x.date===d);
-                                    const cls = booking ? 'booking' : blocked ? 'blocked' : '';
-                                    cells.push(`<div class="cal-cell ${cls}" data-prop="${propertyId}" data-date="${d}" title="${d}">${new Date(d+'T00:00:00').getDate()}</div>`);
-                                  });
-                                  return `<div style="font-size:.72rem; color:var(--muted); margin-bottom:.4rem;">${monthName(start)}</div>
-                                    <div class="cal-grid">${cells.join('')}</div>`;
-                                }
-                                
-                                /* USERS */
-                                  function renderUsers() {
-                                    const el = $('#panel-users');
-                                    el.innerHTML = `
-                                    <div class="data-card">
-                                      <div class="data-card-head">
-                                        <h3>Admin Users</h3>
-                                        <div>
-                                        <span class="meta">${DB.users.length} record${DB.users.length===1?'':'s'}</span>
-                                          <button class="btn btn-sm btn-outline" id="exportUsers">Export CSV</button>
-                                            </div>
-                                            </div>
-                                            <table class="data">
-                                              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
-                                              <tbody>${DB.users.map(u=>`
-                                                                    <tr>
-                                                                      <td>${u.name}</td><td>${u.email}</td>
-                                                                      <td>${pill('admin','admin')}</td>
-                                                                      <td>${pill(u.status, u.status)}</td>
-                                                                      <td>${u.status==='active' ? `<button class="btn btn-sm btn-outline" data-disable="${u.id}">Disable</button>` : `<button class="btn btn-sm btn-outline" data-enable="${u.id}">Enable</button>`}</td>
-                                                                      </tr>`).join('')}</tbody>
-                                              </table>
-                                              </div>`;
-                                            $('#exportUsers').addEventListener('click', ()=>downloadCSV('users.csv', DB.users.map(u=>({
-                                              id:u.id, name:u.name, email:u.email, role:u.role, status:u.status
-                                            }))));
-                                            $$('[data-disable]').forEach(b=>b.addEventListener('click', ()=>{
-                                              const u = DB.users.find(x=>x.id===Number(b.dataset.disable));
-                                              if (u) { u.status='disabled'; renderUsers(); toast(u.name+' disabled'); }
-                                            }));
-                                            $$('[data-enable]').forEach(b=>b.addEventListener('click', ()=>{
-                                              const u = DB.users.find(x=>x.id===Number(b.dataset.enable));
-                                              if (u) { u.status='active'; renderUsers(); toast(u.name+' enabled'); }
-                                            }));
-                                  }
-                                
-                                /* ESC */
-                                  document.addEventListener('keydown', e=>{
-                                    if (e.key!=='Escape') return;
-                                    if ($('#detailBackdrop').classList.contains('open')) closeDetail();
-                                    else if (checkoutBackdrop.classList.contains('open')) closeCheckoutModal();
-                                    else if ($('#googleBackdrop').classList.contains('open')) closeGoogleModal();
-                                  });
-                                
-                                /* INIT */
-                                  renderStays();
-                                renderServiceGrid();
-                                updateNavSignIn();
-                                
-                              })();
+        <table class="data">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${DB.users.map(u => `
+              <tr>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td>${pill(u.role, u.role)}</td>
+                <td>${pill(u.status, u.status)}</td>
+                <td>
+                  ${u.status === 'active' ? `<button class="btn btn-sm btn-outline" data-disable="${u.id}">Disable</button>` : `<button class="btn btn-sm btn-outline" data-enable="${u.id}">Enable</button>`}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    $('#exportUsers').addEventListener('click', () => {
+      downloadCSV('users.csv', DB.users.map(u => ({
+        id: u.id, name: u.name, email: u.email, role: u.role, status: u.status
+      })));
+    });
+    $$('[data-disable]', el).forEach(b => b.addEventListener('click', () => {
+      const u = DB.users.find(x => x.id === Number(b.dataset.disable));
+      if (u) { u.status = 'disabled'; renderUsers(role); toast(u.name + ' disabled'); }
+    }));
+    $$('[data-enable]', el).forEach(b => b.addEventListener('click', () => {
+      const u = DB.users.find(x => x.id === Number(b.dataset.enable));
+      if (u) { u.status = 'active'; renderUsers(role); toast(u.name + ' enabled'); }
+    }));
+  }
+
+  /* ---------- VENDORS ---------- */
+  function renderVendors(role) {
+    const el = $('#panel-vendors');
+    const vendors = DB.users.filter(u => u.role === 'vendor');
+    el.innerHTML = `
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Vendors</h3>
+          <div>
+            <span class="meta">${vendors.length} record${vendors.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportVendors">Export CSV</button>
+          </div>
+        </div>
+        <table class="data">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Status</th><th>Assigned Jobs</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${vendors.map(v => {
+              const jobs = DB.serviceRequests.filter(s => s.vendorId === v.id);
+              return `
+                <tr>
+                  <td>${v.name}</td>
+                  <td>${v.email}</td>
+                  <td>${pill(v.status, v.status)}</td>
+                  <td>${jobs.length}</td>
+                  <td>${v.status === 'invited' ? `<button class="btn btn-sm btn-primary" data-invite="${v.id}">Re-send invite</button>` : ''}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    $('#exportVendors').addEventListener('click', () => {
+      downloadCSV('vendors.csv', vendors.map(v => ({
+        id: v.id, name: v.name, email: v.email, status: v.status,
+        jobs_assigned: DB.serviceRequests.filter(s => s.vendorId === v.id).length
+      })));
+    });
+    $$('[data-invite]', el).forEach(b => b.addEventListener('click', () => {
+      toast('Invitation re-sent.');
+    }));
+  }
+
+  /* ---------- VENDOR JOBS ---------- */
+  function renderJobs(role) {
+    const el = $('#panel-jobs');
+    const my = DB.serviceRequests.filter(s => s.vendorId === Session.user.id);
+    el.innerHTML = `
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Assigned Jobs</h3>
+          <div>
+            <span class="meta">${my.length} record${my.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportJobs">Export CSV</button>
+          </div>
+        </div>
+        ${my.length === 0 ? `<div class="empty-state">No jobs assigned yet.</div>` : `
+        <table class="data">
+          <thead>
+            <tr><th>Ref</th><th>Service</th><th>Property</th><th>Preferred</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${my.map(s => `
+              <tr>
+                <td>#${s.id}</td>
+                <td>${s.service}</td>
+                <td>${s.property || '—'}</td>
+                <td>${s.preferredDate || 'Flexible'}</td>
+                <td>${pill(s.status, s.status)}</td>
+                <td>
+                  ${s.status === 'assigned' ? `<button class="btn btn-sm btn-primary" data-advance="${s.id}">Start</button>` : ''}
+                  ${s.status === 'in_progress' ? `<button class="btn btn-sm btn-gold" data-advance="${s.id}">Complete</button>` : ''}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`}
+      </div>
+    `;
+    $('#exportJobs').addEventListener('click', () => {
+      downloadCSV('my_jobs.csv', my.map(s => ({
+        ref: s.id, service: s.service, property: s.property,
+        preferred_date: s.preferredDate, status: s.status,
+        budget: s.budget, notes: s.notes
+      })));
+    });
+    $$('[data-advance]', el).forEach(btn => btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.advance);
+      const req = DB.serviceRequests.find(x => x.id === id);
+      if (!req) return;
+      if (req.status === 'assigned') req.status = 'in_progress';
+      else if (req.status === 'in_progress') req.status = 'completed';
+      renderJobs(role);
+      toast('Status updated to ' + req.status.replace('_', ' '));
+    }));
+  }
+
+  /* ============================================================
+     ESC KEY
+     ============================================================ */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('#detailBackdrop').classList.contains('open')) closeDetail();
+    else if (checkoutBackdrop.classList.contains('open')) closeCheckoutModal();
+    else if ($('#googleBackdrop').classList.contains('open')) closeGoogleModal();
+  });
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  renderStays();
+  renderServiceGrid();
+  updateNavSignIn();
+
+})();
 </script>
-  </body>
-  </html>
+
+</body>
+</html>
