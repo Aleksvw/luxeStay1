@@ -1,540 +1,377 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LuxeStay Property Management Services · Demo Preview</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --ink: #0e1a1f;
-    --ink-soft: #33444b;
-    --muted: #6b7d84;
-    --line: #e3e8ea;
-    --bg: #ffffff;
-    --bg-soft: #f6f8f9;
-    --gold: #c8a24a;
-    --gold-dark: #a9862f;
-    --aqua: #37b6c4;
-    --aqua-dark: #1f8a97;
-    --danger: #c0392b;
-    --radius: 10px;
-    --shadow: 0 1px 2px rgba(14,26,31,.06), 0 8px 24px rgba(14,26,31,.06);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.55;
-    font-size: 16px;
-    padding-top: 84px;
-    padding-bottom: 52px;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .container { max-width: 1140px; margin: 0 auto; padding: 0 1.5rem; }
-  .section { padding: 4.5rem 0; }
-  .section-tight { padding: 3rem 0; }
-
-  /* ---------- DEMO DISCLAIMER BAR ---------- */
-  .demo-bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-    background: var(--ink); color: #cfd8db;
-    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
-    text-align: center; padding: .5rem 1rem;
-  }
-  .demo-bar strong { color: var(--gold); font-weight: 600; }
-
-  /* ---------- HEADER ---------- */
-  header {
-    position: fixed; top: 30px; left: 0; right: 0; z-index: 250;
-    background: rgba(255,255,255,.96);
-    backdrop-filter: saturate(180%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 54px;
-  }
-  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
-  .brand img { height: 38px; width: 38px; object-fit: contain; display: block; }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .brand-text .b1 { font-weight: 700; letter-spacing: .04em; font-size: .95rem; }
-  .brand-text .b2 { font-size: .58rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
-
-  .nav-links { display: flex; gap: 1.75rem; list-style: none; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
-  .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color .2s; }
-  .nav-links a:hover { color: var(--aqua-dark); }
-  .nav-cta {
-    background: var(--gold); color: #fff !important; padding: .55rem 1rem;
-    border-radius: 6px; font-weight: 600; transition: background .2s;
-  }
-  .nav-cta:hover { background: var(--gold-dark); color: #fff !important; }
-
-  /* ---------- HERO ---------- */
-  .hero { padding: 3.5rem 0 4rem; border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; }
-  .eyebrow {
-    display: inline-block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--gold-dark); font-weight: 700; margin-bottom: 1rem;
-    padding: .3rem .7rem; border: 1px solid var(--gold); border-radius: 999px;
-  }
-  .hero h1 { font-size: 2.9rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 1.1rem; }
-  .hero h1 em { font-style: normal; color: var(--aqua-dark); }
-  .hero p { color: var(--ink-soft); font-size: 1.05rem; max-width: 52ch; margin-bottom: 1.75rem; }
-  .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: .5rem;
-    padding: .8rem 1.5rem; border-radius: 8px; font-size: .8rem;
-    letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
-    text-decoration: none; border: 1px solid transparent; cursor: pointer;
-    font-family: inherit; transition: all .2s; background: transparent; color: var(--ink);
-  }
-  .btn-primary { background: var(--ink); color: #fff; }
-  .btn-primary:hover { background: var(--aqua-dark); }
-  .btn-gold { background: var(--gold); color: #fff; }
-  .btn-gold:hover { background: var(--gold-dark); }
-  .btn-outline { border-color: var(--ink); color: var(--ink); }
-  .btn-outline:hover { background: var(--bg-soft); }
-  .btn:disabled { opacity: .6; cursor: not-allowed; }
-
-  .hero-media { position: relative; }
-  .hero-media img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
-
-  /* ---------- SECTION HEADINGS ---------- */
-  .sec-head { margin-bottom: 2.5rem; max-width: 62ch; }
-  .sec-head h2 { font-size: 2rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .5rem; }
-  .sec-head p { color: var(--muted); }
-
-  /* ---------- SEGMENT TABS ---------- */
-  .segments { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .tab-row { display: flex; gap: .5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .tab-btn {
-    padding: .7rem 1.25rem; border-radius: 8px; border: 1px solid var(--line);
-    background: #fff; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
-    font-weight: 600; cursor: pointer; color: var(--ink-soft); transition: all .2s;
-  }
-  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-  .panel { display: none; }
-  .panel.active { display: block; animation: fade .25s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px);} to { opacity: 1; transform: none; } }
-
-  /* ---------- PROPERTY CARDS ---------- */
-  .prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
-  .prop-card {
-    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
-  }
-  .prop-img-wrap { position: relative; }
-  .prop-img-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
-  .prop-tag {
-    position: absolute; top: .75rem; left: .75rem;
-    background: rgba(14,26,31,.82); color: #fff; font-size: .62rem;
-    letter-spacing: .14em; text-transform: uppercase; padding: .3rem .6rem; border-radius: 6px;
-  }
-  .prop-body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
-  .prop-body h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .25rem; }
-  .prop-loc { font-size: .78rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .9rem; }
-  .prop-meta { display: flex; gap: 1rem; font-size: .82rem; color: var(--ink-soft); margin-bottom: 1rem; flex-wrap: wrap; }
-  .prop-price { font-size: .9rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
-  .prop-price strong { font-size: 1.25rem; color: var(--ink); font-weight: 700; }
-  .prop-actions { margin-top: auto; display: flex; gap: .6rem; flex-wrap: wrap; }
-
-  .note-inline {
-    font-size: .74rem; color: var(--muted); letter-spacing: .04em;
-    margin-top: 1.25rem; display: flex; align-items: center; gap: .5rem;
-  }
-  .note-inline::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); flex-shrink: 0;
-  }
-
-  /* ---------- SERVICE MARKETPLACE ---------- */
-  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.25rem; }
-  .service-tile {
-    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 1.25rem 1rem; text-align: center; cursor: pointer; transition: all .2s;
-  }
-  .service-tile:hover { border-color: var(--aqua); transform: translateY(-2px); box-shadow: var(--shadow); }
-  .service-tile .t-icon { font-size: 1.5rem; margin-bottom: .5rem; display: block; }
-  .service-tile .t-name { font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
-  .service-tile .t-sub { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
-
-  /* ---------- FORMS ---------- */
-  .form-card {
-    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 2rem; box-shadow: var(--shadow);
-  }
-  .form-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .35rem; }
-  .form-card .f-sub { font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem; }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .fg { display: flex; flex-direction: column; }
-  .fg.full { grid-column: 1 / -1; }
-  .fg label { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; font-weight: 600; }
-  .fg input, .fg select, .fg textarea {
-    padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px;
-    font-family: inherit; font-size: .9rem; color: var(--ink); background: #fff; outline: none;
-    transition: border-color .2s;
-  }
-  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--aqua); }
-  .fg textarea { resize: vertical; min-height: 84px; }
-  .form-actions { margin-top: 1.5rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-  .form-status { font-size: .82rem; color: var(--aqua-dark); font-weight: 600; display: none; }
-  .form-status.show { display: inline; }
-
-  /* ---------- CHECKOUT / MOCK PAYMENT ---------- */
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(14,26,31,.55); z-index: 400;
-    display: none; align-items: center; justify-content: center; padding: 1.5rem;
-  }
-  .modal-backdrop.open { display: flex; }
-  .modal {
-    background: #fff; border-radius: 12px; max-width: 460px; width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,.3); overflow: hidden; max-height: 92vh; overflow-y: auto;
-  }
-  .modal-head {
-    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line);
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .modal-head h4 { font-size: 1rem; font-weight: 600; }
-  .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; }
-  .modal-body { padding: 1.5rem; }
-  .summary-line { display: flex; justify-content: space-between; font-size: .88rem; padding: .55rem 0; border-bottom: 1px dashed var(--line); }
-  .summary-line.total { border-bottom: none; font-weight: 700; font-size: 1rem; padding-top: .9rem; }
-  .summary-line .lbl { color: var(--muted); }
-
-  .card-mock {
-    margin-top: 1.25rem; padding: 1rem; border: 1px dashed var(--aqua);
-    border-radius: 8px; background: #f4fbfc; font-size: .78rem; color: var(--aqua-dark);
-  }
-  .card-mock strong { display: block; margin-bottom: .2rem; }
-
-  .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
-  .pay-row .fg.full { grid-column: 1 / -1; }
-
-  .modal-foot { padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); display: flex; gap: .75rem; justify-content: flex-end; }
-
-  .success-box { text-align: center; padding: 2.5rem 1.5rem; }
-  .success-box .check {
-    width: 56px; height: 56px; border-radius: 50%; background: #e6f7f9;
-    color: var(--aqua-dark); display: flex; align-items: center; justify-content: center;
-    font-size: 1.6rem; margin: 0 auto 1rem;
-  }
-  .success-box h4 { font-size: 1.15rem; margin-bottom: .4rem; }
-  .success-box p { font-size: .85rem; color: var(--muted); }
-
-  /* ---------- PROPERTY DETAIL MODAL (NEW) ---------- */
-  .detail-backdrop {
-    position: fixed; inset: 0; background: rgba(14,26,31,.65); z-index: 350;
-    display: none; align-items: flex-start; justify-content: center;
-    padding: 2rem 1.5rem; overflow-y: auto;
-  }
-  .detail-backdrop.open { display: flex; }
-  .detail-modal {
-    background: #fff; border-radius: 14px; max-width: 880px; width: 100%;
-    box-shadow: 0 24px 80px rgba(0,0,0,.4); overflow: hidden;
-    margin: auto; /* centers when content shorter than viewport */
-  }
-  .detail-hero { position: relative; }
-  .detail-hero img { width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block; }
-  .detail-close {
-    position: absolute; top: 1rem; right: 1rem;
-    background: rgba(255,255,255,.94); border: none; border-radius: 50%;
-    width: 38px; height: 38px; font-size: 1.3rem; line-height: 1; cursor: pointer;
-    color: var(--ink); display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: background .2s;
-  }
-  .detail-close:hover { background: #fff; }
-
-  .detail-header { padding: 1.75rem 2rem 1rem; }
-  .detail-loc { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: .4rem; }
-  .detail-header h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .75rem; }
-  .detail-facts { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .85rem; color: var(--ink-soft); }
-  .detail-facts span { display: inline-flex; align-items: center; gap: .35rem; }
-
-  .detail-body { padding: 0 2rem 1.5rem; }
-  .detail-section { margin-bottom: 1.75rem; }
-  .detail-section h4 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; font-weight: 700; }
-  .detail-section p { font-size: .92rem; color: var(--ink-soft); }
-
-  .detail-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.75rem; }
-  .detail-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
-
-  .amenity-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem .75rem; }
-  .amenity-grid li { list-style: none; font-size: .86rem; color: var(--ink-soft); display: flex; align-items: center; gap: .5rem; }
-  .amenity-grid li::before { content: '✓'; color: var(--aqua-dark); font-weight: 700; font-size: .8rem; }
-
-  .detail-footer {
-    padding: 1.25rem 2rem; border-top: 1px solid var(--line);
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    background: var(--bg-soft); flex-wrap: wrap;
-  }
-  .detail-price { font-size: .88rem; color: var(--ink-soft); }
-  .detail-price strong { font-size: 1.35rem; color: var(--ink); font-weight: 700; }
-
-  /* ---------- FOOTER ---------- */
-  footer { border-top: 1px solid var(--line); padding: 3rem 0 2.5rem; background: var(--bg-soft); }
-  .footer-grid { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .footer-brand { font-weight: 700; letter-spacing: .04em; margin-bottom: .3rem; }
-  .footer-note { font-size: .74rem; color: var(--muted); margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
-
-  /* ---------- DEMO FOOTER BAR ---------- */
-  .demo-footer-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 44px; z-index: 200;
-    background: #fff; border-top: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 1.5rem; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
-  }
-  .demo-footer-bar .dfl { color: var(--muted); font-weight: 600; }
-  .demo-footer-bar .dfr { color: var(--gold-dark); font-weight: 700; }
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .hero h1 { font-size: 2.2rem; }
-    .prop-grid { grid-template-columns: 1fr; }
-    .service-grid { grid-template-columns: repeat(2, 1fr); }
-    .form-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .section { padding: 3.25rem 0; }
-    .sec-head h2 { font-size: 1.6rem; }
-    .detail-header, .detail-body, .detail-footer { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .detail-gallery { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .service-grid { grid-template-columns: 1fr 1fr; }
-    .demo-footer-bar { padding: 0 1rem; font-size: .6rem; }
-    .brand-text .b2 { display: none; }
-    .amenity-grid { grid-template-columns: 1fr; }
-  }
-</style>
-</head>
-<body>
-
-  <!-- DEMO DISCLAIMER (TOP) -->
-  <div class="demo-bar">
-    <strong>Demo preview</strong> — fabricated sample content · no real bookings or payments
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <img src="logo_luxestay.png" alt="LuxeStay logo" onerror="this.style.display='none'">
-        <span class="brand-text">
-          <span class="b1">LUXESTAY</span>
-          <span class="b2">Property Management Services</span>
-        </span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#stays">Stays</a></li>
-        <li><a href="#services">Vendor Services</a></li>
-        <li><a href="#contact" class="nav-cta">Request Services</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Exceptional Homes · Seamless Stays</span>
-        <h1>Book direct. <em>Request anything.</em></h1>
-        <p>LuxeStay manages a curated collection of coastal homes and connects owners to a vetted network of high-end service vendors — from private drivers and cleaning crews to maintenance and bespoke shopping.</p>
-        <div class="hero-actions">
-          <a href="#stays" class="btn btn-primary">Book a Stay</a>
-          <a href="#services" class="btn btn-outline">Request a Service</a>
+  <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LuxeStay — Site Preview</title>
+        <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root {
+        --ink:#0e1a1f; --ink-soft:#33444b; --muted:#6b7d84; --line:#e3e8ea;
+          --bg:#ffffff; --bg-soft:#f6f8f9; --gold:#c8a24a; --gold-dark:#a9862f;
+          --aqua:#37b6c4; --aqua-dark:#1f8a97; --danger:#c0392b; --danger-soft:#fdecea;
+          --success:#2a9d6f; --success-soft:#e8f6ef; --warn:#b37500; --warn-soft:#fff4e0;
+          --radius:10px; --shadow:0 1px 2px rgba(14,26,31,.06),0 8px 24px rgba(14,26,31,.06);
+      }
+      html { scroll-behavior:smooth; }
+      body { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--ink);
+        background:var(--bg); line-height:1.55; font-size:16px; -webkit-font-smoothing:antialiased; }
+      .container { max-width:1140px; margin:0 auto; padding:0 1.5rem; }
+      .section { padding:4.5rem 0; } .section-tight { padding:3rem 0; }
+      
+      header { position:sticky; top:0; z-index:250; background:rgba(255,255,255,.96);
+        backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line); }
+      .nav-inner { display:flex; align-items:center; justify-content:space-between; height:60px; }
+      .brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; color:var(--ink); }
+      .brand img { height:40px; width:40px; object-fit:contain; display:block; }
+      .brand-text { display:flex; flex-direction:column; line-height:1.1; }
+      .brand-text .b1 { font-weight:700; letter-spacing:.04em; font-size:.95rem; }
+      .brand-text .b2 { font-size:.58rem; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }
+      .nav-links { display:flex; gap:1.75rem; list-style:none; font-size:.78rem;
+        letter-spacing:.1em; text-transform:uppercase; }
+      .nav-links a { color:var(--ink-soft); text-decoration:none; font-weight:500; cursor:pointer; }
+      .nav-links a:hover { color:var(--aqua-dark); }
+      .nav-cta { background:var(--gold); color:#fff!important; padding:.55rem 1rem;
+          border-radius:6px; font-weight:600; }
+      .nav-cta:hover { background:var(--gold-dark); color:#fff!important; }
+          
+          .hero { padding:3.5rem 0 4rem; border-bottom:1px solid var(--line); }
+        .hero-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:3rem; align-items:center; }
+        .eyebrow { display:inline-block; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+          color:var(--gold-dark); font-weight:700; margin-bottom:1rem;
+          padding:.3rem .7rem; border:1px solid var(--gold); border-radius:999px; }
+        .hero h1 { font-size:2.9rem; font-weight:600; letter-spacing:-.02em; line-height:1.12; margin-bottom:1.1rem; }
+        .hero h1 em { font-style:normal; color:var(--aqua-dark); }
+        .hero p { color:var(--ink-soft); font-size:1.05rem; max-width:52ch; margin-bottom:1.75rem; }
+        .hero-actions { display:flex; gap:.9rem; flex-wrap:wrap; }
+        
+        .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.8rem 1.5rem;
+          border-radius:8px; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase;
+          font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer;
+          font-family:inherit; transition:all .2s; background:transparent; color:var(--ink); }
+        .btn-primary { background:var(--ink); color:#fff; } .btn-primary:hover { background:var(--aqua-dark); }
+            .btn-gold { background:var(--gold); color:#fff; } .btn-gold:hover { background:var(--gold-dark); }
+                .btn-outline { border-color:var(--ink); color:var(--ink); } .btn-outline:hover { background:var(--bg-soft); }
+              .btn-sm { padding:.45rem .9rem; font-size:.7rem; }
+              .btn:disabled { opacity:.6; cursor:not-allowed; }
+              .hero-media img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius);
+                box-shadow:var(--shadow); display:block; }
+              
+              .sec-head { margin-bottom:2.5rem; max-width:62ch; }
+              .sec-head h2 { font-size:2rem; font-weight:600; letter-spacing:-.01em; margin-bottom:.5rem; }
+              .sec-head p { color:var(--muted); }
+              
+              .segments { background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+              .tab-row { display:flex; gap:.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+              .tab-btn { padding:.7rem 1.25rem; border-radius:8px; border:1px solid var(--line); background:#fff;
+                  font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
+                cursor:pointer; color:var(--ink-soft); transition:all .2s; }
+              .tab-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+                  .panel { display:none; } .panel.active { display:block; animation:fade .25s ease; }
+                @keyframes fade { from{opacity:0;transform:translateY(4px);} to{opacity:1;transform:none;} }
+                
+                .prop-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
+                .prop-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+                    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+                .prop-img-wrap { position:relative; }
+                .prop-img-wrap img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+                .prop-tag { position:absolute; top:.75rem; left:.75rem; background:rgba(14,26,31,.82);
+                  color:#fff; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+                    padding:.3rem .6rem; border-radius:6px; }
+                .prop-body { padding:1.4rem 1.4rem 1.6rem; display:flex; flex-direction:column; flex:1; }
+                .prop-body h3 { font-size:1.2rem; font-weight:600; margin-bottom:.25rem; }
+                .prop-loc { font-size:.78rem; color:var(--muted); letter-spacing:.08em;
+                  text-transform:uppercase; margin-bottom:.9rem; }
+                .prop-meta { display:flex; gap:1rem; font-size:.82rem; color:var(--ink-soft);
+                  margin-bottom:1rem; flex-wrap:wrap; }
+                .prop-price { font-size:.9rem; color:var(--ink-soft); margin-bottom:1.25rem; }
+                .prop-price strong { font-size:1.25rem; color:var(--ink); font-weight:700; }
+                .prop-actions { margin-top:auto; display:flex; gap:.6rem; flex-wrap:wrap; }
+                
+                .service-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2.25rem; }
+                .service-tile { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+                    padding:1.25rem 1rem; text-align:center; cursor:pointer; transition:all .2s; }
+                .service-tile:hover { border-color:var(--aqua); transform:translateY(-2px); box-shadow:var(--shadow); }
+                .service-tile .t-icon { font-size:1.5rem; margin-bottom:.5rem; display:block; }
+                .service-tile .t-name { font-size:.82rem; font-weight:600; letter-spacing:.04em; }
+                .service-tile .t-sub { font-size:.7rem; color:var(--muted); margin-top:.2rem; }
+                
+                .form-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+                    padding:2rem; box-shadow:var(--shadow); }
+                .form-card h3 { font-size:1.1rem; font-weight:600; margin-bottom:.35rem; }
+                .form-card .f-sub { font-size:.82rem; color:var(--muted); margin-bottom:1.5rem; }
+                .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+                .fg { display:flex; flex-direction:column; } .fg.full { grid-column:1/-1; }
+                .fg label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+                  color:var(--muted); margin-bottom:.35rem; font-weight:600; }
+                .fg input, .fg select, .fg textarea { padding:.7rem .8rem; border:1px solid var(--line);
+                  border-radius:8px; font-family:inherit; font-size:.9rem; color:var(--ink);
+                  background:#fff; outline:none; }
+                    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--aqua); }
+                  .fg textarea { resize:vertical; min-height:84px; }
+                  .form-actions { margin-top:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+                  
+                  .modal-backdrop { position:fixed; inset:0; background:rgba(14,26,31,.55); z-index:400;
+                    display:none; align-items:center; justify-content:center; padding:1.5rem; }
+                  .modal-backdrop.open { display:flex; }
+                  .modal { background:#fff; border-radius:12px; max-width:460px; width:100%;
+                      box-shadow:0 20px 60px rgba(0,0,0,.3); overflow:hidden; max-height:92vh; overflow-y:auto; }
+                  .modal-wide { max-width:880px; }
+                  .modal-head { padding:1.25rem 1.5rem; border-bottom:1px solid var(--line);
+                    display:flex; justify-content:space-between; align-items:center; }
+                  .modal-head h4 { font-size:1rem; font-weight:600; }
+                  .modal-close { background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--muted); line-height:1; }
+                  .modal-body { padding:1.5rem; }
+                  .modal-foot { padding:1.25rem 1.5rem; border-top:1px solid var(--line);
+                    display:flex; gap:.75rem; justify-content:flex-end; }
+                  .summary-line { display:flex; justify-content:space-between; font-size:.88rem;
+                    padding:.55rem 0; border-bottom:1px dashed var(--line); }
+                  .summary-line.total { border-bottom:none; font-weight:700; font-size:1rem; padding-top:.9rem; }
+                  .summary-line .lbl { color:var(--muted); }
+                  .success-box { text-align:center; padding:2.5rem 1.5rem; }
+                  .success-box .check { width:56px; height:56px; border-radius:50%; background:var(--success-soft);
+                    color:var(--success); display:flex; align-items:center; justify-content:center;
+                    font-size:1.6rem; margin:0 auto 1rem; }
+                  .success-box h4 { font-size:1.15rem; margin-bottom:.4rem; }
+                  .success-box p { font-size:.85rem; color:var(--muted); }
+                  
+                  .detail-hero { position:relative; }
+                  .detail-hero img { width:100%; aspect-ratio:16/7; object-fit:cover; display:block; }
+                  .detail-close { position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,.94);
+                    border:none; border-radius:50%; width:38px; height:38px; font-size:1.3rem;
+                    line-height:1; cursor:pointer; color:var(--ink); display:flex;
+                    align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+                  .detail-header { padding:1.75rem 2rem 1rem; }
+                  .detail-loc { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+                    color:var(--gold-dark); font-weight:700; margin-bottom:.4rem; }
+                  .detail-header h2 { font-size:1.75rem; font-weight:600; letter-spacing:-.01em; margin-bottom:.75rem; }
+                  .detail-facts { display:flex; gap:1.25rem; flex-wrap:wrap; font-size:.85rem; color:var(--ink-soft); }
+                  .detail-body { padding:0 2rem 1.5rem; }
+                  .detail-section { margin-bottom:1.75rem; }
+                  .detail-section h4 { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+                    color:var(--muted); margin-bottom:.75rem; font-weight:700; }
+                  .detail-section p { font-size:.92rem; color:var(--ink-soft); }
+                  .detail-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; margin-bottom:1.75rem; }
+                  .detail-gallery img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+                  .amenity-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem .75rem; }
+                  .amenity-grid li { list-style:none; font-size:.86rem; color:var(--ink-soft);
+                    display:flex; align-items:center; gap:.5rem; }
+                  .amenity-grid li::before { content:'✓'; color:var(--aqua-dark); font-weight:700; font-size:.8rem; }
+                  .detail-footer { padding:1.25rem 2rem; border-top:1px solid var(--line); display:flex;
+                    justify-content:space-between; align-items:center; gap:1rem;
+                    background:var(--bg-soft); flex-wrap:wrap; }
+                  .detail-price { font-size:.88rem; color:var(--ink-soft); }
+                  .detail-price strong { font-size:1.35rem; color:var(--ink); font-weight:700; }
+                  
+                  .google-modal { max-width:420px; }
+                  .google-head { padding:1.5rem 1.5rem 1rem; text-align:center; }
+                  .google-logo { display:inline-flex; align-items:center; gap:.5rem; font-size:1.1rem;
+                    font-weight:600; color:var(--ink); margin-bottom:.5rem; }
+                  .google-logo .g { width:26px; height:26px; border-radius:50%; background:#4285f4; color:#fff;
+                      display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; }
+                  .google-head h4 { font-size:1.1rem; font-weight:500; margin-bottom:.25rem; }
+                  .google-head p { font-size:.82rem; color:var(--muted); }
+                  .google-accounts { padding:.5rem 1.5rem 1.5rem; }
+                  .google-account { display:flex; align-items:center; gap:.75rem; padding:.75rem;
+                    border:1px solid var(--line); border-radius:8px; margin-bottom:.5rem;
+                    cursor:pointer; transition:all .2s; background:#fff; }
+                      .google-account:hover { border-color:var(--aqua); background:var(--bg-soft); }
+                    .google-account .avatar { width:36px; height:36px; border-radius:50%; background:var(--aqua);
+                      color:#fff; display:inline-flex; align-items:center; justify-content:center;
+                        font-weight:700; font-size:.8rem; flex-shrink:0; }
+                    .google-account .meta { text-align:left; }
+                    .google-account .meta .name { font-size:.88rem; font-weight:600; }
+                    .google-account .meta .email { font-size:.75rem; color:var(--muted); }
+                    
+                    .portal-shell { display:none; } .portal-shell.active { display:block; }
+                    .portal-header { background:var(--ink); color:#fff; padding:1.5rem 0; }
+                        .portal-header .container { display:flex; align-items:center; justify-content:space-between;
+                          gap:1rem; flex-wrap:wrap; }
+                      .portal-title { font-size:1.25rem; font-weight:600; letter-spacing:.02em; }
+                      .portal-subtitle { font-size:.78rem; color:#9fb0b5; letter-spacing:.1em;
+                          text-transform:uppercase; margin-top:.2rem; }
+                      .portal-header .portal-user { font-size:.82rem; color:#cfd8db; }
+                          .portal-body { padding:2.5rem 0 3rem; background:var(--bg-soft); min-height:60vh; }
+                        .portal-tabs { display:flex; gap:.5rem; margin-bottom:1.75rem; flex-wrap:wrap; }
+                        .portal-tab { padding:.6rem 1rem; border-radius:8px; border:1px solid var(--line);
+                          background:#fff; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase;
+                            font-weight:600; cursor:pointer; color:var(--ink-soft); }
+                        .portal-tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+                            .portal-panel { display:none; } .portal-panel.active { display:block; }
+                          
+                          .data-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+                              box-shadow:var(--shadow); overflow:hidden; }
+                          .data-card-head { padding:1rem 1.25rem; border-bottom:1px solid var(--line);
+                            display:flex; justify-content:space-between; align-items:center;
+                            gap:1rem; flex-wrap:wrap; }
+                          .data-card-head h3 { font-size:.95rem; font-weight:600; }
+                          .data-card-head .meta { font-size:.75rem; color:var(--muted); }
+                          table.data { width:100%; border-collapse:collapse; font-size:.84rem; }
+                          table.data th { text-align:left; padding:.75rem 1rem; font-size:.68rem; letter-spacing:.12em;
+                            text-transform:uppercase; color:var(--muted); font-weight:700;
+                            border-bottom:1px solid var(--line); background:var(--bg-soft); }
+                          table.data td { padding:.8rem 1rem; border-bottom:1px solid var(--line); vertical-align:middle; }
+                          table.data tr:last-child td { border-bottom:none; }
+                          table.data tr:hover td { background:var(--bg-soft); }
+                          
+                          .pill { display:inline-block; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase;
+                            padding:.22rem .55rem; border-radius:999px; font-weight:700; }
+                          .pill-pending { background:var(--warn-soft); color:var(--warn); }
+                          .pill-confirmed { background:var(--success-soft); color:var(--success); }
+                          .pill-cancelled { background:var(--danger-soft); color:var(--danger); }
+                          .pill-submitted { background:#e8eefc; color:#2c4a9e; }
+                              .pill-assigned { background:var(--warn-soft); color:var(--warn); }
+                            .pill-in_progress { background:var(--success-soft); color:var(--success); }
+                            .pill-completed { background:var(--success-soft); color:var(--success); }
+                            .pill-active { background:var(--success-soft); color:var(--success); }
+                            .pill-disabled { background:var(--danger-soft); color:var(--danger); }
+                            .pill-admin { background:var(--ink); color:#fff; }
+                                
+                                .empty-state { padding:3rem 1.5rem; text-align:center; color:var(--muted); font-size:.88rem; }
+                              .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.75rem; }
+                              .kpi { background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+                                  padding:1.25rem; box-shadow:var(--shadow); }
+                              .kpi .k-label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+                                color:var(--muted); font-weight:700; margin-bottom:.4rem; }
+                              .kpi .k-value { font-size:1.5rem; font-weight:700; letter-spacing:-.01em; }
+                              .kpi .k-sub { font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+                              
+                              .toast { position:fixed; bottom:1.5rem; right:1.5rem; z-index:500; background:var(--ink);
+                                color:#fff; padding:.9rem 1.25rem; border-radius:8px; font-size:.85rem;
+                                  box-shadow:0 10px 30px rgba(0,0,0,.25); opacity:0; transform:translateY(10px);
+                                transition:all .25s; pointer-events:none; max-width:340px; }
+                              .toast.show { opacity:1; transform:none; }
+                              
+                              footer { border-top:1px solid var(--line); padding:3rem 0 2.5rem; background:var(--bg-soft); }
+                              .footer-grid { display:flex; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+                              .footer-brand { font-weight:700; letter-spacing:.04em; margin-bottom:.3rem; }
+                              .footer-note { font-size:.74rem; color:var(--muted); margin-top:2rem; padding-top:1.25rem;
+                                border-top:1px solid var(--line); display:flex; justify-content:space-between;
+                                flex-wrap:wrap; gap:.5rem; }
+                              
+                              /* Calendar grid (admin) */
+                                .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; }
+                              .cal-cell { aspect-ratio:1; border:1px solid var(--line); border-radius:6px;
+                                display:flex; align-items:center; justify-content:center; font-size:.78rem;
+                                cursor:pointer; background:#fff; transition:all .15s; }
+                                  .cal-cell:hover { border-color:var(--aqua); }
+                                .cal-cell.blocked { background:var(--danger-soft); color:var(--danger); border-color:var(--danger); font-weight:600; }
+                                .cal-cell.booking { background:var(--success-soft); color:var(--success); border-color:var(--success); font-weight:600; }
+                                .cal-cell.empty { background:transparent; border:none; cursor:default; }
+                                .cal-legend { display:flex; gap:1rem; font-size:.72rem; color:var(--muted); margin-top:1rem; flex-wrap:wrap; }
+                                .cal-legend .sw { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:.35rem; vertical-align:middle; }
+                                
+                                .sync-row { display:flex; gap:.75rem; align-items:center; margin-bottom:.75rem; flex-wrap:wrap; }
+                                .sync-row input { flex:1; min-width:240px; padding:.6rem .8rem; border:1px solid var(--line);
+                                  border-radius:8px; font-family:monospace; font-size:.8rem; background:var(--bg-soft); }
+                                .sync-label { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+                                  color:var(--muted); font-weight:700; margin-bottom:.35rem; }
+                                
+                                @media (max-width:900px) {
+                                  .hero-grid { grid-template-columns:1fr; gap:2rem; } .hero h1 { font-size:2.2rem; }
+                                  .prop-grid { grid-template-columns:1fr; } .service-grid { grid-template-columns:repeat(2,1fr); }
+                                  .form-grid { grid-template-columns:1fr; } .nav-links { display:none; }
+                                  .section { padding:3.25rem 0; } .sec-head h2 { font-size:1.6rem; }
+                                  .detail-header, .detail-body, .detail-footer { padding-left:1.25rem; padding-right:1.25rem; }
+                                  .detail-gallery { grid-template-columns:repeat(2,1fr); }
+                                  .kpi-row { grid-template-columns:repeat(2,1fr); }
+                                }
+                                @media (max-width:600px) {
+                                  .service-grid { grid-template-columns:1fr 1fr; } .brand-text .b2 { display:none; }
+                                  .amenity-grid { grid-template-columns:1fr; } .kpi-row { grid-template-columns:1fr; }
+                                  .data-card-head { flex-direction:column; align-items:flex-start; }
+                                  table.data { font-size:.78rem; }
+                                }
+                                </style>
+                                  </head>
+                                  <body>
+                                  
+                                  <!-- ============ PUBLIC SITE ============ -->
+                                  <div id="publicSite">
+                                  <header>
+                                  <div class="container nav-inner">
+                                  <a href="#top" class="brand">
+                                  <img src="logo_luxestay.png" alt="LuxeStay" onerror="this.style.display='none'">
+                                  <span class="brand-text">
+                                  <span class="b1">LUXESTAY</span>
+                                  <span class="b2">Property Management Services</span>
+                                  </span>
+                                  </a>
+                                  <ul class="nav-links">
+                                  <li><a href="#stays">Stays</a></li>
+                                  <li><a href="#services">Vendor Services</a></li>
+                                  <li><a id="navSignIn" class="nav-cta">Admin Sign In</a></li>
+                                  </ul>
+                                  </div>
+                                  </header>
+                                  
+                                  <section class="hero" id="top">
+                                  <div class="container hero-grid">
+                                  <div>
+                                  <span class="eyebrow">Exceptional Homes · Seamless Stays</span>
+                                  <h1>Book direct. <em>Request anything.</em></h1>
+                                  <p>LuxeStay manages a curated collection of coastal homes and connects owners to a vetted network of high-end service vendors — from private drivers and cleaning crews to maintenance and bespoke shopping.</p>
+                                  <div class="hero-actions">
+                                  <a href="#stays" class="btn btn-primary">Book a Stay</a>
+                                  <a href="#services" class="btn btn-outline">Request a Service</a>
+                                  </div>
+                                  </div>
+                                  <div class="hero-media">
+                                  <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80" alt="Luxury coastal villa">
+                                  </div>
+                                  </div>
+                                  </section>
+                                  
+                                  <section class="segments section-tight">
+                                  <div class="container">
+                                  <div class="tab-row">
+                                  <button class="tab-btn active" data-panel="panel-stays">I want to book a stay</button>
+                                  <button class="tab-btn" data-panel="panel-services">I want to request a service</button>
+                                  </div>
+                                  <div class="panel active" id="panel-stays">
+                                  <div class="sec-head">
+                                  <h2>Direct-booking stays</h2>
+                                  <p>Owner-managed coastal homes. Pick your dates, book in a couple of minutes, and we'll take care of the rest.</p>
         </div>
+        <div class="prop-grid" id="staysList"></div>
       </div>
-      <div class="hero-media">
-        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80" alt="Luxury coastal villa with pool">
-      </div>
-    </div>
-  </section>
-
-  <!-- SEGMENT TABS -->
-  <section class="segments section-tight">
-    <div class="container">
-      <div class="tab-row">
-        <button class="tab-btn active" data-panel="panel-stays">I want to book a stay</button>
-        <button class="tab-btn" data-panel="panel-services">I want to request a service</button>
-      </div>
-
-      <!-- ============ PANEL 1: DIRECT BOOKING ============ -->
-      <div class="panel active" id="panel-stays">
-        <div class="sec-head">
-          <h2>Direct-booking stays</h2>
-          <p>Two owner-managed homes — one in Nassau, one in Exuma. Pick your dates, book in a couple of minutes, and we'll take care of the rest.</p>
-        </div>
-
-        <div class="prop-grid" id="stays">
-          <!-- PROPERTY 1: NASSAU -->
-          <article class="prop-card">
-            <div class="prop-img-wrap">
-              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=80" alt="Nassau beachfront villa">
-              <span class="prop-tag">Nassau · Bahamas</span>
-            </div>
-            <div class="prop-body">
-              <h3>Cable Beach Villa</h3>
-              <div class="prop-loc">Cable Beach, Nassau</div>
-              <div class="prop-meta">
-                <span>4 bedrooms</span><span>3 baths</span><span>Sleeps 8</span><span>Beachfront</span>
-              </div>
-              <div class="prop-price"><strong>$480</strong> / night · 3-night minimum</div>
-              <div class="prop-actions">
-                <button class="btn btn-gold book-btn"
-                        data-prop="Cable Beach Villa"
-                        data-location="Cable Beach, Nassau"
-                        data-rate="480"
-                        data-nights="3">Book Direct</button>
-                <button class="btn btn-outline details-btn" data-prop-id="nassau">View details</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROPERTY 2: EXUMA -->
-          <article class="prop-card">
-            <div class="prop-img-wrap">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1000&q=80" alt="Exuma oceanfront cottage">
-              <span class="prop-tag">Exuma · Bahamas</span>
-            </div>
-            <div class="prop-body">
-              <h3>Exuma Sound Cottage</h3>
-              <div class="prop-loc">George Town, Exuma</div>
-              <div class="prop-meta">
-                <span>3 bedrooms</span><span>2 baths</span><span>Sleeps 6</span><span>Ocean view</span>
-              </div>
-              <div class="prop-price"><strong>$360</strong> / night · 3-night minimum</div>
-              <div class="prop-actions">
-                <button class="btn btn-gold book-btn"
-                        data-prop="Exuma Sound Cottage"
-                        data-location="George Town, Exuma"
-                        data-rate="360"
-                        data-nights="3">Book Direct</button>
-                <button class="btn btn-outline details-btn" data-prop-id="exuma">View details</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="note-inline">Simulated checkout — no payment is processed and no reservation is created.</div>
-      </div>
-
-      <!-- ============ PANEL 2: VENDOR SERVICES ============ -->
       <div class="panel" id="panel-services">
         <div class="sec-head">
           <h2>Vetted vendor services</h2>
           <p>Owners and property managers can request high-end, pre-screened vendors for anything a home or guest might need. Submit a request and a LuxeStay team member will be in contact shortly to finalize the details.</p>
         </div>
-
-        <div class="service-grid">
-          <div class="service-tile" data-service="Cleaning & Turnover">
-            <span class="t-icon">✦</span>
-            <div class="t-name">Cleaning & Turnover</div>
-            <div class="t-sub">Pre/post-stay</div>
-          </div>
-          <div class="service-tile" data-service="Airport Transfer">
-            <span class="t-icon">✈</span>
-            <div class="t-name">Airport Transfer</div>
-            <div class="t-sub">Private pickup</div>
-          </div>
-          <div class="service-tile" data-service="Private Driver">
-            <span class="t-icon">◈</span>
-            <div class="t-name">Private Driver</div>
-            <div class="t-sub">Half / full day</div>
-          </div>
-          <div class="service-tile" data-service="Maintenance">
-            <span class="t-icon">⚒</span>
-            <div class="t-name">Maintenance</div>
-            <div class="t-sub">On-demand</div>
-          </div>
-          <div class="service-tile" data-service="Grocery & Shopping">
-            <span class="t-icon">◆</span>
-            <div class="t-name">Grocery & Shopping</div>
-            <div class="t-sub">Stocked on arrival</div>
-          </div>
-          <div class="service-tile" data-service="Private Chef">
-            <span class="t-icon">◐</span>
-            <div class="t-name">Private Chef</div>
-            <div class="t-sub">In-home dining</div>
-          </div>
-          <div class="service-tile" data-service="Spa & Wellness">
-            <span class="t-icon">❋</span>
-            <div class="t-name">Spa & Wellness</div>
-            <div class="t-sub">In-home</div>
-          </div>
-          <div class="service-tile" data-service="Other / Custom">
-            <span class="t-icon">＋</span>
-            <div class="t-name">Other / Custom</div>
-            <div class="t-sub">Tell us what you need</div>
-          </div>
-        </div>
-
+        <div class="service-grid" id="serviceGrid"></div>
         <div class="form-card" id="serviceRequestCard">
           <h3>Request a service</h3>
           <div class="f-sub">Tell us what you need and a LuxeStay team member will be in contact shortly to finalize the details and match you with a vetted vendor.</div>
-
           <form id="serviceForm" novalidate>
             <div class="form-grid">
-              <div class="fg">
-                <label for="sv-name">Your Name</label>
-                <input type="text" id="sv-name" required placeholder="Jane Smith">
-              </div>
-              <div class="fg">
-                <label for="sv-email">Email</label>
-                <input type="email" id="sv-email" required placeholder="jane@example.com">
-              </div>
-              <div class="fg">
-                <label for="sv-property">Property (optional)</label>
-                <input type="text" id="sv-property" placeholder="Cable Beach Villa">
-              </div>
-              <div class="fg">
-                <label for="sv-service">Service Needed</label>
+              <div class="fg"><label for="sv-name">Your Name</label><input type="text" id="sv-name" required placeholder="Jane Smith"></div>
+              <div class="fg"><label for="sv-email">Email</label><input type="email" id="sv-email" required placeholder="jane@example.com"></div>
+              <div class="fg"><label for="sv-property">Property</label><select id="sv-property"><option value="">Select a property…</option></select></div>
+              <div class="fg"><label for="sv-service">Service Needed</label>
                 <select id="sv-service" required>
                   <option value="">Select a service…</option>
-                  <option>Cleaning & Turnover</option>
-                  <option>Airport Transfer</option>
-                  <option>Private Driver</option>
-                  <option>Maintenance</option>
-                  <option>Grocery & Shopping</option>
-                  <option>Private Chef</option>
-                  <option>Spa & Wellness</option>
-                  <option>Other / Custom</option>
+                  <option>Cleaning & Turnover</option><option>Airport Transfer</option>
+                  <option>Private Driver</option><option>Maintenance</option>
+                  <option>Grocery & Shopping</option><option>Private Chef</option>
+                  <option>Spa & Wellness</option><option>Other / Custom</option>
                 </select>
               </div>
-              <div class="fg">
-                <label for="sv-date">Preferred Date</label>
-                <input type="date" id="sv-date">
-              </div>
-              <div class="fg">
-                <label for="sv-budget">Estimated Budget (USD)</label>
-                <input type="number" id="sv-budget" min="0" step="10" placeholder="250">
-              </div>
-              <div class="fg full">
-                <label for="sv-notes">Details</label>
-                <textarea id="sv-notes" placeholder="Tell us about the property, timing, or any special requests."></textarea>
-              </div>
+              <div class="fg"><label for="sv-date">Preferred Date</label><input type="date" id="sv-date"></div>
+              <div class="fg"><label for="sv-budget">Estimated Budget (USD)</label><input type="number" id="sv-budget" min="0" step="10" placeholder="250"></div>
+              <div class="fg full"><label for="sv-notes">Details</label><textarea id="sv-notes" placeholder="Tell us about the property, timing, or any special requests."></textarea></div>
             </div>
-
             <div class="form-actions">
               <button type="submit" class="btn btn-primary">Continue to Payment</button>
-              <span class="form-status" id="sv-status">✓ Request received</span>
             </div>
           </form>
         </div>
-
-        <div class="note-inline">Simulated request & payment — no vendor is booked and no card is charged. A team member will follow up to finalize details.</div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer id="contact">
+  <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -543,458 +380,824 @@
         </div>
         <div style="font-size:.82rem; line-height:1.9;">
           <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Contact</strong>
-          hello@luxestay.example<br>
-          +1 (242) 000-0000
+          hello@luxestay.example<br>+1 (242) 000-0000
         </div>
         <div style="font-size:.82rem; line-height:1.9;">
           <strong style="display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.68rem; color:var(--muted); margin-bottom:.4rem;">Locations</strong>
-          Nassau · Bahamas<br>
-          Exuma · Bahamas
+          Nassau · Bahamas<br>Exuma · Bahamas
         </div>
       </div>
       <div class="footer-note">
         <span>© 2026 LuxeStay Property Management Services. All rights reserved.</span>
-        <span>Demo Preview — fabricated sample content</span>
+        <span>Site Preview</span>
       </div>
     </div>
   </footer>
+</div>
 
-  <!-- DEMO FOOTER BAR -->
-  <div class="demo-footer-bar">
-    <span class="dfl">LuxeStay · Demo Preview</span>
-    <span class="dfr">Simulated — no real transactions</span>
-  </div>
-
-  <!-- ============ PROPERTY DETAIL MODAL (NEW) ============ -->
-  <div class="detail-backdrop" id="detailBackdrop">
-    <div class="detail-modal" role="dialog" aria-modal="true">
-      <div class="detail-hero">
-        <img id="detailHeroImg" src="" alt="Property photo">
-        <button class="detail-close" id="detailClose" aria-label="Close">×</button>
+<!-- ============ ADMIN PORTAL SHELL ============ -->
+<div class="portal-shell" id="portalShell">
+  <div class="portal-header">
+    <div class="container">
+      <div>
+        <div class="portal-title">Admin Portal</div>
+        <div class="portal-subtitle">Manage bookings, service requests, properties, calendar sync</div>
       </div>
-      <div class="detail-header">
-        <div class="detail-loc" id="detailLoc"></div>
-        <h2 id="detailTitle"></h2>
-        <div class="detail-facts" id="detailFacts"></div>
-      </div>
-      <div class="detail-body">
-        <div class="detail-gallery" id="detailGallery"></div>
-        <div class="detail-section">
-          <h4>About this home</h4>
-          <p id="detailDesc"></p>
-        </div>
-        <div class="detail-section">
-          <h4>Amenities</h4>
-          <ul class="amenity-grid" id="detailAmenities"></ul>
-        </div>
-        <div class="detail-section">
-          <h4>Good to know</h4>
-          <p id="detailRules"></p>
-        </div>
-      </div>
-      <div class="detail-footer">
-        <div class="detail-price" id="detailPrice"></div>
-        <button class="btn btn-gold" id="detailBookBtn">Book Direct</button>
+      <div class="portal-user">
+        <span id="portalUserName"></span> ·
+        <a id="portalSignOut" style="color:#fff; text-decoration:underline; cursor:pointer;">Sign out</a>
+        &nbsp;·&nbsp;
+        <a id="portalBackToSite" style="color:#cfd8db; text-decoration:underline; cursor:pointer;">Back to site</a>
       </div>
     </div>
   </div>
-
-  <!-- ============ MOCK CHECKOUT MODAL ============ -->
-  <div class="modal-backdrop" id="checkoutBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h4 id="checkoutTitle">Book Direct</h4>
-        <button class="modal-close" id="checkoutClose" aria-label="Close">×</button>
-      </div>
-
-      <div id="checkoutBody"></div>
-
-      <div class="modal-foot" id="checkoutFoot">
-        <button class="btn btn-outline" id="checkoutCancel">Cancel</button>
-        <button class="btn btn-gold" id="checkoutPay">Pay Simulated</button>
-      </div>
+  <div class="portal-body">
+    <div class="container">
+      <div class="portal-tabs" id="portalTabs"></div>
+      <div id="portalPanels"></div>
     </div>
   </div>
+</div>
+
+<!-- ============ PROPERTY DETAIL MODAL ============ -->
+<div class="modal-backdrop" id="detailBackdrop">
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <div class="detail-hero">
+      <img id="detailHeroImg" src="" alt="">
+      <button class="detail-close" id="detailClose" aria-label="Close">×</button>
+    </div>
+    <div class="detail-header">
+      <div class="detail-loc" id="detailLoc"></div>
+      <h2 id="detailTitle"></h2>
+      <div class="detail-facts" id="detailFacts"></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-gallery" id="detailGallery"></div>
+      <div class="detail-section"><h4>About this home</h4><p id="detailDesc"></p></div>
+      <div class="detail-section"><h4>Amenities</h4><ul class="amenity-grid" id="detailAmenities"></ul></div>
+      <div class="detail-section"><h4>Good to know</h4><p id="detailRules"></p></div>
+    </div>
+    <div class="detail-footer">
+      <div class="detail-price" id="detailPrice"></div>
+      <button class="btn btn-gold" id="detailBookBtn">Book Direct</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOOKING / CHECKOUT MODAL ============ -->
+<div class="modal-backdrop" id="checkoutBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h4 id="checkoutTitle">Checkout</h4>
+      <button class="modal-close" id="checkoutClose" aria-label="Close">×</button>
+    </div>
+    <div class="modal-body" id="checkoutBody"></div>
+    <div class="modal-foot" id="checkoutFoot">
+      <button class="btn btn-outline" id="checkoutCancel">Cancel</button>
+      <button class="btn btn-gold" id="checkoutPay">Pay with Kanoo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GOOGLE SIGN-IN MODAL ============ -->
+<div class="modal-backdrop" id="googleBackdrop">
+  <div class="modal google-modal" role="dialog" aria-modal="true">
+    <div class="modal-head" style="border-bottom:none;">
+      <h4 style="visibility:hidden;">Sign in</h4>
+      <button class="modal-close" id="googleClose" aria-label="Close">×</button>
+    </div>
+    <div class="google-head">
+      <div class="google-logo"><span class="g">G</span> Sign in with Google</div>
+      <h4>Choose an account</h4>
+      <p>to continue to luxestay.example</p>
+    </div>
+    <div class="google-accounts" id="googleAccounts"></div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
-  /* ============================================================
-     PROPERTY DATA (fabricated sample content)
-     ============================================================ */
-  const PROPERTIES = {
-    nassau: {
-      id: 'nassau',
-      title: 'Cable Beach Villa',
-      location: 'Cable Beach, Nassau',
-      rate: 480,
-      nights: 3,
-      hero: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80',
-      gallery: [
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80',
-        'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80',
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80'
-      ],
-      facts: ['4 bedrooms', '3 baths', 'Sleeps 8', 'Beachfront'],
-      description: 'A bright, modern villa steps from the sand on Cable Beach. Open-plan living opens onto a private terrace with plunge pool, while four bedrooms give everyone room to spread out. Minutes from dining and nightlife, but quiet enough to feel like a retreat.',
-      amenities: [
-        'Private plunge pool',
-        'Direct beach access',
-        'Full kitchen with island',
-        'Washer & dryer',
-        'Central air conditioning',
-        'High-speed Wi-Fi',
-        'Outdoor dining terrace',
-        'Free on-site parking'
-      ],
-      rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events. Children welcome.'
-    },
-    exuma: {
-      id: 'exuma',
-      title: 'Exuma Sound Cottage',
-      location: 'George Town, Exuma',
-      rate: 360,
-      nights: 3,
-      hero: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80',
-      gallery: [
-        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80',
-        'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80',
-        'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80'
-      ],
-      facts: ['3 bedrooms', '2 baths', 'Sleeps 6', 'Ocean view'],
-      description: 'A calm, sunlit cottage looking out over Exuma Sound. Wake up to the water, spend the day exploring the cays, and come home to a wide porch made for slow evenings. Quiet, private, and close to George Town for supplies and dinners.',
-      amenities: [
-        'Ocean-view porch',
-        'Steps to the water',
-        'Full kitchen',
-        'Washer & dryer',
-        'Air conditioning',
-        'Wi-Fi',
-        'Outdoor shower',
-        'Free on-site parking'
-      ],
-      rules: '3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events. Children welcome.'
-    }
-  };
-
-  /* ============================================================
-     SEGMENT TABS
-     ============================================================ */
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const panels = {
-    'panel-stays': document.getElementById('panel-stays'),
-    'panel-services': document.getElementById('panel-services')
-  };
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      Object.values(panels).forEach(p => p.classList.remove('active'));
-      panels[btn.dataset.panel].classList.add('active');
-    });
-  });
-
-  /* ============================================================
-     SERVICE TILE CLICK -> PRESELECT
-     ============================================================ */
-  const serviceSelect = document.getElementById('sv-service');
-  document.querySelectorAll('.service-tile').forEach(tile => {
-    tile.addEventListener('click', () => {
-      const val = tile.dataset.service;
-      for (let i = 0; i < serviceSelect.options.length; i++) {
-        if (serviceSelect.options[i].value === val) {
-          serviceSelect.selectedIndex = i;
-          break;
-        }
+  /* ============ IN-MEMORY DB ============ */
+  const DB = {
+    users: [
+      { id:1, name:'Ava Thompson',  email:'ava@luxestay.example',  role:'admin', status:'active' },
+      { id:2, name:'Roland Pratt',  email:'roland@luxestay.example', role:'admin', status:'active' }
+    ],
+    properties: [
+      {
+        id:1, title:'Cable Beach Villa', location:'Cable Beach, Nassau',
+        rate:480, nights:3, cleaning:180, serviceFeePct:0.08,
+        hero:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=80',
+        gallery:[
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80',
+          'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80'
+        ],
+        facts:['4 bedrooms','3 baths','Sleeps 8','Beachfront'],
+        description:'A bright, modern villa steps from the sand on Cable Beach. Open-plan living opens onto a private terrace with plunge pool, while four bedrooms give everyone room to spread out.',
+        amenities:['Private plunge pool','Direct beach access','Full kitchen with island','Washer & dryer','Central air conditioning','High-speed Wi-Fi','Outdoor dining terrace','Free on-site parking'],
+        rules:'3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.',
+        icalIn:'https://www.airbnb.com/calendar/ical/12345678.ics?s=abc123',
+        icalOut:'https://luxestay.example/ical/property-1.ics',
+        lastSync:'2026-12-22 08:15'
+      },
+      {
+        id:2, title:'Exuma Sound Cottage', location:'George Town, Exuma',
+        rate:360, nights:3, cleaning:140, serviceFeePct:0.08,
+        hero:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1400&q=80',
+        gallery:[
+          'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&q=80',
+          'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=700&q=80',
+          'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80'
+        ],
+        facts:['3 bedrooms','2 baths','Sleeps 6','Ocean view'],
+        description:'A calm, sunlit cottage looking out over Exuma Sound. Wake up to the water, spend the day exploring the cays, and come home to a wide porch made for slow evenings.',
+        amenities:['Ocean-view porch','Steps to the water','Full kitchen','Washer & dryer','Air conditioning','Wi-Fi','Outdoor shower','Free on-site parking'],
+        rules:'3-night minimum stay. Check-in 4 PM, check-out 11 AM. No parties or events.',
+        icalIn:'https://www.airbnb.com/calendar/ical/87654321.ics?s=def456',
+        icalOut:'https://luxestay.example/ical/property-2.ics',
+        lastSync:'2026-12-22 08:15'
       }
-      document.getElementById('serviceRequestCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    ],
+    bookings: [],
+    serviceCategories: [
+      { name:'Cleaning & Turnover', icon:'✦', sub:'Pre/post-stay' },
+      { name:'Airport Transfer',    icon:'✈', sub:'Private pickup' },
+      { name:'Private Driver',      icon:'◈', sub:'Half / full day' },
+      { name:'Maintenance',         icon:'⚒', sub:'On-demand' },
+      { name:'Grocery & Shopping',  icon:'◆', sub:'Stocked on arrival' },
+      { name:'Private Chef',        icon:'◐', sub:'In-home dining' },
+      { name:'Spa & Wellness',      icon:'❋', sub:'In-home' },
+      { name:'Other / Custom',      icon:'＋', sub:'Tell us what you need' }
+    ],
+    serviceRequests: [],
+    blockedDates: [
+      // { propertyId, date, reason } -- seeded so the calendar shows something
+      { propertyId:1, date:'2027-01-14', reason:'Owner stay' },
+      { propertyId:1, date:'2027-01-15', reason:'Owner stay' },
+      { propertyId:1, date:'2027-01-16', reason:'Owner stay' },
+      { propertyId:2, date:'2027-01-22', reason:'Maintenance' },
+      { propertyId:2, date:'2027-01-23', reason:'Maintenance' }
+    ],
+    nextId: { booking:1001, service:2001 }
+  };
+
+  const Session = { user:null };
+
+  /* ============ UTIL ============ */
+  const $ = (s,r)=> (r||document).querySelector(s);
+  const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+  const fmtMoney = n => '$' + Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+  const initials = n => n.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+  const pill = (t,k)=> `<span class="pill pill-${k}">${t}</span>`;
+  const todayStr = ()=> new Date().toISOString().slice(0,10);
+  const addDays = (d,n)=> { const x = new Date(d); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
+  const dayName = d => new Date(d+'T00:00:00').toLocaleDateString('en-US',{weekday:'short'});
+  const monthName = d => new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+
+  function toast(msg) {
+    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+                                clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'),2600);
+                              }
+                              
+                              function downloadCSV(filename, rows) {
+                                if (!rows.length) { toast('Nothing to export.'); return; }
+                                const headers = Object.keys(rows[0]);
+                                const esc = v => { const s = String(v==null?'':v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+    const csv = [headers.join(',')].concat(rows.map(r=>headers.map(h=>esc(r[h])).join(','))).join('\n');
+    const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Exported ' + filename);
+  }
+
+  /* ============ AVAILABILITY (the real logic, in demo form) ============ */
+  // Returns true if a booking from checkIn to checkOut (exclusive) overlaps
+  // any existing confirmed/pending booking or blocked date for the property.
+  function datesOverlap(aStart, aEnd, bStart, bEnd) {
+    // aEnd and bEnd are checkout dates (exclusive)
+    return aStart < bEnd && bStart < aEnd;
+  }
+  function isPropertyAvailable(propertyId, checkIn, checkOut) {
+    // Check confirmed/pending bookings
+    const clash = DB.bookings.find(b =>
+      b.propertyId === propertyId &&
+      (b.status === 'confirmed' || b.status === 'pending_payment') &&
+      datesOverlap(checkIn, checkOut, b.checkIn, b.checkOut)
+    );
+    if (clash) return { ok:false, reason:'Booked ' + clash.checkIn + ' to ' + clash.checkOut };
+    // Check blocked dates (one per date, so check each date in range)
+    let d = new Date(checkIn);
+    const end = new Date(checkOut);
+    while (d < end) {
+      const ds = d.toISOString().slice(0,10);
+      const block = DB.blockedDates.find(x => x.propertyId === propertyId && x.date === ds);
+      if (block) return { ok:false, reason:'Blocked: ' + block.reason };
+      d.setDate(d.getDate()+1);
+    }
+    return { ok:true };
+  }
+
+  /* ============ PUBLIC: PROPERTIES ============ */
+  function renderStays() {
+    $('#staysList').innerHTML = DB.properties.map(p => `
+      <article class="prop-card">
+        <div class="prop-img-wrap">
+          <img src="${p.hero}" alt="${p.title}">
+          <span class="prop-tag">${p.location}</span>
+        </div>
+        <div class="prop-body">
+          <h3>${p.title}</h3>
+          <div class="prop-loc">${p.location}</div>
+          <div class="prop-meta">${p.facts.map(f=>`<span>${f}</span>`).join('')}</div>
+          <div class="prop-price"><strong>${fmtMoney(p.rate)}</strong> / night · ${p.nights}-night minimum</div>
+          <div class="prop-actions">
+            <button class="btn btn-gold book-btn" data-prop-id="${p.id}">Book Direct</button>
+            <button class="btn btn-outline details-btn" data-prop-id="${p.id}">View details</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    $$('.details-btn').forEach(b => b.addEventListener('click', ()=>openDetail(Number(b.dataset.propId))));
+    $$('.book-btn').forEach(b => b.addEventListener('click', ()=>openStayCheckout(Number(b.dataset.propId))));
+  }
+
+  function renderServiceGrid() {
+    $('#serviceGrid').innerHTML = DB.serviceCategories.map(c => `
+      <div class="service-tile" data-service="${c.name}">
+        <span class="t-icon">${c.icon}</span>
+        <div class="t-name">${c.name}</div>
+        <div class="t-sub">${c.sub}</div>
+      </div>
+    `).join('');
+    $$('.service-tile').forEach(tile => tile.addEventListener('click', ()=>{
+      const sel = $('#sv-service');
+      for (let i=0;i<sel.options.length;i++) if (sel.options[i].value===tile.dataset.service) { sel.selectedIndex=i; break; }
+      $('#serviceRequestCard').scrollIntoView({behavior:'smooth', block:'center'});
+    }));
+    // Populate property dropdown
+    const ps = $('#sv-property');
+    DB.properties.forEach(p => {
+      const o = document.createElement('option'); o.value = p.title; o.textContent = p.title;
+      ps.appendChild(o);
     });
-  });
+  }
 
-  /* ============================================================
-     PROPERTY DETAIL MODAL
-     ============================================================ */
-  const detailBackdrop = document.getElementById('detailBackdrop');
-  const detailHeroImg = document.getElementById('detailHeroImg');
-  const detailLoc = document.getElementById('detailLoc');
-  const detailTitle = document.getElementById('detailTitle');
-  const detailFacts = document.getElementById('detailFacts');
-  const detailGallery = document.getElementById('detailGallery');
-  const detailDesc = document.getElementById('detailDesc');
-  const detailAmenities = document.getElementById('detailAmenities');
-  const detailRules = document.getElementById('detailRules');
-  const detailPrice = document.getElementById('detailPrice');
-  const detailBookBtn = document.getElementById('detailBookBtn');
-  const detailClose = document.getElementById('detailClose');
+  /* ============ PUBLIC: TABS ============ */
+  $$('.tab-btn').forEach(btn => btn.addEventListener('click', ()=>{
+    $$('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+    $$('.panel').forEach(p=>p.classList.remove('active'));
+    $('#'+btn.dataset.panel).classList.add('active');
+  }));
 
+  /* ============ PROPERTY DETAIL ============ */
   let activeDetailProp = null;
-
   function openDetail(propId) {
-    const p = PROPERTIES[propId];
-    if (!p) return;
+    const p = DB.properties.find(x=>x.id===propId); if (!p) return;
     activeDetailProp = p;
-
-    detailHeroImg.src = p.hero;
-    detailHeroImg.alt = p.title;
-    detailLoc.textContent = p.location;
-    detailTitle.textContent = p.title;
-
-    detailFacts.innerHTML = p.facts.map(f => `<span>${f}</span>`).join('');
-
-    detailGallery.innerHTML = p.gallery.map(src =>
-      `<img src="${src}" alt="${p.title} photo" loading="lazy">`
-    ).join('');
-
-    detailDesc.textContent = p.description;
-
-    detailAmenities.innerHTML = p.amenities.map(a => `<li>${a}</li>`).join('');
-    detailRules.textContent = p.rules;
-
-    detailPrice.innerHTML = `<strong>$${p.rate}</strong> / night · ${p.nights}-night minimum`;
-
-    detailBackdrop.classList.add('open');
+    $('#detailHeroImg').src = p.hero;
+    $('#detailLoc').textContent = p.location;
+    $('#detailTitle').textContent = p.title;
+    $('#detailFacts').innerHTML = p.facts.map(f=>`<span>${f}</span>`).join('');
+    $('#detailGallery').innerHTML = p.gallery.map(src=>`<img src="${src}" alt="">`).join('');
+    $('#detailDesc').textContent = p.description;
+    $('#detailAmenities').innerHTML = p.amenities.map(a=>`<li>${a}</li>`).join('');
+    $('#detailRules').textContent = p.rules;
+    $('#detailPrice').innerHTML = `<strong>${fmtMoney(p.rate)}</strong> / night · ${p.nights}-night minimum`;
+    $('#detailBackdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-
   function closeDetail() {
-    detailBackdrop.classList.remove('open');
-    document.body.style.overflow = '';
-    activeDetailProp = null;
+    $('#detailBackdrop').classList.remove('open'); document.body.style.overflow=''; activeDetailProp=null;
   }
-
-  document.querySelectorAll('.details-btn').forEach(btn => {
-    btn.addEventListener('click', () => openDetail(btn.dataset.propId));
-  });
-
-  detailClose.addEventListener('click', closeDetail);
-  detailBackdrop.addEventListener('click', (e) => {
-    if (e.target === detailBackdrop) closeDetail();
-  });
-
-  // Book Direct from inside the detail modal -> close detail, open checkout
-  detailBookBtn.addEventListener('click', () => {
+  $('#detailClose').addEventListener('click', closeDetail);
+  $('#detailBackdrop').addEventListener('click', e=>{ if (e.target.id==='detailBackdrop') closeDetail(); });
+  $('#detailBookBtn').addEventListener('click', ()=>{
     if (!activeDetailProp) return;
-    const p = activeDetailProp;
-    closeDetail();
-    // Open checkout for this property (same logic as card button)
-    openStayCheckout({
-      prop: p.title,
-      location: p.location,
-      rate: p.rate,
-      nights: p.nights
-    });
+    const id = activeDetailProp.id; closeDetail(); openStayCheckout(id);
   });
 
-  /* ============================================================
-     CHECKOUT MODAL STATE
-     ============================================================ */
-  const backdrop = document.getElementById('checkoutBackdrop');
-  const title = document.getElementById('checkoutTitle');
-  const body = document.getElementById('checkoutBody');
-  const foot = document.getElementById('checkoutFoot');
-  const payBtn = document.getElementById('checkoutPay');
-  const cancelBtn = document.getElementById('checkoutCancel');
-  const closeBtn = document.getElementById('checkoutClose');
-
+  /* ============ CHECKOUT ============ */
+  const checkoutBackdrop = $('#checkoutBackdrop');
   let currentCheckout = null;
 
-  function openCheckout() {
-    backdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
+  function openCheckoutModal() {
+    checkoutBackdrop.classList.add('open'); document.body.style.overflow='hidden';
   }
-  function closeCheckout() {
-    backdrop.classList.remove('open');
-    document.body.style.overflow = '';
+  function closeCheckoutModal() {
+    checkoutBackdrop.classList.remove('open'); document.body.style.overflow='';
     currentCheckout = null;
-    // restore default foot state for next open
-    payBtn.style.display = '';
-    payBtn.disabled = false;
-    payBtn.textContent = 'Pay Simulated';
-    cancelBtn.textContent = 'Cancel';
-    cancelBtn.onclick = closeCheckout;
-    closeBtn.onclick = closeCheckout;
+    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
+    $('#checkoutPay').textContent='Pay with Kanoo';
+    $('#checkoutCancel').textContent='Cancel';
+  }
+  $('#checkoutClose').addEventListener('click', closeCheckoutModal);
+  $('#checkoutCancel').addEventListener('click', closeCheckoutModal);
+  checkoutBackdrop.addEventListener('click', e=>{ if (e.target===checkoutBackdrop) closeCheckoutModal(); });
+
+  function renderSummary(lines, totalLabel, totalValue) {
+    $('#checkoutBody').innerHTML = lines.map(l=>`
+      <div class="summary-line"><span class="lbl">${l.lbl}</span><span>${l.val}</span></div>
+    `).join('') + `<div class="summary-line total"><span class="lbl">${totalLabel}</span><span>${totalValue}</span></div>`;
   }
 
-  cancelBtn.addEventListener('click', closeCheckout);
-  closeBtn.addEventListener('click', closeCheckout);
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) closeCheckout();
-  });
+  function openStayCheckout(propId) {
+    const p = DB.properties.find(x=>x.id===propId); if (!p) return;
+    const checkIn = addDays(todayStr(), 7);
+    const checkOut = addDays(checkIn, p.nights);
 
-  /* ---------- RENDER CHECKOUT SUMMARY ---------- */
-  function renderSummary(lines, totalLabel, totalValue, note) {
-    let html = '';
-    lines.forEach(l => {
-      html += `<div class="summary-line">
-        <span class="lbl">${l.lbl}</span>
-        <span>${l.val}</span>
-      </div>`;
-    });
-    html += `<div class="summary-line total">
-      <span class="lbl">${totalLabel}</span>
-      <span>${totalValue}</span>
-    </div>`;
-    html += `<div class="card-mock">
-      <strong>Simulated payment gateway</strong>
-      ${note}
-    </div>
-    <div class="pay-row">
-      <div class="fg full">
-        <label>Card Number (demo)</label>
-        <input type="text" value="4242 4242 4242 4242" disabled>
-      </div>
-      <div class="fg">
-        <label>Expiry</label>
-        <input type="text" value="12/30" disabled>
-      </div>
-      <div class="fg">
-        <label>CVC</label>
-        <input type="text" value="123" disabled>
-      </div>
-    </div>`;
-    body.innerHTML = html;
-  }
-
-  /* ---------- STAY CHECKOUT (shared by card button + detail modal) ---------- */
-  function openStayCheckout({ prop, location, rate, nights }) {
-    const subtotal = rate * nights;
-    const cleaning = 180;
-    const serviceFee = Math.round(subtotal * 0.08);
-    const total = subtotal + cleaning + serviceFee;
-
-    currentCheckout = { type: 'stay', label: prop, total: total };
-
-    title.textContent = 'Book Direct — ' + prop;
-
-    renderSummary(
-      [
-        { lbl: 'Property', val: prop },
-        { lbl: 'Location', val: location },
-        { lbl: 'Rate', val: '$' + rate + ' / night' },
-        { lbl: 'Nights', val: nights },
-        { lbl: 'Cleaning', val: '$' + cleaning },
-        { lbl: 'Service fee (8%)', val: '$' + serviceFee }
-      ],
-      'Total due today',
-      '$' + total.toLocaleString(),
-      'No card is charged. This is a UI preview only.'
-    );
-
-    foot.style.display = 'flex';
-    payBtn.style.display = '';
-    payBtn.textContent = 'Pay Simulated';
-    payBtn.disabled = false;
-    cancelBtn.textContent = 'Cancel';
-    cancelBtn.onclick = closeCheckout;
-    closeBtn.onclick = closeCheckout;
-    openCheckout();
-  }
-
-  /* ---------- BOOK DIRECT FROM PROPERTY CARDS ---------- */
-  document.querySelectorAll('.book-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      openStayCheckout({
-        prop: btn.dataset.prop,
-        location: btn.dataset.location,
-        rate: Number(btn.dataset.rate),
-        nights: Number(btn.dataset.nights)
-      });
-    });
-  });
-
-  /* ---------- SERVICE REQUEST SUBMIT ---------- */
-  const serviceForm = document.getElementById('serviceForm');
-  const svStatus = document.getElementById('sv-status');
-
-  serviceForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('sv-name').value.trim();
-    const email = document.getElementById('sv-email').value.trim();
-    const service = document.getElementById('sv-service').value;
-    const budget = document.getElementById('sv-budget').value;
-    const prop = document.getElementById('sv-property').value.trim();
-    const date = document.getElementById('sv-date').value;
-    const notes = document.getElementById('sv-notes').value.trim();
-
-    if (!name || !email || !service) {
-      alert('Please fill in your name, email, and the service needed.');
+    // Real availability check
+    const avail = isPropertyAvailable(p.id, checkIn, checkOut);
+    if (!avail.ok) {
+      toast('Dates unavailable: ' + avail.reason);
       return;
     }
 
+    const subtotal = p.rate * p.nights;
+    const cleaning = p.cleaning;
+    const serviceFee = Math.round(subtotal * p.serviceFeePct);
+    const total = subtotal + cleaning + serviceFee;
+
+    currentCheckout = { type:'stay', propertyId:p.id, title:p.title, location:p.location,
+                        checkIn, checkOut, nights:p.nights, subtotal, cleaning, serviceFee, total };
+
+    $('#checkoutTitle').textContent = 'Book Direct — ' + p.title;
+    renderSummary([
+      { lbl:'Property', val:p.title },
+      { lbl:'Location', val:p.location },
+      { lbl:'Check-in', val:checkIn },
+      { lbl:'Check-out', val:checkOut },
+      { lbl:'Rate', val:fmtMoney(p.rate) + ' / night' },
+      { lbl:'Nights', val:p.nights },
+      { lbl:'Cleaning', val:fmtMoney(cleaning) },
+      { lbl:'Service fee (8%)', val:fmtMoney(serviceFee) }
+    ], 'Total due', fmtMoney(total));
+
+    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
+    $('#checkoutPay').textContent = 'Pay with Kanoo';
+    openCheckoutModal();
+  }
+
+  /* ============ SERVICE REQUEST ============ */
+  $('#serviceForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = $('#sv-name').value.trim();
+    const email = $('#sv-email').value.trim();
+    const service = $('#sv-service').value;
+    const budget = $('#sv-budget').value;
+    const prop = $('#sv-property').value;
+    const date = $('#sv-date').value;
+    const notes = $('#sv-notes').value.trim();
+    if (!name || !email || !service) { toast('Please fill in your name, email, and the service needed.'); return; }
     const amount = budget ? Number(budget) : 250;
 
-    currentCheckout = { type: 'service', label: service, total: amount };
+    currentCheckout = { type:'service', name, email, service, prop, date, notes, amount };
+    $('#checkoutTitle').textContent = 'Service Request — ' + service;
+    renderSummary([
+      { lbl:'Requested by', val:name },
+      { lbl:'Service', val:service },
+      { lbl:'Property', val:prop || '—' },
+      { lbl:'Preferred date', val:date || 'Flexible' },
+      { lbl:'Notes', val:notes ? (notes.length>40 ? notes.slice(0,40)+'…' : notes) : '—' }
+    ], 'Authorisation hold (estimated)', fmtMoney(amount));
 
-    title.textContent = 'Service Request — ' + service;
-
-    renderSummary(
-      [
-        { lbl: 'Requested by', val: name },
-        { lbl: 'Service', val: service },
-        { lbl: 'Property', val: prop || '—' },
-        { lbl: 'Preferred date', val: date || 'Flexible' },
-        { lbl: 'Notes', val: notes ? (notes.length > 40 ? notes.slice(0, 40) + '…' : notes) : '—' }
-      ],
-      'Authorisation hold (estimated)',
-      '$' + amount.toLocaleString(),
-      'Simulated authorisation only — no funds are moved. A LuxeStay team member will be in contact shortly to finalize the details.'
-    );
-
-    foot.style.display = 'flex';
-    payBtn.style.display = '';
-    payBtn.textContent = 'Authorize Simulated';
-    payBtn.disabled = false;
-    cancelBtn.textContent = 'Cancel';
-    cancelBtn.onclick = closeCheckout;
-    closeBtn.onclick = closeCheckout;
-    openCheckout();
+    $('#checkoutPay').style.display=''; $('#checkoutPay').disabled=false;
+    $('#checkoutPay').textContent = 'Authorize with Kanoo';
+    openCheckoutModal();
   });
 
-  /* ---------- MOCK PAYMENT ---------- */
-  payBtn.addEventListener('click', () => {
+  /* ============ PAY (SIMULATED KANOO) ============ */
+  $('#checkoutPay').addEventListener('click', ()=>{
     if (!currentCheckout) return;
-    payBtn.disabled = true;
-    payBtn.textContent = 'Processing…';
+    const pay = $('#checkoutPay'); pay.disabled = true; pay.textContent = 'Processing…';
+    setTimeout(()=>{
+      if (currentCheckout.type === 'stay') {
+        const c = currentCheckout;
+        const booking = {
+          id: DB.nextId.booking++, propertyId:c.propertyId, propertyTitle:c.title, location:c.location,
+          guestName:'Guest', guestEmail:'guest@example.com',
+          checkIn:c.checkIn, checkOut:c.checkOut, nights:c.nights,
+          subtotal:c.subtotal, cleaning:c.cleaning, serviceFee:c.serviceFee, total:c.total,
+          status:'confirmed', createdAt:new Date().toISOString(),
+          paymentRef:'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
+        };
+        DB.bookings.push(booking);
+        showSuccess('Booking confirmed',
+          `Your booking for <strong>${c.title}</strong> is confirmed. Confirmation sent to guest@example.com.<br>Total paid: <strong>${fmtMoney(c.total)}</strong>.`);
+      } else {
+        const c = currentCheckout;
+        const req = {
+          id: DB.nextId.service++, requesterName:c.name, requesterEmail:c.email,
+          service:c.service, property:c.prop, preferredDate:c.date, notes:c.notes, budget:c.amount,
+          status:'submitted', vendorId:null, managerId:null, createdAt:new Date().toISOString(),
+          paymentRef:'KANOO-' + Math.random().toString(36).slice(2,10).toUpperCase()
+        };
+        DB.serviceRequests.push(req);
+        showSuccess('Request submitted',
+          `Your service request for <strong>${c.service}</strong> has been submitted. A LuxeStay team member will be in contact shortly to finalize the details.`);
+        $('#serviceForm').reset();
+      }
+    }, 900);
+  });
 
-    setTimeout(() => {
-      const label = currentCheckout.label;
-      const total = currentCheckout.total;
-      const wasStay = currentCheckout.type === 'stay';
+  function showSuccess(title, html) {
+    $('#checkoutBody').innerHTML = `
+      <div class="success-box"><div class="check">✓</div><h4>${title}</h4><p>${html}</p></div>
+    `;
+    $('#checkoutCancel').textContent = 'Close';
+    $('#checkoutPay').style.display = 'none';
+    $('#checkoutCancel').onclick = closeCheckoutModal;
+    $('#checkoutClose').onclick = closeCheckoutModal;
+  }
 
-      body.innerHTML = `
-        <div class="success-box">
-          <div class="check">✓</div>
-          <h4>${wasStay ? 'Booking simulated' : 'Request simulated'}</h4>
-          <p>
-            ${wasStay
-              ? `Your simulated reservation for <strong>${label}</strong> has been recorded in this preview.`
-              : `Your simulated service request for <strong>${label}</strong> has been recorded in this preview.`}
-            <br>Total shown: <strong>$${total.toLocaleString()}</strong>.
-            <br><br>
-            ${wasStay
-              ? 'No payment was taken. This is a UI preview only.'
-              : 'No payment was taken. No vendor was booked. A LuxeStay team member will be in contact shortly to finalize the details.'}
-          </p>
+  /* ============ GOOGLE SIGN-IN ============ */
+  $('#navSignIn').addEventListener('click', openGoogleModal);
+  $('#googleClose').addEventListener('click', closeGoogleModal);
+  $('#googleBackdrop').addEventListener('click', e=>{ if (e.target.id==='googleBackdrop') closeGoogleModal(); });
+
+  function openGoogleModal() {
+    $('#googleAccounts').innerHTML = DB.users.filter(u=>u.role==='admin').map(u=>`
+      <div class="google-account" data-user-id="${u.id}">
+        <div class="avatar">${initials(u.name)}</div>
+        <div class="meta"><div class="name">${u.name}</div><div class="email">${u.email}</div></div>
+      </div>
+    `).join('');
+    $$('.google-account').forEach(el => el.addEventListener('click', ()=>{
+      const user = DB.users.find(u=>u.id===Number(el.dataset.userId));
+      closeGoogleModal(); signInAs(user);
+    }));
+    $('#googleBackdrop').classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeGoogleModal() { $('#googleBackdrop').classList.remove('open'); document.body.style.overflow=''; }
+
+  function signInAs(user) {
+    Session.user = user;
+    $('#publicSite').style.display = 'none';
+    $('#portalShell').classList.add('active');
+    $('#portalUserName').textContent = user.name + ' · admin';
+    renderPortal();
+  }
+  function signOut() {
+    Session.user = null;
+    $('#portalShell').classList.remove('active');
+    $('#publicSite').style.display = '';
+    updateNavSignIn();
+    toast('Signed out.');
+  }
+  $('#portalSignOut').addEventListener('click', signOut);
+  $('#portalBackToSite').addEventListener('click', ()=>{
+    if (Session.user) {
+      $('#portalShell').classList.remove('active');
+      $('#publicSite').style.display = '';
+      updateNavSignIn();
+    }
+  });
+  function updateNavSignIn() {
+    const btn = $('#navSignIn');
+    if (Session.user) {
+      btn.textContent = 'Admin Portal';
+      btn.onclick = ()=>{ $('#publicSite').style.display='none'; $('#portalShell').classList.add('active'); renderPortal(); };
+    } else {
+      btn.textContent = 'Admin Sign In';
+      btn.onclick = openGoogleModal;
+    }
+  }
+
+  /* ============ ADMIN PORTAL ============ */
+  function renderPortal() {
+    const tabs = [
+      ['overview','Overview'],
+      ['bookings','Bookings'],
+      ['services','Service Requests'],
+      ['properties','Properties'],
+      ['calendar','Calendar & iCal Sync'],
+      ['users','Users']
+    ];
+    $('#portalTabs').innerHTML = tabs.map(([id,label],i)=>
+      `<button class="portal-tab ${i===0?'active':''}" data-tab="${id}">${label}</button>`
+    ).join('');
+    $('#portalPanels').innerHTML = tabs.map(([id],i)=>
+      `<div class="portal-panel ${i===0?'active':''}" id="panel-${id}"></div>`
+    ).join('');
+    $$('.portal-tab').forEach(b=>b.addEventListener('click', ()=>{
+      $$('.portal-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+      $$('.portal-panel').forEach(p=>p.classList.remove('active'));
+      $('#panel-'+b.dataset.tab).classList.add('active');
+    }));
+    tabs.forEach(([id]) => renderPanel(id));
+  }
+
+  function renderPanel(id) {
+    switch (id) {
+      case 'overview':   return renderOverview();
+      case 'bookings':   return renderBookings();
+      case 'services':   return renderServices();
+      case 'properties': return renderProperties();
+      case 'calendar':   return renderCalendar();
+      case 'users':      return renderUsers();
+    }
+  }
+
+  function kpi(label, value, sub) {
+    return `<div class="kpi"><div class="k-label">${label}</div><div class="k-value">${value}</div><div class="k-sub">${sub}</div></div>`;
+  }
+
+  function renderOverview() {
+    const confirmed = DB.bookings.filter(b=>b.status==='confirmed');
+    const revenue = confirmed.reduce((s,b)=>s+b.total,0);
+    const openServices = DB.serviceRequests.filter(s=>s.status!=='completed'&&s.status!=='cancelled');
+    $('#panel-overview').innerHTML = `
+      <div class="kpi-row">
+        ${kpi('Bookings', confirmed.length, 'confirmed')}
+        ${kpi('Revenue (booked)', fmtMoney(revenue), 'gross')}
+        ${kpi('Open Service Requests', openServices.length, 'need attention')}
+        ${kpi('Properties', DB.properties.length, 'listed')}
+      </div>
+      <div class="data-card">
+        <div class="data-card-head"><h3>Recent activity</h3><span class="meta">Latest 5</span></div>
+        ${renderActivity()}
+      </div>`;
+  }
+
+  function renderActivity() {
+    const events = [];
+    DB.bookings.slice(-5).forEach(b=>events.push({type:'Booking', detail:`${b.propertyTitle} · ${fmtMoney(b.total)}`, status:b.status, when:b.createdAt}));
+    DB.serviceRequests.slice(-5).forEach(s=>events.push({type:'Service', detail:`${s.service}${s.property?' · '+s.property:''}`, status:s.status, when:s.createdAt}));
+    events.sort((a,b)=>(b.when||'').localeCompare(a.when||''));
+    const rows = events.slice(0,5);
+    if (!rows.length) return `<div class="empty-state">No activity yet.</div>`;
+    return `<table class="data">
+      <thead><tr><th>Type</th><th>Detail</th><th>Status</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${r.type}</td><td>${r.detail}</td><td>${pill(r.status, r.status)}</td></tr>`).join('')}</tbody>
+    </table>`;
+  }
+
+  /* BOOKINGS */
+  function renderBookings() {
+    const rows = DB.bookings;
+    $('#panel-bookings').innerHTML = `
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Bookings</h3>
+          <div>
+            <span class="meta">${rows.length} record${rows.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportBookings">Export CSV</button>
+          </div>
         </div>
-      `;
+        ${rows.length===0 ? `<div class="empty-state">No bookings yet. Bookings made on the public site appear here.</div>` : `
+        <table class="data">
+          <thead><tr><th>Ref</th><th>Property</th><th>Guest</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(b=>`
+            <tr>
+              <td>#${b.id}</td><td>${b.propertyTitle}</td>
+              <td>${b.guestName}<br><span style="color:var(--muted);font-size:.78rem;">${b.guestEmail}</span></td>
+              <td>${b.checkIn} → ${b.checkOut}<br><span style="color:var(--muted);font-size:.78rem;">${b.nights} nights</span></td>
+              <td>${fmtMoney(b.total)}</td><td>${pill(b.status, b.status)}</td>
+            </tr>`).join('')}</tbody>
+        </table>`}
+      </div>`;
+    $('#exportBookings').addEventListener('click', ()=>downloadCSV('bookings.csv', rows.map(b=>({
+      ref:b.id, property:b.propertyTitle, location:b.location, guest_name:b.guestName,
+      guest_email:b.guestEmail, check_in:b.checkIn, check_out:b.checkOut, nights:b.nights,
+      subtotal:b.subtotal, cleaning:b.cleaning, service_fee:b.serviceFee, total:b.total,
+      status:b.status, payment_ref:b.paymentRef, created_at:b.createdAt
+    }))));
+  }
 
-      foot.style.display = 'flex';
-      cancelBtn.textContent = 'Close';
-      payBtn.style.display = 'none';
-      cancelBtn.onclick = closeCheckout;
-      closeBtn.onclick = closeCheckout;
-    }, 1100);
-  });
+  /* SERVICES */
+  function renderServices() {
+    const rows = DB.serviceRequests;
+    $('#panel-services').innerHTML = `
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Service Requests</h3>
+          <div>
+            <span class="meta">${rows.length} record${rows.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportServices">Export CSV</button>
+          </div>
+        </div>
+        ${rows.length===0 ? `<div class="empty-state">No service requests yet. Requests submitted on the public site appear here.</div>` : `
+        <table class="data">
+          <thead><tr><th>Ref</th><th>Service</th><th>Requester</th><th>Property</th><th>Preferred</th><th>Budget</th><th>Status</th><th></th></tr></thead>
+          <tbody>${rows.map(s=>`
+            <tr>
+              <td>#${s.id}</td><td>${s.service}</td>
+              <td>${s.requesterName}<br><span style="color:var(--muted);font-size:.78rem;">${s.requesterEmail}</span></td>
+              <td>${s.property||'—'}</td><td>${s.preferredDate||'Flexible'}</td>
+              <td>${fmtMoney(s.budget)}</td><td>${pill(s.status, s.status)}</td>
+              <td>
+                ${s.status==='submitted' ? `<button class="btn btn-sm btn-gold" data-link="${s.id}">Create Kanoo link</button>` : ''}
+                ${s.status==='assigned' ? `<button class="btn btn-sm btn-primary" data-advance="${s.id}">Mark in progress</button>` : ''}
+                ${s.status==='in_progress' ? `<button class="btn btn-sm btn-gold" data-advance="${s.id}">Mark complete</button>` : ''}
+              </td>
+            </tr>`).join('')}</tbody>
+        </table>`}
+      </div>`;
+    const exp = $('#exportServices');
+    if (exp) exp.addEventListener('click', ()=>downloadCSV('service_requests.csv', rows.map(s=>({
+      ref:s.id, service:s.service, requester_name:s.requesterName, requester_email:s.requesterEmail,
+      property:s.property, preferred_date:s.preferredDate, notes:s.notes, budget:s.budget,
+      status:s.status, payment_ref:s.paymentRef, created_at:s.createdAt
+    }))));
+    $$('[data-link]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const s = DB.serviceRequests.find(x=>x.id===Number(btn.dataset.link));
+      if (!s) return;
+      // Simulate "admin creates Kanoo payment link" and copies to clipboard
+      const link = 'https://pay.kanoo.example/link/' + Math.random().toString(36).slice(2,10);
+      navigator.clipboard.writeText(link).catch(()=>{});
+      s.status = 'assigned';
+      s.kanooLink = link;
+      renderServices();
+      toast('Kanoo link created and copied to clipboard');
+    }));
+    $$('[data-advance]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const s = DB.serviceRequests.find(x=>x.id===Number(btn.dataset.advance));
+      if (!s) return;
+      if (s.status==='assigned') s.status='in_progress';
+      else if (s.status==='in_progress') s.status='completed';
+      renderServices();
+      toast('Status updated to ' + s.status.replace('_',' '));
+    }));
+  }
 
-  /* ---------- ESC KEY CLOSES WHATEVER IS OPEN ---------- */
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (backdrop.classList.contains('open')) closeCheckout();
-    else if (detailBackdrop.classList.contains('open')) closeDetail();
-  });
+  /* PROPERTIES */
+  function renderProperties() {
+    const rows = DB.properties;
+    $('#panel-properties').innerHTML = `
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Properties</h3>
+          <div>
+            <span class="meta">${rows.length} record${rows.length===1?'':'s'}</span>
+            <button class="btn btn-sm btn-outline" id="exportProps">Export CSV</button>
+          </div>
+        </div>
+        <table class="data">
+          <thead><tr><th>Title</th><th>Location</th><th>Rate</th><th>Min nights</th><th>Status</th></tr></thead>
+          <tbody>${rows.map(p=>`
+            <tr>
+              <td>${p.title}</td><td>${p.location}</td>
+              <td>${fmtMoney(p.rate)} / night</td><td>${p.nights}</td>
+              <td>${pill('active','active')}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+    $('#exportProps').addEventListener('click', ()=>downloadCSV('properties.csv', rows.map(p=>({
+      id:p.id, title:p.title, location:p.location, rate_night:p.rate, min_nights:p.nights,
+      cleaning:p.cleaning, service_fee_pct:p.serviceFeePct,
+      bedrooms:p.facts[0], baths:p.facts[1], sleeps:p.facts[2]
+    }))));
+  }
 
-})();
+  /* CALENDAR + iCal SYNC */
+  function renderCalendar() {
+    const el = $('#panel-calendar');
+    el.innerHTML = `
+      <div class="data-card" style="margin-bottom:1.5rem;">
+        <div class="data-card-head">
+          <h3>iCal Sync</h3>
+          <span class="meta">Two-way sync with Airbnb · last sync 2026-12-22 08:15</span>
+        </div>
+        <div class="modal-body" style="padding:1.5rem;">
+          ${DB.properties.map(p=>`
+            <div style="margin-bottom:1.75rem;">
+              <div style="font-weight:600; margin-bottom:.75rem;">${p.title}</div>
+              <div class="sync-label">Airbnb → this site (paste Airbnb export URL)</div>
+              <div class="sync-row">
+                <input type="text" value="${p.icalIn}" readonly>
+                <button class="btn btn-sm btn-outline" data-copy="${p.icalIn}">Copy</button>
+                <button class="btn btn-sm btn-primary" data-sync="${p.id}">Sync now</button>
+              </div>
+              <div class="sync-label" style="margin-top:1rem;">This site → Airbnb (paste into Airbnb "Import calendar")</div>
+              <div class="sync-row">
+                <input type="text" value="${p.icalOut}" readonly>
+                <button class="btn btn-sm btn-outline" data-copy="${p.icalOut}">Copy</button>
+              </div>
+              <div style="font-size:.72rem; color:var(--muted); margin-top:.5rem;">
+                Last sync: ${p.lastSync} · Sync frequency: hourly · Sync delay: up to 4 hours
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="data-card">
+        <div class="data-card-head">
+          <h3>Blocked dates</h3>
+          <span class="meta">Click a date to block/unblock · Green = booking · Red = blocked</span>
+        </div>
+        <div class="modal-body" style="padding:1.5rem;">
+          ${DB.properties.map(p=>`
+            <div style="margin-bottom:2rem;">
+              <div style="font-weight:600; margin-bottom:.75rem;">${p.title}</div>
+              ${renderMonthGrid(p.id)}
+            </div>
+          `).join('')}
+          <div class="cal-legend">
+            <span><span class="sw" style="background:var(--success-soft); border:1px solid var(--success);"></span>Booking</span>
+            <span><span class="sw" style="background:var(--danger-soft); border:1px solid var(--danger);"></span>Blocked</span>
+            <span><span class="sw" style="background:#fff; border:1px solid var(--line);"></span>Available</span>
+                                                                                              </div>
+                                                                                              </div>
+                                                                                              </div>
+                                                                                              `;
+                                                                                            $$('[data-copy]').forEach(b=>b.addEventListener('click', ()=>{
+                                                                                              navigator.clipboard.writeText(b.dataset.copy).catch(()=>{});
+                                                                                              toast('Copied to clipboard');
+                                                                                            }));
+                                                                                            $$('[data-sync]').forEach(b=>b.addEventListener('click', ()=>{
+                                                                                              const p = DB.properties.find(x=>x.id===Number(b.dataset.sync));
+                                                                                              p.lastSync = new Date().toISOString().slice(0,16).replace('T',' ');
+                                                                                              toast('Synced ' + p.title);
+                                                                                              renderCalendar();
+                                                                                            }));
+                                                                                            $$('.cal-cell[data-date]').forEach(c=>c.addEventListener('click', ()=>{
+                                                                                              const pid = Number(c.dataset.prop); const date = c.dataset.date;
+                                                                                              const idx = DB.blockedDates.findIndex(x=>x.propertyId===pid && x.date===date);
+                                                                                              if (idx >= 0) { DB.blockedDates.splice(idx,1); toast('Unblocked ' + date); }
+                                                                                              else {
+                                                                                                if (c.classList.contains('booking')) { toast('Cannot block a booked date'); return; }
+                                                                                                DB.blockedDates.push({ propertyId:pid, date, reason:'Admin block' });
+                                                                                                toast('Blocked ' + date);
+                                                                                              }
+                                                                                              renderCalendar();
+                                                                                            }));
+                                }
+                                
+                                function renderMonthGrid(propertyId) {
+                                  // Show next 30 days from today
+                                  const start = todayStr();
+                                  const days = [];
+                                  for (let i=0;i<30;i++) days.push(addDays(start,i));
+                                  // Build a 7-column grid. First cell is the day-of-week offset.
+                                  const firstDow = new Date(start+'T00:00:00').getDay();
+                                  const cells = [];
+                                  for (let i=0;i<firstDow;i++) cells.push('<div class="cal-cell empty"></div>');
+                                  days.forEach(d => {
+                                    const booking = DB.bookings.find(b=>b.propertyId===propertyId && d>=b.checkIn && d<b.checkOut && b.status==='confirmed');
+                                    const blocked = DB.blockedDates.find(x=>x.propertyId===propertyId && x.date===d);
+                                    const cls = booking ? 'booking' : blocked ? 'blocked' : '';
+                                    cells.push(`<div class="cal-cell ${cls}" data-prop="${propertyId}" data-date="${d}" title="${d}">${new Date(d+'T00:00:00').getDate()}</div>`);
+                                  });
+                                  return `<div style="font-size:.72rem; color:var(--muted); margin-bottom:.4rem;">${monthName(start)}</div>
+                                    <div class="cal-grid">${cells.join('')}</div>`;
+                                }
+                                
+                                /* USERS */
+                                  function renderUsers() {
+                                    const el = $('#panel-users');
+                                    el.innerHTML = `
+                                    <div class="data-card">
+                                      <div class="data-card-head">
+                                        <h3>Admin Users</h3>
+                                        <div>
+                                        <span class="meta">${DB.users.length} record${DB.users.length===1?'':'s'}</span>
+                                          <button class="btn btn-sm btn-outline" id="exportUsers">Export CSV</button>
+                                            </div>
+                                            </div>
+                                            <table class="data">
+                                              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+                                              <tbody>${DB.users.map(u=>`
+                                                                    <tr>
+                                                                      <td>${u.name}</td><td>${u.email}</td>
+                                                                      <td>${pill('admin','admin')}</td>
+                                                                      <td>${pill(u.status, u.status)}</td>
+                                                                      <td>${u.status==='active' ? `<button class="btn btn-sm btn-outline" data-disable="${u.id}">Disable</button>` : `<button class="btn btn-sm btn-outline" data-enable="${u.id}">Enable</button>`}</td>
+                                                                      </tr>`).join('')}</tbody>
+                                              </table>
+                                              </div>`;
+                                            $('#exportUsers').addEventListener('click', ()=>downloadCSV('users.csv', DB.users.map(u=>({
+                                              id:u.id, name:u.name, email:u.email, role:u.role, status:u.status
+                                            }))));
+                                            $$('[data-disable]').forEach(b=>b.addEventListener('click', ()=>{
+                                              const u = DB.users.find(x=>x.id===Number(b.dataset.disable));
+                                              if (u) { u.status='disabled'; renderUsers(); toast(u.name+' disabled'); }
+                                            }));
+                                            $$('[data-enable]').forEach(b=>b.addEventListener('click', ()=>{
+                                              const u = DB.users.find(x=>x.id===Number(b.dataset.enable));
+                                              if (u) { u.status='active'; renderUsers(); toast(u.name+' enabled'); }
+                                            }));
+                                  }
+                                
+                                /* ESC */
+                                  document.addEventListener('keydown', e=>{
+                                    if (e.key!=='Escape') return;
+                                    if ($('#detailBackdrop').classList.contains('open')) closeDetail();
+                                    else if (checkoutBackdrop.classList.contains('open')) closeCheckoutModal();
+                                    else if ($('#googleBackdrop').classList.contains('open')) closeGoogleModal();
+                                  });
+                                
+                                /* INIT */
+                                  renderStays();
+                                renderServiceGrid();
+                                updateNavSignIn();
+                                
+                              })();
 </script>
-
-</body>
-</html>
+  </body>
+  </html>
